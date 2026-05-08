@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html data-lang="en" dir="ltr" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Library — JIC × GW Engineering Management</title>
+  <meta name="description" content="Battle cards, objections, employers, ad copy, MOU, and lead magnet — all content from the JIC × GW Engineering Management mission.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="perspective-grid"></div>
+
+  <nav class="nav-glass">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">JIC <span>×</span> GW <span data-en="Ecosystem" data-ar="النظام البيئي">Ecosystem</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-en="Overview" data-ar="نظرة عامة">Overview</a></li>
+        <li><a href="sprints.html" data-en="Sprints" data-ar="السبرينتات">Sprints</a></li>
+        <li><a href="stack.html" data-en="Stack" data-ar="التقنية">Stack</a></li>
+        <li><a href="content.html" data-en="Content" data-ar="المحتوى">Content</a></li>
+        <li><a href="dashboard.html" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a></li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <button class="lang-toggle">AR / EN</button>
+        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-drawer">
+    <button class="mobile-close" aria-label="Close">×</button>
+    <a href="index.html">Overview / نظرة عامة</a>
+    <a href="sprints.html">Sprints / السبرينتات</a>
+    <a href="stack.html">Stack / التقنية</a>
+    <a href="content.html">Content / المحتوى</a>
+    <a href="dashboard.html">Dashboard / لوحة التحكم</a>
+  </div>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="glow-orb" style="top:30%;right:25%;"></div>
+    <h1 class="reveal" data-en="Content Library" data-ar="مكتبة المحتوى">Content Library</h1>
+    <p class="reveal reveal-delay-1" data-en="Every battle card, objection, employer profile, ad creative, MOU section, and lead magnet chapter — searchable and browsable." data-ar="كل بطاقة معركة، اعتراض، ملف شركة، إعلان إبداعي، قسم مذكرة، وفصل مغناطيس رصاص — قابل للبحث والتصفح.">Every battle card, objection, employer profile, ad creative, MOU section, and lead magnet chapter — searchable and browsable.</p>
+  </section>
+
+  <!-- Content Tabs -->
+  <section class="section" style="padding-top:0;">
+    <div class="tabs-container">
+      <div class="tab-nav reveal">
+        <button class="tab-btn active" data-en="Battle Card" data-ar="بطاقة المعركة">Battle Card</button>
+        <button class="tab-btn" data-en="Objections" data-ar="الاعتراضات">Objections</button>
+        <button class="tab-btn" data-en="Employers" data-ar="الشركات">Employers</button>
+        <button class="tab-btn" data-en="Ad Copy" data-ar="نصوص الإعلانات">Ad Copy</button>
+        <button class="tab-btn" data-en="MOU" data-ar="المذكرة">MOU</button>
+        <button class="tab-btn" data-en="Lead Magnet" data-ar="المغناطيس الرصاص">Lead Magnet</button>
+      </div>
+
+      <!-- Tab 1: Battle Card -->
+      <div class="tab-panel active">
+        <div class="dash-panel reveal">
+          <input type="text" class="search-box" data-filter=".icp-row" placeholder="Search personas... / البحث في الشخصيات...">
+          <h3 class="text-lg font-bold mb-4" style="color:var(--cyan);" data-en="Ideal Customer Profiles (B2C)" data-ar="الشخصيات المستهدفة المثالية (B2C)">Ideal Customer Profiles (B2C)</h3>
+          <div class="overflow-x-auto">
+            <table class="data-table icp-table">
+              <thead>
+                <tr>
+                  <th data-en="Persona" data-ar="الشخصية">Persona</th>
+                  <th data-en="Age" data-ar="العمر">Age</th>
+                  <th data-en="Pain" data-ar="المشكلة">Pain</th>
+                  <th data-en="Aspiration" data-ar="الطموح">Aspiration</th>
+                  <th data-en="Location" data-ar="الموقع">Location</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="icp-row">
+                  <td><strong data-en="Stuck Senior Engineer" data-ar="المهندس الكبير العالق">Stuck Senior Engineer</strong></td>
+                  <td>30–40</td>
+                  <td data-en="10+ years technical, plateaued, passed over for management" data-ar="10+ سنوات تقنية، توقف، تم تجاوزه في الإدارة">10+ years technical, plateaued, passed over for management</td>
+                  <td data-en="Title bump, salary jump, leadership credibility" data-ar="قفزة في المسمى والراتب ومصداقية القيادة">Title bump, salary jump, leadership credibility</td>
+                  <td>Riyadh, Jeddah, Dammam, Khobar</td>
+                </tr>
+                <tr class="icp-row">
+                  <td><strong data-en="Giga-Project Climber" data-ar="متسلق المشاريع الضخمة">Giga-Project Climber</strong></td>
+                  <td>28–38</td>
+                  <td data-en="Technical enough to get hired, not credentialed enough to lead" data-ar="تقني بما يكفي للتوظيف، غير معتمد بما يكفي للقيادة">Technical enough to get hired, not credentialed enough to lead</td>
+                  <td data-en="NEOM/Red Sea/Qiddiya leadership role" data-ar="دور قيادي في نيوم/البحر الأحمر/القدية">NEOM/Red Sea/Qiddiya leadership role</td>
+                  <td data-en="Nationwide" data-ar="على مستوى المملكة">Nationwide</td>
+                </tr>
+                <tr class="icp-row">
+                  <td><strong data-en="Military-to-Civilian" data-ar="الانتقال من العسكرية">Military-to-Civilian</strong></td>
+                  <td>35–50</td>
+                  <td data-en="Military engineering background not recognized in civilian HR" data-ar="خلفية الهندسة العسكرية غير معترف بها في الموارد البشرية المدنية">Military engineering background not recognized in civilian HR</td>
+                  <td data-en="Translate defense engineering into private sector leadership" data-ar="ترجمة الهندسة الدفاعية إلى قيادة القطاع الخاص">Translate defense engineering into private sector leadership</td>
+                  <td>Riyadh, Taif</td>
+                </tr>
+                <tr class="icp-row">
+                  <td><strong data-en="Family-Business Heir" data-ar="وارث العائلة التجارية">Family-Business Heir</strong></td>
+                  <td>28–40</td>
+                  <td data-en="Expected to take over firm, no formal management training" data-ar="متوقع تولي الشركة، لا تدريب إداري رسمي">Expected to take over firm, no formal management training</td>
+                  <td data-en="Credibility + network to modernize family business" data-ar="مصداقية + شبكة لتحديث العائلة التجارية">Credibility + network to modernize family business</td>
+                  <td>Jeddah, Riyadh</td>
+                </tr>
+                <tr class="icp-row">
+                  <td><strong data-en="Female Tech Leader" data-ar="القائدة التقنية النسائية">Female Tech Leader</strong></td>
+                  <td>25–40</td>
+                  <td data-en="Technical ceiling harder for women in Saudi engineering" data-ar="السقف التقني أصعب للنساء في الهندسة السعودية">Technical ceiling harder for women in Saudi engineering</td>
+                  <td data-en="Break into leadership in male-dominated field" data-ar="الدخول إلى القيادة في مجال يهيمن عليه الذكور">Break into leadership in male-dominated field</td>
+                  <td>Riyadh, Jeddah, Eastern</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-lg font-bold mb-4 mt-8" style="color:var(--gold);" data-en="Value Propositions" data-ar="عروض القيمة">Value Propositions</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="card">
+              <h4 class="font-bold mb-2" data-en="For the Engineer" data-ar="للمهندس">For the Engineer</h4>
+              <blockquote class="text-sm italic" style="color:var(--text-muted);border-left:2px solid var(--cyan);padding-left:1rem;" data-en="Stay employed. Get credentialed. Lead the next giga-project." data-ar="استمر في عملك. احصل على شهادتك. قد المشروع الضخم القادم.">"Stay employed. Get credentialed. Lead the next giga-project."</blockquote>
+            </div>
+            <div class="card">
+              <h4 class="font-bold mb-2" data-en="For the Employer" data-ar="لصاحب العمل">For the Employer</h4>
+              <blockquote class="text-sm italic" style="color:var(--text-muted);border-left:2px solid var(--gold);padding-left:1rem;" data-en="Retain your best engineers by making them managers." data-ar="احتفظ بأفضل مهندسيك عن طريق جعلهم مديرين.">"Retain your best engineers by making them managers."</blockquote>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold mb-4 mt-8" style="color:var(--orange);" data-en="Competitive Landscape" data-ar="المشهد التنافسي">Competitive Landscape</h3>
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr><th data-en="Competitor" data-ar="المنافس">Competitor</th><th data-en="Threat" data-ar="التهديد">Threat</th><th data-en="Our Advantage" data-ar="ميزتنا">Our Advantage</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-en="Saudi local MBA" data-ar="MBA محلي سعودي">Saudi local MBA</td><td data-en="Medium" data-ar="متوسط">Medium</td><td data-en="Engineering-specific, not generic" data-ar="هندسي محدد، ليس عاماً">Engineering-specific, not generic</td></tr>
+                <tr><td data-en="Other U.S. online degrees" data-ar="درجات أمريكية أخرى عن بُعد">Other U.S. online degrees</td><td data-en="Medium" data-ar="متوسط">Medium</td><td data-en="JIC exclusivity + localized onboarding" data-ar="حصرية JIC + onboarding محلي">JIC exclusivity + localized onboarding</td></tr>
+                <tr><td data-en="Free Vision 2030 training" data-ar="تدريب رؤية 2030 المجاني">Free Vision 2030 training</td><td data-en="High" data-ar="عالٍ">High</td><td data-en="Master's degree, not a certificate" data-ar="درجة ماجستير، ليس شهادة">Master's degree, not a certificate</td></tr>
+                <tr><td data-en="UK/Australian online degrees" data-ar="درجات بريطانية/أسترالية عن بُعد">UK/Australian online degrees</td><td data-en="Low-Medium" data-ar="منخفض-متوسط">Low-Medium</td><td data-en="GW D.C. network stronger for Saudi gov/B2B" data-ar="شبكة GW في واشنطن أقوى للحكومة السعودية/B2B">GW D.C. network stronger for Saudi gov/B2B</td></tr>
+                <tr><td data-en="Doing nothing" data-ar="عدم فعل شيء">Doing nothing</td><td data-en="Highest" data-ar="الأعلى">Highest</td><td data-en="Every quarter without this = competitor catches up" data-ar="كل ربع سنة بدون هذا = المنافس يلحق بك">Every quarter without this = competitor catches up</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Objections -->
+      <div class="tab-panel">
+        <div class="dash-panel reveal">
+          <input type="text" class="search-box" data-filter=".accordion-item" placeholder="Search objections... / البحث في الاعتراضات...">
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Click any objection to expand the counter-argument, proof points, and regional variations." data-ar="انقر على أي اعتراض لتوسيع الحجة المضادة ونقاط الإثبات والمتغيرات الإقليمية.">Click any objection to expand the counter-argument, proof points, and regional variations.</p>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>1. <span data-en="An online degree isn't respected in Saudi Arabia" data-ar="الشهادة عن بُعد غير محترمة في السعودية">An online degree isn't respected in Saudi Arabia</span></span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body"><div class="accordion-content">
+              <p data-en="GW's online M.S. is identical in credential, curriculum, and faculty to the on-campus program. The diploma does not say 'online.' ABET-accredited, recognized by Saudi Council of Engineers. In 2024–2025, Aramco, SABIC, and STC promoted engineers with U.S. online credentials." data-ar="ماجستير GW عن بُعد مطابق تماماً للبرنامج الحضوري من حيث الشهادة والمنهج والكادر. الشهادة لا تحمل 'عن بُعد.' معتمد من ABET، معترف به من الهيئة السعودية للمهندسين. في 2024-2025، تم ترقية مهندسين في أرامكو وسابك وSTC يحملون شهادات أمريكية عن بُعد.">GW's online M.S. is identical in credential, curriculum, and faculty to the on-campus program. The diploma does not say "online." ABET-accredited, recognized by Saudi Council of Engineers. In 2024–2025, Aramco, SABIC, and STC promoted engineers with U.S. online credentials.</p>
+            </div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>2. <span data-en="GW is too expensive" data-ar="جورج واشنطن غالية جداً">GW is too expensive</span></span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body"><div class="accordion-content">
+              <p data-en="Frame as investment, not cost. Engineering Manager roles pay 40,000–80,000+ SAR/month. ROI breakeven is 18–24 months. Compare to mid-tier U.S. MBA at $80K+ with no engineering relevance. JIC offers installment plans and HRDF co-funding connections." data-ar="انظر إليها كاستثمار لا كتلفة. أدوار مدير الهندسة تدفع 40,000-80,000+ ريال/شهر. العائد على الاستثمار يتحقق خلال 18-24 شهراً. قارن بماجستير إدارة أعمال أمريكي متوسط بـ 80 ألف دولار+ بدون صلة بالهندسة. JIC توفر خطط تقسيط واتصالات بتمويل HRDF.">Frame as investment, not cost. Engineering Manager roles pay 40,000–80,000+ SAR/month. ROI breakeven is 18–24 months. Compare to mid-tier U.S. MBA at $80K+ with no engineering relevance. JIC offers installment plans and HRDF co-funding connections.</p>
+            </div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>3. <span data-en="I don't have time while working full-time" data-ar="ما عندي وقت وأنا أشتغل بدوام كامل">I don't have time while working full-time</span></span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body"><div class="accordion-content">
+              <p data-en="GW's program is asynchronous by design. No mandatory live classes at 3 AM Riyadh time. Typical load: 6–9 hours/week. JIC provides 'Semester Zero' onboarding teaching time-blocking and async study habits. Most Saudi cohort students finish in 24–30 months while working full-time." data-ar="البرنامج مصمم للدراسة غير المتزامنة. لا محاضرات إلزامية في منتصف الليل بتوقيت الرياض. الحمولة النموذجية: 6-9 ساعات/أسبوع. JIC توفر دورة تمهيدية 'الفصل صفر' تعلم تقنيات إدارة الوقت والدراسة غير المتزامنة. معظم طلاب الدفعة السعودية ينهون البرنامج خلال 24-30 شهراً وهم يعملون بدوام كامل.">GW's program is asynchronous by design. No mandatory live classes at 3 AM Riyadh time. Typical load: 6–9 hours/week. JIC provides "Semester Zero" onboarding teaching time-blocking and async study habits. Most Saudi cohort students finish in 24–30 months while working full-time.</p>
+            </div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>4. <span data-en="My employer won't support this" data-ar="شركتي ما راح تدعمني">My employer won't support this</span></span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body"><div class="accordion-content">
+              <p data-en="JIC provides a 'Corporate Sponsorship Proposal' template that reframes the degree as retention investment. 3-way deal possible: employee pays portion, HRDF covers portion, company commits to promotion pathway. Aramco/SABIC/Ma'aden have formal L&D budgets." data-ar="JIC تقدم نموذج 'عرض رعاية الشركة' يعيد صياغة الدراسة كاستثمار في الاحتفاظ. صفقة ثلاثية ممكنة: الموظف يدفع جزءاً، HRDF يغطي جزءاً، والشركة تلتزم بمسار ترقية. أرامكو/سابك/معادن لديها ميزانيات رسمية للتعلم والتطوير.">JIC provides a "Corporate Sponsorship Proposal" template that reframes the degree as retention investment. 3-way deal possible: employee pays portion, HRDF covers portion, company commits to promotion pathway. Aramco/SABIC/Ma'aden have formal L&D budgets.</p>
+            </div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>5. <span data-en="The degree isn't recognized by Saudi authorities" data-ar="الشهادة غير معترف فيها من الجهات السعودية">The degree isn't recognized by Saudi authorities</span></span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body"><div class="accordion-content">
+              <p data-en="GW is regionally accredited (MSCHE). Degree attested through Saudi Cultural Mission in Washington D.C. — validates institution, not delivery method. ABET accreditation recognized by SCE for professional licensing. GW is on the Ministry of Civil Service recognized list." data-ar="GW مؤسسة معتمدة إقليمياً (MSCHE). الشهادة تُوثَّق عبر البعثة الثقافية السعودية في واشنطن — تثبت المؤسسة لا طريقة التدريس. اعتماد ABET معترف به من SCE للترخيص المهني. GW في قائمة وزارة الخدمة المدنية المعترف بها.">GW is regionally accredited (MSCHE). Degree attested through Saudi Cultural Mission in Washington D.C. — validates institution, not delivery method. ABET accreditation recognized by SCE for professional licensing. GW is on the Ministry of Civil Service recognized list.</p>
+            </div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>6. <span data-en="I need a local network, not a U.S. one" data-ar="أحتاج شبكة محلية، لا أمريكية">I need a local network, not a U.S. one</span></span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body"><div class="accordion-content">
+              <p data-en="JIC cohorts are Saudi-only by design. Classmates are senior engineers from Aramco, SABIC, STC, NEOM contractors. Kingdom-specific capstone option. Quarterly in-person meetups in Riyadh, Jeddah, Dhahran. The network is Saudi — the credential is American." data-ar="دفعات JIC سعودية بالتصميم. زملاؤك مهندسون كبار من أرامكو وسابك وSTC ومقاولي نيوم. خيار مشروع ختامي مخصص للمملكة. لقاءات ربع سنوية حضورية في الرياض وجدة والظهران. الشبكة سعودية والشهادة أمريكية.">JIC cohorts are Saudi-only by design. Classmates are senior engineers from Aramco, SABIC, STC, NEOM contractors. Kingdom-specific capstone option. Quarterly in-person meetups in Riyadh, Jeddah, Dhahran. The network is Saudi — the credential is American.</p>
+            </div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>7. <span data-en="English is a barrier" data-ar="الإنجليزي عائق">English is a barrier</span></span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body"><div class="accordion-content">
+              <p data-en="GW requires TOEFL iBT 80 or IELTS 6.5 — standard, not elite. JIC provides pre-enrollment English assessment and 8-week 'Engineering English' bridge course. Discussion boards are text-based (draft, edit, Grammarly). Capstone presentations can be pre-recorded. Supportive cohort culture." data-ar="GW تتطلب TOEFL iBT 80 أو IELTS 6.5 — معيار قياسي لا نخبوي. JIC توفر تقييماً مسبقاً للإنجليزي ودورة تمهيدية 8 أسابيع 'إنجليزي هندسي'. المنتديات نصية تسمح بالمسودات والتحرير. العروض الختامية يمكن تسجيلها مسبقاً. جو داعم في الدفعة.">GW requires TOEFL iBT 80 or IELTS 6.5 — standard, not elite. JIC provides pre-enrollment English assessment and 8-week "Engineering English" bridge course. Discussion boards are text-based (draft, edit, Grammarly). Capstone presentations can be pre-recorded. Supportive cohort culture.</p>
+            </div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>8. <span data-en="Vision 2030 programs are free, why pay?" data-ar="برامج رؤية 2030 مجانية، ليش أدفع؟">Vision 2030 programs are free, why pay?</span></span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body"><div class="accordion-content">
+              <p data-en="Vision 2030 programs are excellent for skills but not degrees. They don't unlock Senior Engineer → Engineering Manager → Director pathways. They don't qualify for SCE professional grade advancement. Free programs create a floor; a GW master's creates a ceiling. Only one opens the executive track." data-ar="برامج رؤية 2030 ممتازة للمهارات لكنها ليست درجات. لا تفتح مسارات مهندس كبير → مدير هندسة → مدير تنفيذي. لا تؤهل لترقية درجة المهندس المحترف في SCE. البرامج المجانية تخلق قاعدة؛ ماجستير GW يخلق سقفاً. واحد فقط يفتح المسار التنفيذي.">Vision 2030 programs are excellent for skills but not degrees. They don't unlock Senior Engineer → Engineering Manager → Director pathways. They don't qualify for SCE professional grade advancement. Free programs create a floor; a GW master's creates a ceiling. Only one opens the executive track.</p>
+            </div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>9. <span data-en="I'll lose my HRDF eligibility" data-ar="راح أفقد أهليتي في صندوق تنمية الموارد البشرية">I'll lose my HRDF eligibility</span></span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body"><div class="accordion-content">
+              <p data-en="HRDF policy supports 'distinguished international programs' for strategic sectors including engineering. Key is pre-approval, not post-hoc reimbursement. JIC handles the HRDF application package: accreditation proof, institutional details, employer confirmation letter." data-ar="سياسة HRDF تدعم 'البرامج الدولية المتميزة' للقطاعات الاستراتيجية بما فيها الهندسة. المفتاح هو الموافقة المسبقة لا التعويض اللاحق. JIC تتولى حزمة طلب HRDF: إثبات الاعتماد، تفاصيل المؤسسة، خطاب تأكيد الشركة.">HRDF policy supports "distinguished international programs" for strategic sectors including engineering. Key is pre-approval, not post-hoc reimbursement. JIC handles the HRDF application package: accreditation proof, institutional details, employer confirmation letter.</p>
+            </div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>10. <span data-en="A master's won't help my salary" data-ar="الماجستير ما راح يزيد راتبي">A master's won't help my salary</span></span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body"><div class="accordion-content">
+              <p data-en="Engineering management roles command 30–50% premium over senior engineer positions. In Saudi Arabia's construction and infrastructure boom, companies are desperate for engineers who can manage billion-SAR budgets. The degree is the credential; the program gives the competence. Both are required for the transition." data-ar="أدوار إدارة الهندسة تحصل على علاوة 30-50% فوق مهندس كبير. في طفرة البناء السعودية، الشركات تحتاج مهندسين يديرون ميزانيات بالمليارات. الشهادة هي الاعتماد؛ البرنامج يعطي الكفاءة. كلاهما مطلوب للانتقال.">Engineering management roles command 30–50% premium over senior engineer positions. In Saudi Arabia's construction and infrastructure boom, companies are desperate for engineers who can manage billion-SAR budgets. The degree is the credential; the program gives the competence. Both are required for the transition.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Employers -->
+      <div class="tab-panel">
+        <div class="dash-panel reveal">
+          <input type="text" class="search-box" data-filter=".employer-row" placeholder="Search employers... / البحث في الشركات...">
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-en="Company" data-ar="الشركة">Company</th>
+                  <th data-en="Sector" data-ar="القطاع">Sector</th>
+                  <th data-en="Region" data-ar="المنطقة">Region</th>
+                  <th data-en="PIF Status" data-ar="حالة الصندوق">PIF Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="employer-row"><td><strong>Saudi Aramco</strong> / أرامكو السعودية</td><td data-en="Energy" data-ar="الطاقة">Energy</td><td>Central/Eastern</td><td><span class="badge badge-active">PIF ~16%</span></td></tr>
+                <tr class="employer-row"><td><strong>SABIC</strong> / سابك</td><td data-en="Petrochemicals" data-ar="بتروكيماويات">Petrochemicals</td><td>Central/Eastern</td><td><span class="badge badge-active">Indirect</span></td></tr>
+                <tr class="employer-row"><td><strong>Ma'aden</strong> / معادن</td><td data-en="Mining & Metals" data-ar="تعدين ومعادن">Mining & Metals</td><td>Central</td><td><span class="badge badge-active">PIF 67%</span></td></tr>
+                <tr class="employer-row"><td><strong>SAMI</strong> / الصناعات العسكرية</td><td data-en="Defense" data-ar="الدفاع">Defense</td><td>Central</td><td><span class="badge badge-shipped">PIF 100%</span></td></tr>
+                <tr class="employer-row"><td><strong>NEOM</strong> / نيوم</td><td data-en="Giga-project" data-ar="مشروع ضخم">Giga-project</td><td>Northwest</td><td><span class="badge badge-shipped">PIF 100%</span></td></tr>
+                <tr class="employer-row"><td><strong>Red Sea Global</strong> / البحر الأحمر</td><td data-en="Tourism" data-ar="السياحة">Tourism</td><td>Northwest</td><td><span class="badge badge-shipped">PIF 100%</span></td></tr>
+                <tr class="employer-row"><td><strong>Roshn</strong> / روشن</td><td data-en="Real Estate" data-ar="عقارات">Real Estate</td><td>Central</td><td><span class="badge badge-shipped">PIF 100%</span></td></tr>
+                <tr class="employer-row"><td><strong>Diriyah Gate</strong> / بوابة الدرعية</td><td data-en="Real Estate/Culture" data-ar="عقارات/ثقافة">Real Estate/Culture</td><td>Central</td><td><span class="badge badge-active">PIF-backed</span></td></tr>
+                <tr class="employer-row"><td><strong>Qiddiya</strong> / القدية</td><td data-en="Entertainment" data-ar="ترفيه">Entertainment</td><td>Central</td><td><span class="badge badge-shipped">PIF 100%</span></td></tr>
+                <tr class="employer-row"><td><strong>ACWA Power</strong> / أكوا باور</td><td data-en="Renewables" data-ar="الطاقة المتجددة">Renewables</td><td>Central</td><td><span class="badge badge-active">PIF largest</span></td></tr>
+                <tr class="employer-row"><td><strong>stc</strong> / الاتصالات السعودية</td><td data-en="Telecom" data-ar="اتصالات">Telecom</td><td>Central</td><td><span class="badge badge-active">PIF 64%</span></td></tr>
+                <tr class="employer-row"><td><strong>Saudi National Bank</strong> / البنك الوطني</td><td data-en="Banking" data-ar="مصرفية">Banking</td><td>Central</td><td><span class="badge badge-active">PIF 37%</span></td></tr>
+                <tr class="employer-row"><td><strong>Saudi Electricity</strong> / الكهرباء</td><td data-en="Utilities" data-ar="خدمات">Utilities</td><td>Central/Eastern</td><td><span class="badge badge-active">PIF 75%</span></td></tr>
+                <tr class="employer-row"><td><strong>Saudia</strong> / الخطوط السعودية</td><td data-en="Aviation" data-ar="طيران">Aviation</td><td>Central</td><td><span class="badge badge-shipped">PIF 100%</span></td></tr>
+                <tr class="employer-row"><td><strong>Sadara</strong> / سادارا</td><td data-en="Petrochemicals" data-ar="بتروكيماويات">Petrochemicals</td><td>Eastern</td><td><span class="badge badge-warning">Aramco/Dow JV</span></td></tr>
+                <tr class="employer-row"><td><strong>Petro Rabigh</strong> / بترو رابغ</td><td data-en="Refining" data-ar="تكرير">Refining</td><td>Western</td><td><span class="badge badge-warning">Aramco/Sumitomo</span></td></tr>
+                <tr class="employer-row"><td><strong>AlUla (RCU)</strong> / العلا</td><td data-en="Tourism/Culture" data-ar="سياحة/ثقافة">Tourism/Culture</td><td>Northwest</td><td><span class="badge badge-active">PIF-backed</span></td></tr>
+                <tr class="employer-row"><td><strong>Jazan Refinery</strong> / مصفاة جازان</td><td data-en="Energy" data-ar="طاقة">Energy</td><td>South</td><td><span class="badge badge-warning">Aramco</span></td></tr>
+                <tr class="employer-row"><td><strong>Asir Tourism</strong> / سياحة عسير</td><td data-en="Tourism" data-ar="سياحة">Tourism</td><td>South</td><td><span class="badge badge-active">Regional</span></td></tr>
+                <tr class="employer-row"><td><strong>Jeddah Central</strong> / جدة المركزية</td><td data-en="Real Estate" data-ar="عقارات">Real Estate</td><td>Western</td><td><span class="badge badge-active">PIF-backed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-4 flex gap-4 text-sm" style="color:var(--text-muted);">
+            <span><span class="badge badge-shipped" style="font-size:0.6rem;">●</span> <span data-en="PIF wholly-owned" data-ar="مملوك بالكامل للصندوق">PIF wholly-owned</span></span>
+            <span><span class="badge badge-active" style="font-size:0.6rem;">●</span> <span data-en="PIF-backed/majority" data-ar="مدعوم/أغلبية من الصندوق">PIF-backed/majority</span></span>
+            <span><span class="badge badge-warning" style="font-size:0.6rem;">●</span> <span data-en="Joint Venture" data-ar="مشروع مشترك">Joint Venture</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Ad Copy -->
+      <div class="tab-panel">
+        <div class="dash-panel reveal">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="card">
+              <span class="badge badge-active mb-2">Google Ads — EN</span>
+              <h4 class="font-bold text-sm mb-2" style="color:var(--cyan);">GW M.S. Engineering Management</h4>
+              <p class="text-sm" style="color:var(--text-muted);">Online, Part-Time, While You Work<br>Exclusive via JIC — Kingdom-wide<br>Ranked R1 research university. Saudi cohort starting soon. Book your free consultation.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-active mb-2">Google Ads — AR</span>
+              <h4 class="font-bold text-sm mb-2" style="color:var(--cyan);">ماجستير إدارة الهندسة GW</h4>
+              <p class="text-sm" style="color:var(--text-muted);">عبر الإنترنت، دوام جزئي<br>مسار حصري عبر JIC<br>جامعة بحثية R1. دفعة سعودية تبدأ قريباً. احجز استشارتك المجانية.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-warning mb-2">Meta — EN</span>
+              <h4 class="font-bold text-sm mb-2" style="color:var(--cyan);">Stuck Senior Engineer?</h4>
+              <p class="text-sm" style="color:var(--text-muted);">Passed over for promotion again? 10 years technical isn't enough anymore. GW MS Engineering Management — the credential that opens management doors. Online. Part-time. Kingdom-wide via JIC.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-warning mb-2">Meta — AR</span>
+              <h4 class="font-bold text-sm mb-2" style="color:var(--cyan);">مهندس كبير عالق؟</h4>
+              <p class="text-sm" style="color:var(--text-muted);">تم تجاوزك للترقية مرة أخرى؟ 10 سنوات تقنية لم تعد كافية. ماجستير إدارة الهندسة من GW — الشهادة التي تفتح أبواب الإدارة. عبر الإنترنت. دوام جزئي. عبر JIC.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-shipped mb-2">Snapchat</span>
+              <h4 class="font-bold text-sm mb-2" style="color:var(--cyan);">Lead the next giga-project</h4>
+              <p class="text-sm" style="color:var(--text-muted);" data-en="GW MS EM. JIC exclusive. Swipe up." data-ar="GW MS EM. حصري JIC. اسحب للأعلى.">GW MS EM. JIC exclusive. Swipe up.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-shipped mb-2">TikTok</span>
+              <h4 class="font-bold text-sm mb-2" style="color:var(--cyan);">Why I Chose GW</h4>
+              <p class="text-sm" style="color:var(--text-muted);" data-en="Engineers — stop getting passed over. I was stuck for 8 years. Then I found GW MS EM via JIC. Part-time. Online. Now I'm leading a $50M project. Cohort 1 is open." data-ar="مهندسون — توقفوا عن التجاوز. كنت عالقاً 8 سنوات. ثم وجدت GW MS EM عبر JIC. دوام جزئي. أونلاين. الآن أقود مشروع 50 مليون دولار. الدفعة الأولى مفتوحة.">Engineers — stop getting passed over. I was stuck for 8 years. Then I found GW MS EM via JIC. Part-time. Online. Now I'm leading a $50M project. Cohort 1 is open.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: MOU -->
+      <div class="tab-panel">
+        <div class="dash-panel reveal">
+          <h3 class="text-lg font-bold mb-4" style="color:var(--cyan);" data-en="Corporate Sponsorship MOU Structure" data-ar="هيكل مذكرة رعاية الشركات">Corporate Sponsorship MOU Structure</h3>
+          <div class="space-y-3">
+            <div class="flex items-start gap-3 p-3 rounded-lg" style="background:var(--elevated);">
+              <span class="font-mono text-sm" style="color:var(--cyan);">01</span>
+              <div>
+                <strong class="text-sm" data-en="Purpose & Background" data-ar="الغرض والخلفية">Purpose & Background</strong>
+                <p class="text-xs mt-1" style="color:var(--text-muted);" data-en="Strategic partnership framework between JIC and Employer for GW MS EM enrollment." data-ar="إطار الشراكة الاستراتيجية بين JIC وصاحب العمل للتسجيل في GW MS EM.">Strategic partnership framework between JIC and Employer for GW MS EM enrollment.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-lg" style="background:var(--elevated);">
+              <span class="font-mono text-sm" style="color:var(--cyan);">02</span>
+              <div>
+                <strong class="text-sm" data-en="Program Details" data-ar="تفاصيل البرنامج">Program Details</strong>
+                <p class="text-xs mt-1" style="color:var(--text-muted);" data-en="Degree, format, duration, language, JIC's exclusive Kingdom-wide role." data-ar="الدرجة، التنسيق، المدة، اللغة، دور JIC الحصري على مستوى المملكة.">Degree, format, duration, language, JIC's exclusive Kingdom-wide role.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-lg" style="background:var(--elevated);">
+              <span class="font-mono text-sm" style="color:var(--cyan);">03</span>
+              <div>
+                <strong class="text-sm" data-en="Sponsorship Structure" data-ar="هيكل الرعاية">Sponsorship Structure</strong>
+                <p class="text-xs mt-1" style="color:var(--text-muted);" data-en="Option A: Full | Option B: Partial (50-80%) | Option C: Cohort (N employees, volume discount)" data-ar="الخيار أ: كامل | الخيار ب: جزئي (50-80%) | الخيار ج: دفعة (N موظف، خصم حجم)">Option A: Full | Option B: Partial (50-80%) | Option C: Cohort (N employees, volume discount)</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-lg" style="background:var(--elevated);">
+              <span class="font-mono text-sm" style="color:var(--cyan);">04</span>
+              <div>
+                <strong class="text-sm" data-en="Employer Obligations" data-ar="التزامات صاحب العمل">Employer Obligations</strong>
+                <p class="text-xs mt-1" style="color:var(--text-muted);" data-en="Nomination, payment, time allocation, progress monitoring, post-graduation placement." data-ar="الترشيح، الدفع، تخصيص الوقت، مراقبة التقدم، التعيين بعد التخرج.">Nomination, payment, time allocation, progress monitoring, post-graduation placement.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-lg" style="background:var(--elevated);">
+              <span class="font-mono text-sm" style="color:var(--cyan);">05</span>
+              <div>
+                <strong class="text-sm" data-en="JIC Obligations" data-ar="التزامات JIC">JIC Obligations</strong>
+                <p class="text-xs mt-1" style="color:var(--text-muted);" data-en="Admissions support, Arabic advising, cohort management, employer reporting, info-sessions, alumni network." data-ar="دعم القبول، الإرشاد بالعربية، إدارة الدفعة، التقارير لصاحب العمل، جلسات المعلومات، شبكة الخريجين.">Admissions support, Arabic advising, cohort management, employer reporting, info-sessions, alumni network.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-lg" style="background:var(--elevated);">
+              <span class="font-mono text-sm" style="color:var(--cyan);">06–11</span>
+              <div>
+                <strong class="text-sm" data-en="Employee Obligations, Confidentiality, PDPL, Termination, Dispute Resolution, Signatures" data-ar="التزامات الموظف، السرية، PDPL، الإنهاء، حل النزاعات، التوقيعات">Employee Obligations, Confidentiality, PDPL, Termination, Dispute Resolution, Signatures</strong>
+                <p class="text-xs mt-1" style="color:var(--text-muted);" data-en="Complete MOU coverage including retention commitment, data protection, SCCA arbitration in Riyadh." data-ar="تغطية كاملة للمذكرة بما في ذلك التزام الاحتفاظ، حماية البيانات، تحكيم SCCA في الرياض.">Complete MOU coverage including retention commitment, data protection, SCCA arbitration in Riyadh.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 6: Lead Magnet -->
+      <div class="tab-panel">
+        <div class="dash-panel reveal">
+          <h3 class="text-lg font-bold mb-2" style="color:var(--cyan);" data-en="Saudi Engineering Leadership Index 2026" data-ar="مؤشر القيادة الهندسية السعودية 2026">Saudi Engineering Leadership Index 2026</h3>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="15-20 page gated report. Arabic primary, English secondary. Vision 2030 colors. RTL layout." data-ar="تقرير مغلق 15-20 صفحة. عربي أساسي، إنجليزي ثانوي. ألوان رؤية 2030. تخطيط RTL.">15-20 page gated report. Arabic primary, English secondary. Vision 2030 colors. RTL layout.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="card">
+              <h4 class="font-bold text-sm mb-2" style="color:var(--gold);">📋 <span data-en="Sections 1–2" data-ar="الأقسام 1-2">Sections 1–2</span></h4>
+              <p class="text-sm" style="color:var(--text-muted);" data-en="Executive Summary: Vision 2030 detonated demand for engineering leaders. Key findings preview." data-ar="الملخص التنفيذي: رؤية 2030 فجّرت الطلب على قادة الهندسة. معاينة النتائج الرئيسية.">Executive Summary: Vision 2030 detonated demand for engineering leaders. Key findings preview.</p>
+            </div>
+            <div class="card">
+              <h4 class="font-bold text-sm mb-2" style="color:var(--gold);">🏗️ <span data-en="Sections 3–4" data-ar="الأقسام 3-4">Sections 3–4</span></h4>
+              <p class="text-sm" style="color:var(--text-muted);" data-en="Engineering Management Gap: Supply vs demand by sector and region. Top 50 employers hiring table." data-ar="فجوة إدارة الهندسة: العرض مقابل الطلب حسب القطاع والمنطقة. جدول أفضل 50 شركة توظف.">Engineering Management Gap: Supply vs demand by sector and region. Top 50 employers hiring table.</p>
+            </div>
+            <div class="card">
+              <h4 class="font-bold text-sm mb-2" style="color:var(--gold);">💰 <span data-en="Section 5" data-ar="القسم 5">Section 5</span></h4>
+              <p class="text-sm" style="color:var(--text-muted);" data-en="Salary Benchmarks: Senior Engineer → Engineering Manager → Director bands by region and sector." data-ar="معايير الرواتب: مهندس كبير → مدير هندسة → نطاقات مدير تنفيذي حسب المنطقة والقطاع.">Salary Benchmarks: Senior Engineer → Engineering Manager → Director bands by region and sector.</p>
+            </div>
+            <div class="card">
+              <h4 class="font-bold text-sm mb-2" style="color:var(--gold);">🌆 <span data-en="Section 6" data-ar="القسم 6">Section 6</span></h4>
+              <p class="text-sm" style="color:var(--text-muted);" data-en="Giga-Project Pipeline: NEOM, Red Sea, Roshn, Diriyah, Qiddiya, AlUla — status, roles needed, timeline." data-ar="خط المشاريع الضخمة: نيوم، البحر الأحمر، روشن، الدرعية، القدية، العلا — الحالة، الأدوار المطلوبة، الجدول الزمني.">Giga-Project Pipeline: NEOM, Red Sea, Roshn, Diriyah, Qiddiya, AlUla — status, roles needed, timeline.</p>
+            </div>
+            <div class="card">
+              <h4 class="font-bold text-sm mb-2" style="color:var(--gold);">🎓 <span data-en="Sections 7–8" data-ar="الأقسام 7-8">Sections 7–8</span></h4>
+              <p class="text-sm" style="color:var(--text-muted);" data-en="Education Landscape + GW × JIC Case: Comparison table (local MBA vs UK online vs GW EM). Why GW, why online, why JIC, why now." data-ar="مشهد التعليم + حالة GW × JIC: جدول مقارنة (MBA محلي vs UK online vs GW EM). لماذا GW، لماذا أونلاين، لماذا JIC، لماذا الآن.">Education Landscape + GW × JIC Case: Comparison table (local MBA vs UK online vs GW EM). Why GW, why online, why JIC, why now.</p>
+            </div>
+            <div class="card">
+              <h4 class="font-bold text-sm mb-2" style="color:var(--gold);">📊 <span data-en="Sections 9–10" data-ar="الأقسام 9-10">Sections 9–10</span></h4>
+              <p class="text-sm" style="color:var(--text-muted);" data-en="Methodology + CTA: Data sources, research method, limitations. Book consultation, download, WhatsApp, corporate inquiry." data-ar="المنهجية + CTA: مصادر البيانات، طريقة البحث، القيود. حجز استشارة، تحميل، واتساب، استفسار شركات.">Methodology + CTA: Data sources, research method, limitations. Book consultation, download, WhatsApp, corporate inquiry.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">JIC × GW Ecosystem</div>
+        <p data-en="The complete digital ecosystem for GW Engineering Management in Saudi Arabia." data-ar="النظام البيئي الرقمي الكامل لإدارة الهندسة من GW في المملكة العربية السعودية.">The complete digital ecosystem for GW Engineering Management in Saudi Arabia.</p>
+      </div>
+      <div class="footer-links">
+        <h4 data-en="Navigate" data-ar="التنقل">Navigate</h4>
+        <a href="index.html">Overview / نظرة عامة</a>
+        <a href="sprints.html">Sprints / السبرينتات</a>
+        <a href="stack.html">Stack / التقنية</a>
+        <a href="content.html">Content / المحتوى</a>
+        <a href="dashboard.html">Dashboard / لوحة التحكم</a>
+      </div>
+      <div class="footer-links">
+        <h4 data-en="Resources" data-ar="الموارد">Resources</h4>
+        <a href="https://emse.engineering.gwu.edu/ms-engineering-management" target="_blank">GW MS EM Program</a>
+        <a href="https://github.com/siyaida/dali-mission-control" target="_blank">GitHub Repository</a>
+        <a href="content.html">Content Library</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p style="font-size:0.75rem;color:var(--text-muted);">© 2026 JIC × GW Engineering Management. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+      <span class="oss-badge">● <span data-en="Built Open-Source" data-ar="مبني بمصدر مفتوح">Built Open-Source</span></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html data-lang="en" dir="ltr" lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics Dashboard - JIC x GW Engineering Management</title>
+<meta name="description" content="Real-time analytics preview for JIC x GW Engineering Management - Plausible traffic, PostHog funnels, Metabase KPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="perspective-grid"></div>
+
+<nav class="nav-glass">
+<div class="nav-inner">
+<a href="index.html" class="nav-logo">JIC <span>x</span> GW <span data-en="Ecosystem" data-ar="النظام البيئي">Ecosystem</span></a>
+<ul class="nav-links">
+<li><a href="index.html" data-en="Overview" data-ar="نظرة عامة">Overview</a></li>
+<li><a href="sprints.html" data-en="Sprints" data-ar="السبرينتات">Sprints</a></li>
+<li><a href="stack.html" data-en="Stack" data-ar="التقنية">Stack</a></li>
+<li><a href="content.html" data-en="Content" data-ar="المحتوى">Content</a></li>
+<li><a href="dashboard.html" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a></li>
+</ul>
+<div style="display:flex;align-items:center;gap:1rem;">
+<button class="lang-toggle">AR / EN</button>
+<button class="mobile-menu-btn" aria-label="Menu">&#9776;</button>
+</div>
+</div>
+</nav>
+
+<div class="mobile-drawer">
+<button class="mobile-close" aria-label="Close">&times;</button>
+<a href="index.html">Overview / نظرة عامة</a>
+<a href="sprints.html">Sprints / السبرينتات</a>
+<a href="stack.html">Stack / التقنية</a>
+<a href="content.html">Content / المحتوى</a>
+<a href="dashboard.html">Dashboard / لوحة التحكم</a>
+</div>
+
+<section class="page-header">
+<div class="glow-orb" style="top:30%;left:20%;"></div>
+<h1 class="reveal" data-en="Analytics Dashboard" data-ar="لوحة التحكم التحليلية">Analytics Dashboard</h1>
+<p class="reveal reveal-delay-1" data-en="Real-time visibility into the enrollment engine. Traffic, funnels, KPIs, alerts - all in one mission control." data-ar="رؤية فورية لمحرك التسجيل. الحركة، القمع، مؤشرات الأداء الرئيسية، التنبيهات - كلها في مركز تحكم واحد.">Real-time visibility into the enrollment engine. Traffic, funnels, KPIs, alerts - all in one mission control.</p>
+<div class="live-status mt-4 reveal reveal-delay-2">
+<span class="pulse-dot"></span>
+<span data-en="System Online - All dashboards operational" data-ar="النظام يعمل - جميع لوحات التحكم تعمل">System Online - All dashboards operational</span>
+</div>
+</section>
+
+<section class="section" style="padding-top:0;">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+<div class="dash-panel reveal">
+<h3>&#128202; <span data-en="Plausible - Traffic" data-ar="Plausible - الحركة">Plausible - Traffic</span></h3>
+<div class="grid grid-cols-4 gap-3 mb-4">
+<div class="card text-center p-3">
+<div class="text-xl font-bold font-mono" style="color:var(--cyan);">12.5K</div>
+<div class="text-xs" style="color:var(--text-muted);" data-en="Visitors (7d)" data-ar="زائر (7 أيام)">Visitors (7d)</div>
+</div>
+<div class="card text-center p-3">
+<div class="text-xl font-bold font-mono" style="color:var(--cyan);">28.3K</div>
+<div class="text-xs" style="color:var(--text-muted);" data-en="Pageviews" data-ar="عرض صفحة">Pageviews</div>
+</div>
+<div class="card text-center p-3">
+<div class="text-xl font-bold font-mono" style="color:var(--success);">42%</div>
+<div class="text-xs" style="color:var(--text-muted);" data-en="Bounce Rate" data-ar="معدل الارتداد">Bounce Rate</div>
+</div>
+<div class="card text-center p-3">
+<div class="text-xl font-bold font-mono" style="color:var(--gold);">2:34</div>
+<div class="text-xs" style="color:var(--text-muted);" data-en="Avg Duration" data-ar="متوسط المدة">Avg Duration</div>
+</div>
+</div>
+<div class="bar-chart mb-4">
+<div class="bar-item"><div class="bar-fill" data-height="45" data-value="1.2K" style="height:0%"></div><span class="bar-label">Mon</span></div>
+<div class="bar-item"><div class="bar-fill" data-height="62" data-value="1.8K" style="height:0%"></div><span class="bar-label">Tue</span></div>
+<div class="bar-item"><div class="bar-fill" data-height="55" data-value="1.5K" style="height:0%"></div><span class="bar-label">Wed</span></div>
+<div class="bar-item"><div class="bar-fill" data-height="78" data-value="2.3K" style="height:0%"></div><span class="bar-label">Thu</span></div>
+<div class="bar-item"><div class="bar-fill" data-height="85" data-value="2.6K" style="height:0%"></div><span class="bar-label">Fri</span></div>
+<div class="bar-item"><div class="bar-fill" data-height="70" data-value="2.0K" style="height:0%"></div><span class="bar-label">Sat</span></div>
+<div class="bar-item"><div class="bar-fill" data-height="95" data-value="3.1K" style="height:0%"></div><span class="bar-label">Sun</span></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<h4 class="text-xs font-bold mb-2" style="color:var(--text-muted);" data-en="Top Sources" data-ar="أهم المصادر">Top Sources</h4>
+<div class="space-y-1 text-xs">
+<div class="flex justify-between"><span style="color:var(--text-muted);">Google Ads</span><span class="font-mono" style="color:var(--cyan);">35%</span></div>
+<div class="flex justify-between"><span style="color:var(--text-muted);">Meta (FB+IG)</span><span class="font-mono" style="color:var(--cyan);">28%</span></div>
+<div class="flex justify-between"><span style="color:var(--text-muted);">Organic Search</span><span class="font-mono" style="color:var(--cyan);">18%</span></div>
+<div class="flex justify-between"><span style="color:var(--text-muted);">LinkedIn</span><span class="font-mono" style="color:var(--cyan);">12%</span></div>
+<div class="flex justify-between"><span style="color:var(--text-muted);">Direct / WhatsApp</span><span class="font-mono" style="color:var(--cyan);">7%</span></div>
+</div>
+</div>
+<div>
+<h4 class="text-xs font-bold mb-2" style="color:var(--text-muted);" data-en="Device Breakdown" data-ar="تحليل الأجهزة">Device Breakdown</h4>
+<div class="space-y-1 text-xs">
+<div class="flex justify-between"><span style="color:var(--text-muted);">Mobile</span><span class="font-mono" style="color:var(--cyan);">68%</span></div>
+<div class="flex justify-between"><span style="color:var(--text-muted);">Desktop</span><span class="font-mono" style="color:var(--cyan);">27%</span></div>
+<div class="flex justify-between"><span style="color:var(--text-muted);">Tablet</span><span class="font-mono" style="color:var(--cyan);">5%</span></div>
+</div>
+<h4 class="text-xs font-bold mb-2 mt-3" style="color:var(--text-muted);" data-en="UTM Campaigns" data-ar="حملات UTM">UTM Campaigns</h4>
+<div class="space-y-1 text-xs">
+<div class="flex justify-between"><span style="color:var(--text-muted);">cohort1_central_awareness</span><span class="font-mono" style="color:var(--cyan);">4.2K</span></div>
+<div class="flex justify-between"><span style="color:var(--text-muted);">cohort1_eastern_consideration</span><span class="font-mono" style="color:var(--cyan);">3.1K</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="dash-panel reveal reveal-delay-1">
+<h3>&#128269; <span data-en="PostHog - Funnel" data-ar="PostHog - القمع">PostHog - Funnel</span></h3>
+<div class="funnel mt-4">
+<div class="funnel-step"><div class="funnel-bar" data-width="100" style="width:0%">Landing Page View</div><span class="funnel-pct">100%</span></div>
+<div class="funnel-step"><div class="funnel-bar" data-width="60" style="width:0%">Scroll to CTA Section</div><span class="funnel-pct">60%</span></div>
+<div class="funnel-step"><div class="funnel-bar" data-width="15" style="width:0%">Click CTA - Book/WhatsApp</div><span class="funnel-pct">15%</span></div>
+<div class="funnel-step"><div class="funnel-bar" data-width="8" style="width:0%">Complete Booking / Chat</div><span class="funnel-pct">8%</span></div>
+<div class="funnel-step"><div class="funnel-bar" data-width="5" style="width:0%">Attend Consultation</div><span class="funnel-pct">5%</span></div>
+<div class="funnel-step"><div class="funnel-bar" data-width="2" style="width:0%">Submit Application</div><span class="funnel-pct">2%</span></div>
+<div class="funnel-step"><div class="funnel-bar" data-width="1" style="width:0%">Pay Enrollment Deposit</div><span class="funnel-pct">1%</span></div>
+</div>
+<div class="mt-4 grid grid-cols-3 gap-3">
+<div class="card p-3 text-center">
+<div class="text-lg font-bold font-mono" style="color:var(--success);">250</div>
+<div class="text-xs" style="color:var(--text-muted);" data-en="Consultations" data-ar="استشارات">Consultations</div>
+</div>
+<div class="card p-3 text-center">
+<div class="text-lg font-bold font-mono" style="color:var(--gold);">50</div>
+<div class="text-xs" style="color:var(--text-muted);" data-en="Applications" data-ar="طلبات">Applications</div>
+</div>
+<div class="card p-3 text-center">
+<div class="text-lg font-bold font-mono" style="color:var(--cyan);">10</div>
+<div class="text-xs" style="color:var(--text-muted);" data-en="Enrollments" data-ar="تسجيلات">Enrollments</div>
+</div>
+</div>
+</div>
+
+<div class="dash-panel reveal">
+<h3>&#128200; <span data-en="Metabase - CRM KPIs" data-ar="Metabase - مؤشرات CRM">Metabase - CRM KPIs</span></h3>
+<div class="grid grid-cols-3 gap-4 mb-4">
+<div class="text-center">
+<div class="gauge">
+<svg viewBox="0 0 100 100"><circle class="gauge-bg" cx="50" cy="50" r="40"></circle><circle class="gauge-fill" data-percent="18" cx="50" cy="50" r="40" transform="rotate(-90 50 50)" stroke-dasharray="251" stroke-dashoffset="251"></circle></svg>
+<div class="gauge-value">18%</div>
+</div>
+<div class="gauge-label" data-en="MQL Rate" data-ar="معدل MQL">MQL Rate</div>
+</div>
+<div class="text-center">
+<div class="gauge">
+<svg viewBox="0 0 100 100"><circle class="gauge-bg" cx="50" cy="50" r="40"></circle><circle class="gauge-fill" data-percent="12" cx="50" cy="50" r="40" transform="rotate(-90 50 50)" stroke-dasharray="251" stroke-dashoffset="251"></circle></svg>
+<div class="gauge-value">12%</div>
+</div>
+<div class="gauge-label" data-en="SQL Rate" data-ar="معدل SQL">SQL Rate</div>
+</div>
+<div class="text-center">
+<div class="gauge">
+<svg viewBox="0 0 100 100"><circle class="gauge-bg" cx="50" cy="50" r="40"></circle><circle class="gauge-fill" data-percent="4" cx="50" cy="50" r="40" transform="rotate(-90 50 50)" stroke-dasharray="251" stroke-dashoffset="251"></circle></svg>
+<div class="gauge-value">4%</div>
+</div>
+<div class="gauge-label" data-en="Enrollment Rate" data-ar="معدل التسجيل">Enrollment Rate</div>
+</div>
+</div>
+<h4 class="text-xs font-bold mb-2" style="color:var(--text-muted);" data-en="Regional Performance" data-ar="الأداء الإقليمي">Regional Performance</h4>
+<div class="bar-chart mb-4" style="height:80px;">
+<div class="bar-item"><div class="bar-fill" data-height="85" data-value="4.2K" style="height:0%"></div><span class="bar-label">Central</span></div>
+<div class="bar-item"><div class="bar-fill" data-height="65" data-value="3.1K" style="height:0%"></div><span class="bar-label">Eastern</span></div>
+<div class="bar-item"><div class="bar-fill" data-height="40" data-value="1.8K" style="height:0%"></div><span class="bar-label">Western</span></div>
+<div class="bar-item"><div class="bar-fill" data-height="30" data-value="1.2K" style="height:0%"></div><span class="bar-label">Northwest</span></div>
+<div class="bar-item"><div class="bar-fill" data-height="25" data-value="0.9K" style="height:0%"></div><span class="bar-label">South</span></div>
+</div>
+<h4 class="text-xs font-bold mb-2" style="color:var(--text-muted);" data-en="SQL Queries" data-ar="استعلامات SQL">SQL Queries</h4>
+<div class="terminal">
+<div class="terminal-body" style="padding:0.75rem;font-size:0.7rem;">
+<div><span class="comment">-- Lead Volume (30 days)</span></div>
+<div><span class="cmd">SELECT</span> DATE(created_at), region, channel, <span class="cmd">COUNT</span>(*) <span class="cmd">FROM</span> leads <span class="cmd">GROUP BY</span> DATE(created_at), region, channel;</div>
+<div style="margin-top:0.5rem;"><span class="comment">-- Conversion Rates</span></div>
+<div><span class="cmd">SELECT</span> status, <span class="cmd">COUNT</span>(*), <span class="cmd">AVG</span>(engagement_score) <span class="cmd">FROM</span> leads <span class="cmd">GROUP BY</span> status;</div>
+</div>
+</div>
+</div>
+
+<div class="dash-panel reveal reveal-delay-1">
+<h3>&#128176; <span data-en="Financial KPIs" data-ar="المؤشرات المالية">Financial KPIs</span></h3>
+<div class="grid grid-cols-2 gap-3 mb-4">
+<div class="card p-3">
+<div class="text-xs" style="color:var(--text-muted);" data-en="Customer Acquisition Cost" data-ar="تكلفة اكتساب العميل">Customer Acquisition Cost</div>
+<div class="text-2xl font-bold font-mono" style="color:var(--cyan);">SAR 4,800</div>
+<div class="text-xs" style="color:var(--success);" data-en="Target: below SAR 10,000" data-ar="الهدف: أقل من 10,000 ريال">Target: below SAR 10,000</div>
+</div>
+<div class="card p-3">
+<div class="text-xs" style="color:var(--text-muted);" data-en="Lifetime Value (LTV)" data-ar="القيمة الدائمة">Lifetime Value (LTV)</div>
+<div class="text-2xl font-bold font-mono" style="color:var(--gold);">SAR 70,740</div>
+<div class="text-xs" style="color:var(--text-muted);" data-en="GW tuition + JIC onboarding" data-ar="رسوم GW + onboarding JIC">GW tuition + JIC onboarding</div>
+</div>
+<div class="card p-3">
+<div class="text-xs" style="color:var(--text-muted);" data-en="LTV:CAC Ratio" data-ar="نسبة LTV:CAC">LTV:CAC Ratio</div>
+<div class="text-2xl font-bold font-mono" style="color:var(--success);">14.7:1</div>
+<div class="text-xs" style="color:var(--success);" data-en="Excellent (above 3:1)" data-ar="ممتاز (أعلى من 3:1)">Excellent (above 3:1)</div>
+</div>
+<div class="card p-3">
+<div class="text-xs" style="color:var(--text-muted);" data-en="Monthly Ad Spend" data-ar="الإنفاق الإعلاني الشهري">Monthly Ad Spend</div>
+<div class="text-2xl font-bold font-mono" style="color:var(--orange);">SAR 48,000</div>
+<div class="text-xs" style="color:var(--text-muted);" data-en="~$12,800 USD" data-ar="~12,800 دولار">~$12,800 USD</div>
+</div>
+</div>
+<h4 class="text-xs font-bold mb-2" style="color:var(--text-muted);" data-en="Source Attribution" data-ar="نسبة المصدر">Source Attribution</h4>
+<div class="overflow-x-auto">
+<table class="data-table alert-table">
+<thead>
+<tr><th data-en="Source" data-ar="المصدر">Source</th><th data-en="Leads" data-ar="العملاء المتوقعون">Leads</th><th data-en="Enrollments" data-ar="التسجيلات">Enrollments</th><th data-en="Conv. Rate" data-ar="معدل التحويل">Conv. Rate</th></tr>
+</thead>
+<tbody>
+<tr><td>Google Ads</td><td class="font-mono">4,375</td><td class="font-mono">5</td><td class="font-mono" style="color:var(--success);">0.11%</td></tr>
+<tr><td>Meta (FB+IG)</td><td class="font-mono">3,500</td><td class="font-mono">3</td><td class="font-mono" style="color:var(--success);">0.09%</td></tr>
+<tr><td>LinkedIn</td><td class="font-mono">1,500</td><td class="font-mono">1</td><td class="font-mono" style="color:var(--orange);">0.07%</td></tr>
+<tr><td>Organic</td><td class="font-mono">2,250</td><td class="font-mono">1</td><td class="font-mono" style="color:var(--orange);">0.04%</td></tr>
+<tr><td>WhatsApp/Direct</td><td class="font-mono">875</td><td class="font-mono">0</td><td class="font-mono" style="color:var(--danger);">0.00%</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="dash-panel mt-6 reveal">
+<h3>&#128680; <span data-en="Alert Configuration" data-ar="إعدادات التنبيه">Alert Configuration</span></h3>
+<div class="overflow-x-auto">
+<table class="data-table alert-table">
+<thead>
+<tr><th data-en="Alert" data-ar="التنبيه">Alert</th><th data-en="Condition" data-ar="الشرط">Condition</th><th data-en="Channel" data-ar="القناة">Channel</th><th data-en="Recipient" data-ar="المستلم">Recipient</th></tr>
+</thead>
+<tbody>
+<tr><td><span class="alert-high">&#128680;</span> <span data-en="Enrollment rate drop" data-ar="انخفاض معدل التسجيل">Enrollment rate drop</span></td><td data-en="below 10% for 3 days" data-ar="أقل من 10% لمدة 3 أيام">below 10% for 3 days</td><td>Email + WhatsApp</td><td data-en="Marketing Lead" data-ar="رئيس التسويق">Marketing Lead</td></tr>
+<tr><td><span class="alert-high">&#128680;</span> <span data-en="Lead volume drop" data-ar="انخفاض حجم العملاء">Lead volume drop</span></td><td data-en="below 50% of 7-day avg" data-ar="أقل من 50% من متوسط 7 أيام">below 50% of 7-day avg</td><td>Email</td><td data-en="Marketing Team" data-ar="فريق التسويق">Marketing Team</td></tr>
+<tr><td><span class="alert-high">&#128680;</span> <span data-en="High CAC" data-ar="CAC مرتفع">High CAC</span></td><td data-en="CAC above SAR 10,000" data-ar="CAC أعلى من 10,000 ريال">CAC above SAR 10,000</td><td>Email</td><td data-en="Leadership" data-ar="القيادة">Leadership</td></tr>
+<tr><td><span class="alert-low">&#9989;</span> <span data-en="Milestone: 10 enrollments" data-ar="علامة: 10 تسجيلات">Milestone: 10 enrollments</span></td><td data-en="Count equals 10" data-ar="العدد يساوي 10">Count equals 10</td><td>WhatsApp Group</td><td data-en="All Teams" data-ar="جميع الفرق">All Teams</td></tr>
+<tr><td><span class="alert-low">&#9989;</span> <span data-en="Milestone: 50 consultations" data-ar="علامة: 50 استشارة">Milestone: 50 consultations</span></td><td data-en="Count equals 50" data-ar="العدد يساوي 50">Count equals 50</td><td>Email</td><td data-en="Admissions" data-ar="القبول">Admissions</td></tr>
+<tr><td><span class="alert-medium">&#9888;&#65039;</span> <span data-en="Stalled leads" data-ar="عملاء متوقفون">Stalled leads</span></td><td data-en="No contact in 14+ days" data-ar="لا تواصل لمدة 14+ يوماً">No contact in 14+ days</td><td>CRM Task</td><td data-en="Assigned Rep" data-ar="الممثل المكلف">Assigned Rep</td></tr>
+<tr><td><span class="alert-medium">&#9888;&#65039;</span> <span data-en="Low engagement" data-ar="تفاعل منخفض">Low engagement</span></td><td data-en="Score below 20" data-ar="الدرجة أقل من 20">Score below 20</td><td>CRM Alert</td><td data-en="Assigned Rep" data-ar="الممثل المكلف">Assigned Rep</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="dash-panel mt-6 reveal">
+<h3>&#128203; <span data-en="Daily Report Preview" data-ar="معاينة التقرير اليومي">Daily Report Preview</span></h3>
+<div class="terminal">
+<div class="terminal-body">
+<div><span class="comment"># Daily Report - 2026-05-08 09:00 KSA</span></div>
+<div style="margin-top:0.5rem;"><span class="cmd">Traffic:</span> 1,847 visitors (+12% WoW) | 4,203 pageviews (+15%)</div>
+<div><span class="cmd">Leads:</span> 42 new | 18 qualified | 8 consultations booked | 2 applications | 0 enrollments</div>
+<div><span class="cmd">Funnel:</span> LP to CTA 14.2% | CTA to Booking 52% | Booking to Attendance 68% | App to Enroll 25%</div>
+<div><span class="cmd">Revenue:</span> SAR 0 (pending apps) | CAC: N/A | LTV: SAR 70,740</div>
+<div><span class="cmd">Top Region:</span> Central (46%) | Top Source: Google Ads (38%)</div>
+<div style="margin-top:0.5rem;"><span class="cmd">Status:</span> <span style="color:var(--success);">All systems operational. No alerts.</span></div>
+<div style="margin-top:0.5rem;"><span class="cmd">$</span> <span class="str">generate-report --format=daily --recipients=team@jic.edu.sa</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="footer-grid">
+<div>
+<div class="footer-brand">JIC x GW Ecosystem</div>
+<p data-en="The complete digital ecosystem for GW Engineering Management in Saudi Arabia." data-ar="النظام البيئي الرقمي الكامل لإدارة الهندسة من GW في المملكة العربية السعودية.">The complete digital ecosystem for GW Engineering Management in Saudi Arabia.</p>
+</div>
+<div class="footer-links">
+<h4 data-en="Navigate" data-ar="التنقل">Navigate</h4>
+<a href="index.html">Overview / نظرة عامة</a>
+<a href="sprints.html">Sprints / السبرينتات</a>
+<a href="stack.html">Stack / التقنية</a>
+<a href="content.html">Content / المحتوى</a>
+<a href="dashboard.html">Dashboard / لوحة التحكم</a>
+</div>
+<div class="footer-links">
+<h4 data-en="Resources" data-ar="الموارد">Resources</h4>
+<a href="https://emse.engineering.gwu.edu/ms-engineering-management" target="_blank">GW MS EM Program</a>
+<a href="https://github.com/siyaida/dali-mission-control" target="_blank">GitHub Repository</a>
+<a href="content.html">Content Library</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p style="font-size:0.75rem;color:var(--text-muted);">&#169; 2026 JIC x GW Engineering Management. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+<span class="oss-badge">&#9679; <span data-en="Built Open-Source" data-ar="مبني بمصدر مفتوح">Built Open-Source</span></span>
+</div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

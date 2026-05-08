@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html data-lang="en" dir="ltr" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JIC × GW Engineering Management — Digital Ecosystem</title>
+  <meta name="description" content="The complete digital ecosystem for GW × JIC Engineering Management — 12 sprints, 50 employers, full analytics, zero lock-in.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Background Grid -->
+  <div class="perspective-grid"></div>
+
+  <!-- Navigation -->
+  <nav class="nav-glass">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">JIC <span>×</span> GW <span data-en="Ecosystem" data-ar="النظام البيئي">Ecosystem</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-en="Overview" data-ar="نظرة عامة">Overview</a></li>
+        <li><a href="sprints.html" data-en="Sprints" data-ar="السبرينتات">Sprints</a></li>
+        <li><a href="stack.html" data-en="Stack" data-ar="التقنية">Stack</a></li>
+        <li><a href="content.html" data-en="Content" data-ar="المحتوى">Content</a></li>
+        <li><a href="dashboard.html" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a></li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <button class="lang-toggle">AR / EN</button>
+        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer">
+    <button class="mobile-close" aria-label="Close">×</button>
+    <a href="index.html">Overview / نظرة عامة</a>
+    <a href="sprints.html">Sprints / السبرينتات</a>
+    <a href="stack.html">Stack / التقنية</a>
+    <a href="content.html">Content / المحتوى</a>
+    <a href="dashboard.html">Dashboard / لوحة التحكم</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="glow-orb hero-orb"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span data-en="MISSION ACTIVE — COHORT 1" data-ar="المهمة نشطة — الدفعة الأولى">MISSION ACTIVE — COHORT 1</span>
+      </div>
+      <h1>
+        <span data-en="The Complete Digital Ecosystem for" data-ar="النظام البيئي الرقمي الكامل لـ">The Complete Digital Ecosystem for</span>
+        <span class="gradient-text">GW × JIC</span><br>
+        <span data-en="Engineering Management" data-ar="إدارة الهندسة">Engineering Management</span>
+      </h1>
+      <p class="hero-subtitle" data-en="A 14-day, 12-sprint deployment delivering battle cards, employer intelligence, objection playbooks, CRM, automation, analytics, and full campaign infrastructure." data-ar="نشر 12 sprint خلال 14 يوماً يقدم بطاقات المعركة، وذكاء الشركات، وكتيب الاعتراضات، وCRM، والأتمتة، والتحليلات، وكامل البنية التحتية للحملة.">A 14-day, 12-sprint deployment delivering battle cards, employer intelligence, objection playbooks, CRM, automation, analytics, and full campaign infrastructure.</p>
+      <div class="typewriter" data-en="$ deploy ecosystem --region=KSA --cohort=1" data-ar="$ deploy ecosystem --region=KSA --cohort=1"></div>
+
+      <div class="stats-row">
+        <div class="stat-item reveal reveal-delay-1">
+          <span class="stat-number counter" data-count="12" data-suffix="/12">0/12</span>
+          <span class="stat-label" data-en="Sprints Delivered" data-ar="سبرينت منفذ">Sprints Delivered</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <span class="stat-number counter" data-count="50" data-suffix="">0</span>
+          <span class="stat-label" data-en="Anchor Employers" data-ar="صاحب عمل رئيسي">Anchor Employers</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <span class="stat-number counter" data-count="25" data-suffix="">0</span>
+          <span class="stat-label" data-en="Objections Covered" data-ar="اعتراض مغطى">Objections Covered</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-4">
+          <span class="stat-number counter" data-count="120" data-suffix="">0</span>
+          <span class="stat-label" data-en="Message Templates" data-ar="قالب رسالة">Message Templates</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-5">
+          <span class="stat-number counter" data-count="3" data-suffix="">0</span>
+          <span class="stat-label" data-en="n8n Workflows" data-ar="سير عمل n8n">n8n Workflows</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-5">
+          <span class="stat-number" style="font-size:1.1rem;">●●●</span>
+          <span class="stat-label" data-en="Full Analytics" data-ar="تحليلات كاملة">Full Analytics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture Diagram -->
+  <section class="section section-alt">
+    <div class="section-header reveal">
+      <h2 data-en="System Architecture" data-ar="هندسة النظام">System Architecture</h2>
+      <p data-en="From ad click to enrollment — every touchpoint tracked, every lead enriched, every decision data-driven." data-ar="من النقر على الإعلان إلى التسجيل — كل نقطة تلامس متتبعة، كل عميل محتمل مخصب، كل قرار مبني على البيانات.">From ad click to enrollment — every touchpoint tracked, every lead enriched, every decision data-driven.</p>
+    </div>
+
+    <div class="arch-flow reveal">
+      <div class="flow-node">
+        <div class="flow-icon">🌐</div>
+        <span class="flow-label" data-en="Landing Page" data-ar="صفحة الهبوط">Landing Page</span>
+      </div>
+      <div class="flow-arrow"><span class="travel-dot"></span>→</div>
+      <div class="flow-node">
+        <div class="flow-icon">📊</div>
+        <span class="flow-label">Plausible</span>
+      </div>
+      <div class="flow-arrow"><span class="travel-dot"></span>→</div>
+      <div class="flow-node">
+        <div class="flow-icon">🗄️</div>
+        <span class="flow-label" data-en="CRM" data-ar="CRM">CRM</span>
+      </div>
+      <div class="flow-arrow"><span class="travel-dot"></span>→</div>
+      <div class="flow-node">
+        <div class="flow-icon">⚡</div>
+        <span class="flow-label">n8n</span>
+      </div>
+      <div class="flow-arrow"><span class="travel-dot"></span>→</div>
+      <div class="flow-node">
+        <div class="flow-icon">📈</div>
+        <span class="flow-label">Metabase</span>
+      </div>
+      <div class="flow-arrow"><span class="travel-dot"></span>→</div>
+      <div class="flow-node">
+        <div class="flow-icon">🔍</div>
+        <span class="flow-label">PostHog</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Executive Summary -->
+  <section class="section">
+    <div class="section-header reveal">
+      <h2 data-en="Executive Summary" data-ar="الملخص التنفيذي">Executive Summary</h2>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="glass-card reveal reveal-delay-1">
+        <h3 class="text-lg font-bold mb-3" style="color:var(--cyan);" data-en="What Was Built" data-ar="ما تم بناؤه">What Was Built</h3>
+        <p class="text-sm" style="color:var(--text-muted);" data-en="In 14 days, we architected and deployed a complete digital go-to-market ecosystem for JIC's exclusive Kingdom-wide onboarding rights to GW's M.S. in Engineering Management. The system spans strategy (battle card, employer map, objection playbook), outreach (120 templates, 6 ad storyboards, info-session script), infrastructure (CRM schema, 3 n8n workflows, landing page), and intelligence (KPI dashboard spec, lead magnet outline, MOU template)." data-ar="في 14 يوماً، صممنا ونشرنا نظاماً رقمياً كاملاً للذهاب إلى السوق لحقوق JIC الحصرية على مستوى المملكة في برنامج ماجستير إدارة الهندسة من GW. يشمل النظام الاستراتيجية (بطاقة المعركة، خريطة الشركات، كتيب الاعتراضات)، والتواصل (120 قالباً، 6 لوحات إعلانية، سكريبت جلسة المعلومات)، والبنية التحتية (سكيما CRM، 3 سير عمل n8n، صفحة الهبوط)، والذكاء (مواصفات لوحة KPI، مخطط المغناطيس الرصاص، نموذج المذكرة).">In 14 days, we architected and deployed a complete digital go-to-market ecosystem for JIC's exclusive Kingdom-wide onboarding rights to GW's M.S. in Engineering Management. The system spans strategy (battle card, employer map, objection playbook), outreach (120 templates, 6 ad storyboards, info-session script), infrastructure (CRM schema, 3 n8n workflows, landing page), and intelligence (KPI dashboard spec, lead magnet outline, MOU template).</p>
+      </div>
+      <div class="glass-card reveal reveal-delay-2">
+        <h3 class="text-lg font-bold mb-3" style="color:var(--gold);" data-en="Why It Matters" data-ar="لماذا هذا مهم">Why It Matters</h3>
+        <p class="text-sm" style="color:var(--text-muted);" data-en="Vision 2030 has detonated demand for engineering leaders across NEOM, Red Sea Global, Roshn, Qiddiya, AlUla, and the entire PIF portfolio. Saudi Arabia needs engineering managers — not just engineers. JIC holds the exclusive pathway to a top-tier U.S. master's degree designed for exactly that transition. This ecosystem turns that exclusivity into enrolled students." data-ar="فجّرت رؤية 2030 الطلب على قادة الهندسة عبر نيوم والبحر الأحمر العالمية وروشن والقدية والعلا وكامل محفظة الصندوق. المملكة العربية السعودية تحتاج مديري هندسة — ليس فقط مهندسين. JIC تمتلك المسار الحصري لدرجة الماجستير الأمريكية من الدرجة الأولى المصممة لهذا التحول بالتحديد. هذا النظام يحول تلك الحصرية إلى طلاب مسجلين.">Vision 2030 has detonated demand for engineering leaders across NEOM, Red Sea Global, Roshn, Qiddiya, AlUla, and the entire PIF portfolio. Saudi Arabia needs engineering managers — not just engineers. JIC holds the exclusive pathway to a top-tier U.S. master's degree designed for exactly that transition. This ecosystem turns that exclusivity into enrolled students.</p>
+      </div>
+    </div>
+
+    <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+      <div class="card text-center">
+        <div class="text-2xl font-bold font-mono" style="color:var(--cyan);">Day 1</div>
+        <div class="text-xs mt-1" style="color:var(--text-muted);" data-en="Battle Card" data-ar="بطاقة المعركة">Battle Card</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-2xl font-bold font-mono" style="color:var(--cyan);">Day 5</div>
+        <div class="text-xs mt-1" style="color:var(--text-muted);" data-en="CRM + Workflows" data-ar="CRM + سير العمل">CRM + Workflows</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-2xl font-bold font-mono" style="color:var(--cyan);">Day 10</div>
+        <div class="text-xs mt-1" style="color:var(--text-muted);" data-en="Ads + Content" data-ar="إعلانات + محتوى">Ads + Content</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-2xl font-bold font-mono" style="color:var(--cyan);">Day 14</div>
+        <div class="text-xs mt-1" style="color:var(--text-muted);" data-en="Dashboard Live" data-ar="لوحة التحكم تعمل">Dashboard Live</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sprint Preview -->
+  <section class="section section-alt">
+    <div class="section-header reveal">
+      <h2 data-en="12 Sprints. 12 Deliverables." data-ar="12 sprint. 12 مخرج.">12 Sprints. 12 Deliverables.</h2>
+      <p data-en="Every sprint is a mission-critical component of the enrollment engine." data-ar="كل sprint هو مكون حاسم لمحرك التسجيل.">Every sprint is a mission-critical component of the enrollment engine.</p>
+    </div>
+
+    <div class="bento-grid">
+      <a href="sprints.html#sprint1" class="bento-item reveal reveal-delay-1" style="text-decoration:none;color:inherit;">
+        <div class="item-number">SPRINT 01</div>
+        <h3>⚔️ <span data-en="Battle Card" data-ar="بطاقة المعركة">Battle Card</span></h3>
+        <p data-en="ICP definitions, value propositions, competitive landscape, pricing." data-ar="تعريفات ICP، عروض القيمة، المشهد التنافسي، التسعير.">ICP definitions, value propositions, competitive landscape, pricing.</p>
+      </a>
+      <a href="sprints.html#sprint2" class="bento-item reveal reveal-delay-2" style="text-decoration:none;color:inherit;">
+        <div class="item-number">SPRINT 02</div>
+        <h3>🏛️ <span data-en="Top-50 Employers" data-ar="أفضل 50 شركة">Top-50 Employers</span></h3>
+        <p data-en="Region-by-region breakdown of PIF-backed and sovereign champions." data-ar="التحليل الإقليمي للشركات المدعومة من الصندوق والبطولات السيادية.">Region-by-region breakdown of PIF-backed and sovereign champions.</p>
+      </a>
+      <a href="sprints.html#sprint3" class="bento-item reveal reveal-delay-3" style="text-decoration:none;color:inherit;">
+        <div class="item-number">SPRINT 03</div>
+        <h3>🛡️ <span data-en="Objection Playbook" data-ar="كتيب الاعتراضات">Objection Playbook</span></h3>
+        <p data-en="25 objections × counter-arguments with proof points and regional variants." data-ar="25 اعتراض × حجج مضادة مع نقاط إثبات ومتغيرات إقليمية.">25 objections × counter-arguments with proof points and regional variants.</p>
+      </a>
+      <a href="sprints.html#sprint4" class="bento-item reveal reveal-delay-4" style="text-decoration:none;color:inherit;">
+        <div class="item-number">SPRINT 04</div>
+        <h3>💬 <span data-en="120 Templates" data-ar="120 قالباً">120 Templates</span></h3>
+        <p data-en="Email, WhatsApp, LinkedIn — cold, warm, nurture, re-engagement." data-ar="بريد، واتساب، لينكدإن — باردة، دافئة، تغذية، إعادة تفاعل.">Email, WhatsApp, LinkedIn — cold, warm, nurture, re-engagement.</p>
+      </a>
+      <a href="sprints.html#sprint5" class="bento-item reveal reveal-delay-5" style="text-decoration:none;color:inherit;">
+        <div class="item-number">SPRINT 05</div>
+        <h3>🌐 <span data-en="Landing Page" data-ar="صفحة الهبوط">Landing Page</span></h3>
+        <p data-en="Astro + Tailwind, RTL, bilingual, conversion-optimized, Plausible-tracked." data-ar="Astro + Tailwind، RTL، ثنائي اللغة، محسن للتحويل، متتبع بـ Plausible.">Astro + Tailwind, RTL, bilingual, conversion-optimized, Plausible-tracked.</p>
+      </a>
+      <a href="sprints.html#sprint6" class="bento-item reveal reveal-delay-1" style="text-decoration:none;color:inherit;">
+        <div class="item-number">SPRINT 06</div>
+        <h3>🗄️ <span data-en="CRM Schema" data-ar="سكيما CRM">CRM Schema</span></h3>
+        <p data-en="EspoCRM + Twenty schemas with Lead, Company, Activity, KPI entities." data-ar="سكيما EspoCRM + Twenty مع كيانات Lead وCompany وActivity وKPI.">EspoCRM + Twenty schemas with Lead, Company, Activity, KPI entities.</p>
+      </a>
+      <a href="sprints.html#sprint7" class="bento-item reveal reveal-delay-2" style="text-decoration:none;color:inherit;">
+        <div class="item-number">SPRINT 07</div>
+        <h3>⚡ <span data-en="n8n Workflows" data-ar="سير عمل n8n">n8n Workflows</span></h3>
+        <p data-en="Lead enrichment, multi-channel nurture, KPI capture + dashboard feed." data-ar="إثراء العملاء المتوقعين، التغذية متعددة القنوات، التقاط KPI + تغذية لوحة التحكم.">Lead enrichment, multi-channel nurture, KPI capture + dashboard feed.</p>
+      </a>
+      <a href="sprints.html#sprint8" class="bento-item reveal reveal-delay-3" style="text-decoration:none;color:inherit;">
+        <div class="item-number">SPRINT 08</div>
+        <h3>🎬 <span data-en="Info-Session Script" data-ar="سكريبت جلسة المعلومات">Info-Session Script</span></h3>
+        <p data-en="45-min webinar script + 6 short-form storyboards for TikTok/Reels." data-ar="سكريبت webinar 45 دقيقة + 6 لوحات قصيرة لـ TikTok/Reels.">45-min webinar script + 6 short-form storyboards for TikTok/Reels.</p>
+      </a>
+      <a href="sprints.html#sprint9" class="bento-item reveal reveal-delay-4" style="text-decoration:none;color:inherit;">
+        <div class="item-number">SPRINT 09</div>
+        <h3>🤝 <span data-en="MOU Template" data-ar="نموذج المذكرة">MOU Template</span></h3>
+        <p data-en="Corporate sponsorship MOU — full, partial, cohort options. PDPL-compliant." data-ar="مذكرة رعاية الشركات — خيارات كاملة وجزئية ودفعة. متوافقة مع PDPL.">Corporate sponsorship MOU — full, partial, cohort options. PDPL-compliant.</p>
+      </a>
+      <a href="sprints.html#sprint10" class="bento-item reveal reveal-delay-5" style="text-decoration:none;color:inherit;">
+        <div class="item-number">SPRINT 10</div>
+        <h3>📊 <span data-en="Lead Magnet" data-ar="المغناطيس الرصاص">Lead Magnet</span></h3>
+        <p data-en="Saudi Engineering Leadership Index 2026 — 15-20 page gated report." data-ar="مؤشر القيادة الهندسية السعودية 2026 — تقرير مغلق 15-20 صفحة.">Saudi Engineering Leadership Index 2026 — 15-20 page gated report.</p>
+      </a>
+      <a href="sprints.html#sprint11" class="bento-item reveal reveal-delay-1" style="text-decoration:none;color:inherit;">
+        <div class="item-number">SPRINT 11</div>
+        <h3>🎯 <span data-en="Ad Creative Brief" data-ar="موجز الإعلان الإبداعي">Ad Creative Brief</span></h3>
+        <p data-en="Google Ads, Meta, Snapchat, TikTok — keywords, copy, targeting, budgets." data-ar="Google Ads، Meta، Snapchat، TikTok — كلمات مفتاحية، نصوص، استهداف، ميزانيات.">Google Ads, Meta, Snapchat, TikTok — keywords, copy, targeting, budgets.</p>
+      </a>
+      <a href="sprints.html#sprint12" class="bento-item reveal reveal-delay-2" style="text-decoration:none;color:inherit;">
+        <div class="item-number">SPRINT 12</div>
+        <h3>📈 <span data-en="KPI Dashboard" data-ar="لوحة مؤشرات الأداء">KPI Dashboard</span></h3>
+        <p data-en="Plausible traffic, PostHog funnels, Metabase SQL dashboards, alerts." data-ar="حركة مرور Plausible، قمع PostHog، لوحات Metabase SQL، تنبيهات.">Plausible traffic, PostHog funnels, Metabase SQL dashboards, alerts.</p>
+      </a>
+    </div>
+
+    <div class="text-center mt-8 reveal">
+      <a href="sprints.html" class="cta-btn" data-en="View All Sprints →" data-ar="عرض كل السبرينتات →">View All Sprints →</a>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="section">
+    <div class="section-header reveal">
+      <h2 data-en="Impact & Results" data-ar="التأثير والنتائج">Impact & Results</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="card card-glow text-center reveal reveal-delay-1">
+        <div class="text-3xl mb-3">🔓</div>
+        <h3 class="font-bold mb-2" data-en="100% Open Source" data-ar="100% مفتوح المصدر">100% Open Source</h3>
+        <p class="text-sm" style="color:var(--text-muted);" data-en="Every tool, every workflow, every line of schema is OSS. No proprietary black boxes." data-ar="كل أداة، كل سير عمل، كل سطر في السكيما هو OSS. لا صناديق سوداء ملكية.">Every tool, every workflow, every line of schema is OSS. No proprietary black boxes.</p>
+      </div>
+      <div class="card card-glow text-center reveal reveal-delay-2">
+        <div class="text-3xl mb-3">🚪</div>
+        <h3 class="font-bold mb-2" data-en="Zero Lock-in" data-ar="قفل صفري">Zero Lock-in</h3>
+        <p class="text-sm" style="color:var(--text-muted);" data-en="Port every component to a new server in under 30 minutes. You own the data, the code, the destiny." data-ar="انقل كل مكون إلى خادم جديد في أقل من 30 دقيقة. أنت تمتلك البيانات والكود والمصير.">Port every component to a new server in under 30 minutes. You own the data, the code, the destiny.</p>
+      </div>
+      <div class="card card-glow text-center reveal reveal-delay-3">
+        <div class="text-3xl mb-3">🛡️</div>
+        <h3 class="font-bold mb-2" data-en="PDPL Compliant" data-ar="متوافق مع PDPL">PDPL Compliant</h3>
+        <p class="text-sm" style="color:var(--text-muted);" data-en="Saudi Personal Data Protection Law built into CRM schema, MOU, and all data flows." data-ar="قانون حماية البيانات الشخصية السعودي مدمج في سكيما CRM والمذكرة وجميع تدفقات البيانات.">Saudi Personal Data Protection Law built into CRM schema, MOU, and all data flows.</p>
+      </div>
+      <div class="card card-glow text-center reveal reveal-delay-4">
+        <div class="text-3xl mb-3">🌐</div>
+        <h3 class="font-bold mb-2" data-en="Fully Bilingual" data-ar="ثنائي اللغة بالكامل">Fully Bilingual</h3>
+        <p class="text-sm" style="color:var(--text-muted);" data-en="Every page, every template, every dashboard — Arabic + English, switchable instantly." data-ar="كل صفحة، كل قالب، كل لوحة تحكم — عربي + إنجليزي، قابل للتبديل فورياً.">Every page, every template, every dashboard — Arabic + English, switchable instantly.</p>
+      </div>
+      <div class="card card-glow text-center reveal reveal-delay-5">
+        <div class="text-3xl mb-3">🇸🇦</div>
+        <h3 class="font-bold mb-2" data-en="Kingdom-wide" data-ar="على مستوى المملكة">Kingdom-wide</h3>
+        <p class="text-sm" style="color:var(--text-muted);" data-en="Central, Western, Eastern, Northwest, South — 5 regions, 50 employers, full coverage." data-ar="الوسطى، الغربية، الشرقية، الشمالية الغربية، الجنوبية — 5 مناطق، 50 شركة، تغطية كاملة.">Central, Western, Eastern, Northwest, South — 5 regions, 50 employers, full coverage.</p>
+      </div>
+      <div class="card card-glow text-center reveal reveal-delay-5">
+        <div class="text-3xl mb-3">⚡</div>
+        <h3 class="font-bold mb-2" data-en="Real-time Analytics" data-ar="تحليلات فورية">Real-time Analytics</h3>
+        <p class="text-sm" style="color:var(--text-muted);" data-en="Plausible + PostHog + Metabase + n8n alerts = full visibility into the enrollment engine." data-ar="Plausible + PostHog + Metabase + تنبيهات n8n = رؤية كاملة لمحرك التسجيل.">Plausible + PostHog + Metabase + n8n alerts = full visibility into the enrollment engine.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section section-alt">
+    <div class="reveal">
+      <h2 class="text-3xl font-bold mb-4" data-en="Ready to Launch Cohort 1?" data-ar="مستعد لإطلاق الدفعة الأولى؟">Ready to Launch Cohort 1?</h2>
+      <p class="mb-8" style="color:var(--text-muted);" data-en="The ecosystem is deployed. The funnels are built. The only variable left is execution." data-ar="النظام البيئي منشور. القمع مبني. المتغير الوحيد المتبقي هو التنفيذ.">The ecosystem is deployed. The funnels are built. The only variable left is execution.</p>
+
+      <div class="terminal max-w-2xl mx-auto mb-8">
+        <div class="terminal-header">
+          <span class="terminal-dot" style="background:var(--danger);"></span>
+          <span class="terminal-dot" style="background:var(--orange);"></span>
+          <span class="terminal-dot" style="background:var(--success);"></span>
+          <span style="font-size:0.7rem;color:var(--text-muted);margin-left:auto;">jic-gw@mission-control:~$</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="cmd">$</span> <span class="str">./launch-cohort1.sh --region=all --partners=50</span></div>
+          <div class="comment"># Loading battle card...</div>
+          <div class="comment"># Loading employer map (50 anchors)...</div>
+          <div class="comment"># Loading objection playbook (25 counters)...</div>
+          <div class="comment"># Loading 120 message templates...</div>
+          <div class="comment"># Initializing CRM + n8n workflows...</div>
+          <div class="comment"># Analytics dashboards online.</div>
+          <div style="margin-top:0.5rem;"><span class="cmd">$</span> <span class="str" style="animation:blink 1s step-end infinite;">_</span></div>
+        </div>
+      </div>
+
+      <a href="mailto:admissions@jic.edu.sa" class="cta-btn" data-en="Contact JIC Admissions →" data-ar="تواصل مع قبول JIC →">Contact JIC Admissions →</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">JIC × GW Ecosystem</div>
+        <p data-en="The complete digital ecosystem for GW Engineering Management in Saudi Arabia." data-ar="النظام البيئي الرقمي الكامل لإدارة الهندسة من GW في المملكة العربية السعودية.">The complete digital ecosystem for GW Engineering Management in Saudi Arabia.</p>
+      </div>
+      <div class="footer-links">
+        <h4 data-en="Navigate" data-ar="التنقل">Navigate</h4>
+        <a href="index.html">Overview / نظرة عامة</a>
+        <a href="sprints.html">Sprints / السبرينتات</a>
+        <a href="stack.html">Stack / التقنية</a>
+        <a href="content.html">Content / المحتوى</a>
+        <a href="dashboard.html">Dashboard / لوحة التحكم</a>
+      </div>
+      <div class="footer-links">
+        <h4 data-en="Resources" data-ar="الموارد">Resources</h4>
+        <a href="https://emse.engineering.gwu.edu/ms-engineering-management" target="_blank">GW MS EM Program</a>
+        <a href="https://github.com/siyaida/dali-mission-control" target="_blank">GitHub Repository</a>
+        <a href="content.html">Content Library</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p style="font-size:0.75rem;color:var(--text-muted);">© 2026 JIC × GW Engineering Management. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+      <span class="oss-badge">● <span data-en="Built Open-Source" data-ar="مبني بمصدر مفتوح">Built Open-Source</span></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
