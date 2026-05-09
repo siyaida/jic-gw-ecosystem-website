@@ -5,33 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tech Stack — JIC × GW Engineering Management</title>
   <meta name="description" content="Open-source stack powering the JIC × GW Engineering Management digital ecosystem. Zero lock-in. Full portability.">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jic-gw-ecosystem.showcase/stack.html">
+  <meta property="og:title" content="Tech Stack — JIC × GW Engineering Management">
+  <meta property="og:description" content="Open-source stack powering the JIC × GW Engineering Management digital ecosystem. Zero lock-in. Full portability.">
+  <meta property="og:image" content="https://jic-gw-ecosystem.showcase/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tech Stack — JIC × GW Engineering Management">
+  <meta name="twitter:description" content="Open-source stack powering the JIC × GW Engineering Management digital ecosystem. Zero lock-in. Full portability.">
+
+  <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="perspective-grid"></div>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <nav class="nav-glass">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo">JIC <span>×</span> GW <span data-en="Ecosystem" data-ar="النظام البيئي">Ecosystem</span></a>
-      <ul class="nav-links">
-        <li><a href="index.html" data-en="Overview" data-ar="نظرة عامة">Overview</a></li>
-        <li><a href="sprints.html" data-en="Sprints" data-ar="السبرينتات">Sprints</a></li>
-        <li><a href="stack.html" data-en="Stack" data-ar="التقنية">Stack</a></li>
-        <li><a href="content.html" data-en="Content" data-ar="المحتوى">Content</a></li>
-        <li><a href="dashboard.html" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a></li>
-      </ul>
-      <div style="display:flex;align-items:center;gap:1rem;">
-        <button class="lang-toggle">AR / EN</button>
-        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+  <!-- Background Effects -->
+  <div class="perspective-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="nav-glass" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="JIC × GW Ecosystem Home">JIC <span>×</span> GW <span data-en="Ecosystem" data-ar="النظام البيئي">Ecosystem</span></a>
+        <ul class="nav-links" role="menubar">
+          <li role="none"><a href="index.html" role="menuitem" data-en="Overview" data-ar="نظرة عامة">Overview</a></li>
+          <li role="none"><a href="sprints.html" role="menuitem" data-en="Sprints" data-ar="السبرينتات">Sprints</a></li>
+          <li role="none"><a href="stack.html" role="menuitem" data-en="Stack" data-ar="التقنية">Stack</a></li>
+          <li role="none"><a href="content.html" role="menuitem" data-en="Content" data-ar="المحتوى">Content</a></li>
+          <li role="none"><a href="dashboard.html" role="menuitem" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <button class="lang-toggle" aria-label="Switch to Arabic">AR / EN</button>
+          <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <div class="mobile-drawer">
-    <button class="mobile-close" aria-label="Close">×</button>
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile menu">
+    <button class="mobile-close" aria-label="Close menu">×</button>
     <a href="index.html">Overview / نظرة عامة</a>
     <a href="sprints.html">Sprints / السبرينتات</a>
     <a href="stack.html">Stack / التقنية</a>
@@ -39,258 +62,285 @@
     <a href="dashboard.html">Dashboard / لوحة التحكم</a>
   </div>
 
-  <!-- Page Header -->
-  <section class="page-header">
-    <div class="glow-orb" style="top:30%;left:15%;"></div>
-    <h1 class="reveal" data-en="Open-Source Stack" data-ar="التقنية مفتوحة المصدر">Open-Source Stack</h1>
-    <p class="reveal reveal-delay-1" data-en="Every component is self-hostable, portable, and vendor-independent. You own everything." data-ar="كل مكون قابل للاستضافة الذاتية، محمول، ومستقل عن البائع. أنت تمتكل كل شيء.">Every component is self-hostable, portable, and vendor-independent. You own everything.</p>
-  </section>
+  <main id="main-content">
+    <!-- Page Header -->
+    <section class="page-header" aria-label="Page header">
+      <div class="glow-orb" style="top:30%;left:15%;" aria-hidden="true"></div>
+      <div class="glow-orb orb-2" style="top:20%;right:20%;" aria-hidden="true"></div>
+      <h1 class="reveal glitch" data-text="Open-Source Stack" data-en="Open-Source Stack" data-ar="التقنية مفتوحة المصدر">Open-Source Stack</h1>
+      <p class="reveal reveal-delay-1" data-en="Every component is self-hostable, portable, and vendor-independent. You own everything." data-ar="كل مكون قابل للاستضافة الذاتية، محمول، ومستقل عن البائع. أنت تمتكل كل شيء.">Every component is self-hostable, portable, and vendor-independent. You own everything.</p>
+    </section>
 
-  <!-- Architecture Diagram -->
-  <section class="section" style="padding-top:0;">
-    <div class="section-header reveal">
-      <h2 data-en="System Architecture" data-ar="هندسة النظام">System Architecture</h2>
-    </div>
-    <div class="glass-card reveal">
-      <div class="arch-flow" style="flex-wrap:wrap;gap:0.5rem;">
-        <div class="flow-node"><div class="flow-icon">🌐</div><span class="flow-label">Landing Page<br><small>Astro</small></span></div>
-        <div class="flow-arrow"><span class="travel-dot"></span>→</div>
-        <div class="flow-node"><div class="flow-icon">📊</div><span class="flow-label">Plausible<br><small>Analytics</small></span></div>
-        <div class="flow-arrow"><span class="travel-dot"></span>→</div>
-        <div class="flow-node"><div class="flow-icon">🗄️</div><span class="flow-label">CRM<br><small>Espo / Twenty</small></span></div>
-        <div class="flow-arrow"><span class="travel-dot"></span>→</div>
-        <div class="flow-node"><div class="flow-icon">⚡</div><span class="flow-label">n8n<br><small>Automation</small></span></div>
-        <div class="flow-arrow"><span class="travel-dot"></span>→</div>
-        <div class="flow-node"><div class="flow-icon">📈</div><span class="flow-label">Metabase<br><small>BI</small></span></div>
-        <div class="flow-arrow"><span class="travel-dot"></span>→</div>
-        <div class="flow-node"><div class="flow-icon">🔍</div><span class="flow-label">PostHog<br><small>Events</small></span></div>
+    <!-- Architecture Diagram -->
+    <section class="section" style="padding-top:0;" aria-labelledby="sys-arch-heading">
+      <div class="section-header reveal">
+        <h2 id="sys-arch-heading" data-en="System Architecture" data-ar="هندسة النظام">System Architecture</h2>
       </div>
-      <div style="margin-top:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
-        <div class="terminal"><div class="terminal-body" style="padding:0.75rem;"><div class="comment"># Ad Platforms → Landing</div><div><span class="cmd">Google Ads</span> → UTM → Astro</div><div><span class="cmd">Meta/Snap/TikTok</span> → Pixel → Astro</div></div></div>
-        <div class="terminal"><div class="terminal-body" style="padding:0.75rem;"><div class="comment"># Landing → CRM</div><div><span class="cmd">Form Submit</span> → Webhook → n8n</div><div><span class="cmd">n8n</span> → Enrich → EspoCRM</div></div></div>
-        <div class="terminal"><div class="terminal-body" style="padding:0.75rem;"><div class="comment"># CRM → Actions</div><div><span class="cmd">Welcome Email</span> (Postal/Mailcoach)</div><div><span class="cmd">WhatsApp</span> (WAHA API)</div><div><span class="cmd">Nurture</span> (n8n schedule)</div></div></div>
-        <div class="terminal"><div class="terminal-body" style="padding:0.75rem;"><div class="comment"># Data → Dashboards</div><div><span class="cmd">Plausible</span>: Traffic + UTM</div><div><span class="cmd">PostHog</span>: Funnels + Events</div><div><span class="cmd">Metabase</span>: SQL KPIs</div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tool Cards -->
-  <section class="section section-alt">
-    <div class="section-header reveal">
-      <h2 data-en="Tools & Components" data-ar="الأدوات والمكونات">Tools & Components</h2>
-    </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-      <div class="tool-card reveal">
-        <div class="tool-icon">🚀</div>
-        <h3>Astro</h3>
-        <p data-en="Static site generator. Zero JS by default. Fast, modern, content-focused." data-ar="مولد مواقع ثابت. صفر JS افتراضياً. سريع، حديث، مركز على المحتوى.">Static site generator. Zero JS by default. Fast, modern, content-focused.</p>
-        <span class="tool-oss">MIT License</span>
-      </div>
-      <div class="tool-card reveal reveal-delay-1">
-        <div class="tool-icon">🎨</div>
-        <h3>Tailwind CSS</h3>
-        <p data-en="Utility-first CSS framework. Compiled, not runtime. Tiny bundle." data-ar="إطار CSS قائم على الأدوات. مترجم لا وقت تشغيل. حزمة صغيرة.">Utility-first CSS framework. Compiled, not runtime. Tiny bundle.</p>
-        <span class="tool-oss">MIT License</span>
-      </div>
-      <div class="tool-card reveal reveal-delay-2">
-        <div class="tool-icon">📊</div>
-        <h3>Plausible</h3>
-        <p data-en="Privacy-first analytics. No cookies, no Google, no consent banners." data-ar="تحليلات أولوية الخصوصية. لا كوكيز، لا جوجل، لا لافتات موافقة.">Privacy-first analytics. No cookies, no Google, no consent banners.</p>
-        <span class="tool-oss">AGPL-3.0</span>
-      </div>
-      <div class="tool-card reveal reveal-delay-3">
-        <div class="tool-icon">🔍</div>
-        <h3>PostHog</h3>
-        <p data-en="Product analytics, session replay, feature flags, A/B testing. Self-hosted." data-ar="تحليلات المنتج، تسجيل الجلسات، أعلام الميزات، اختبار A/B. استضافة ذاتية.">Product analytics, session replay, feature flags, A/B testing. Self-hosted.</p>
-        <span class="tool-oss">MIT License</span>
-      </div>
-      <div class="tool-card reveal">
-        <div class="tool-icon">📈</div>
-        <h3>Metabase</h3>
-        <p data-en="Business intelligence. SQL-native dashboards. Self-hosted. Free." data-ar="ذكاء الأعمال. لوحات SQL أصلية. استضافة ذاتية. مجاني.">Business intelligence. SQL-native dashboards. Self-hosted. Free.</p>
-        <span class="tool-oss">AGPL-3.0</span>
-      </div>
-      <div class="tool-card reveal reveal-delay-1">
-        <div class="tool-icon">⚡</div>
-        <h3>n8n</h3>
-        <p data-en="Workflow automation. Visual node editor. Self-hosted. 400+ integrations." data-ar="أتمتة سير العمل. محرر عقد مرئي. استضافة ذاتية. 400+ تكامل.">Workflow automation. Visual node editor. Self-hosted. 400+ integrations.</p>
-        <span class="tool-oss">Sustainable Use License</span>
-      </div>
-      <div class="tool-card reveal reveal-delay-2">
-        <div class="tool-icon">🗄️</div>
-        <h3>EspoCRM</h3>
-        <p data-en="PHP + MySQL CRM. Self-hosted. Highly customizable. API-first." data-ar="CRM PHP + MySQL. استضافة ذاتية. قابل للتخصيص بشكل كبير. API أولاً.">PHP + MySQL CRM. Self-hosted. Highly customizable. API-first.</p>
-        <span class="tool-oss">GPL-3.0</span>
-      </div>
-      <div class="tool-card reveal reveal-delay-3">
-        <div class="tool-icon">✨</div>
-        <h3>Twenty</h3>
-        <p data-en="Modern CRM alternative. Node.js + Postgres. Sleek UI. Open-source." data-ar="بديل CRM حديث. Node.js + Postgres. واجهة أنيقة. مفتوح المصدر.">Modern CRM alternative. Node.js + Postgres. Sleek UI. Open-source.</p>
-        <span class="tool-oss">AGPL-3.0</span>
-      </div>
-      <div class="tool-card reveal">
-        <div class="tool-icon">✍️</div>
-        <h3>Documenso</h3>
-        <p data-en="Open-source DocuSign alternative. E-signatures. Self-hosted." data-ar="بديل DocuSign مفتوح المصدر. توقيعات إلكترونية. استضافة ذاتية.">Open-source DocuSign alternative. E-signatures. Self-hosted.</p>
-        <span class="tool-oss">AGPL-3.0</span>
-      </div>
-      <div class="tool-card reveal reveal-delay-1">
-        <div class="tool-icon">📅</div>
-        <h3>Cal.com</h3>
-        <p data-en="Open-source Calendly alternative. Scheduling infrastructure. Self-hosted." data-ar="بديل Calendly مفتوح المصدر. بنية تحتية للجدولة. استضافة ذاتية.">Open-source Calendly alternative. Scheduling infrastructure. Self-hosted.</p>
-        <span class="tool-oss">AGPL-3.0</span>
-      </div>
-      <div class="tool-card reveal reveal-delay-2">
-        <div class="tool-icon">🐙</div>
-        <h3>GitHub</h3>
-        <p data-en="Repository, version control, GitHub Pages hosting, issue tracking." data-ar="مستودع، تحكم في الإصدار، استضافة GitHub Pages، تتبع المشاكل.">Repository, version control, GitHub Pages hosting, issue tracking.</p>
-        <span class="tool-oss">Free for OSS</span>
-      </div>
-      <div class="tool-card reveal reveal-delay-3">
-        <div class="tool-icon">▲</div>
-        <h3>Netlify</h3>
-        <p data-en="Static site hosting. CDN. Edge functions. Form handling. Free tier." data-ar="استضافة مواقع ثابتة. CDN. وظائف الحافة. معالجة النماذج. طبقة مجانية.">Static site hosting. CDN. Edge functions. Form handling. Free tier.</p>
-        <span class="tool-oss">Free Tier</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Data Flow -->
-  <section class="section">
-    <div class="section-header reveal">
-      <h2 data-en="Data Flow: Click to Enrollment" data-ar="تدفق البيانات: من النقر إلى التسجيل">Data Flow: Click to Enrollment</h2>
-    </div>
-    <div class="space-y-4 max-w-4xl mx-auto">
-      <div class="flex items-start gap-4 reveal">
-        <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-sm" style="background:var(--cyan-dim);color:var(--cyan);">1</div>
-        <div class="card flex-1">
-          <h4 class="font-bold mb-1" data-en="Ad Click" data-ar="النقر على الإعلان">Ad Click</h4>
-          <p class="text-sm" style="color:var(--text-muted);" data-en="Engineer clicks Google/Meta/Snap/TikTok ad with UTM parameters. Plausible logs the visit with source, medium, campaign, content, and region." data-ar="المهندس ينقر على إعلان Google/Meta/Snap/TikTok مع معلمات UTM. Plausible يسجل الزيارة مع المصدر والوسيط والحملة والمحتوى والمنطقة.">Engineer clicks Google/Meta/Snap/TikTok ad with UTM parameters. Plausible logs the visit with source, medium, campaign, content, and region.</p>
-        </div>
-      </div>
-      <div class="flex items-start gap-4 reveal reveal-delay-1">
-        <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-sm" style="background:var(--cyan-dim);color:var(--cyan);">2</div>
-        <div class="card flex-1">
-          <h4 class="font-bold mb-1" data-en="Landing Page View" data-ar="عرض صفحة الهبوط">Landing Page View</h4>
-          <p class="text-sm" style="color:var(--text-muted);" data-en="Astro serves static HTML in <100ms. PostHog captures page_view event with UTM, referrer, and device. Scroll depth and time-on-page tracked." data-ar="Astro يقدم HTML ثابت في <100 مللي ثانية. PostHog يلتقط حدث page_view مع UTM والمرجع والجهاز. عمق التمرير والوقت في الصفحة متتبع.">Astro serves static HTML in &lt;100ms. PostHog captures page_view event with UTM, referrer, and device. Scroll depth and time-on-page tracked.</p>
-        </div>
-      </div>
-      <div class="flex items-start gap-4 reveal reveal-delay-2">
-        <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-sm" style="background:var(--cyan-dim);color:var(--cyan);">3</div>
-        <div class="card flex-1">
-          <h4 class="font-bold mb-1" data-en="CTA Click → Booking" data-ar="النقر على CTA → الحجز">CTA Click → Booking</h4>
-          <p class="text-sm" style="color:var(--text-muted);" data-en="User clicks 'Book Consultation' or WhatsApp. Cal.com iframe opens for scheduling. PostHog logs cal_booking_start and cal_booking_complete events." data-ar="المستخدم ينقر على 'احجز استشارة' أو واتساب. iframe Cal.com يفتح للجدولة. PostHog يسجل أحداث cal_booking_start وcal_booking_complete.">User clicks "Book Consultation" or WhatsApp. Cal.com iframe opens for scheduling. PostHog logs cal_booking_start and cal_booking_complete events.</p>
-        </div>
-      </div>
-      <div class="flex items-start gap-4 reveal reveal-delay-3">
-        <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-sm" style="background:var(--cyan-dim);color:var(--cyan);">4</div>
-        <div class="card flex-1">
-          <h4 class="font-bold mb-1" data-en="Lead Capture → CRM" data-ar="التقاط العميل المتوقع → CRM">Lead Capture → CRM</h4>
-          <p class="text-sm" style="color:var(--text-muted);" data-en="Form submission triggers n8n webhook. Lead is enriched with engagement score, priority, and next action. Saved to EspoCRM/Twenty. Welcome email + WhatsApp sent automatically." data-ar="إرسال النموذج يطلق webhook n8n. العميل المتوقع يُثرى بدرجة التفاعل والأولوية والخطوة التالية. يُحفظ في EspoCRM/Twenty. بريد ترحيبي + واتساب يُرسل تلقائياً.">Form submission triggers n8n webhook. Lead is enriched with engagement score, priority, and next action. Saved to EspoCRM/Twenty. Welcome email + WhatsApp sent automatically.</p>
-        </div>
-      </div>
-      <div class="flex items-start gap-4 reveal reveal-delay-4">
-        <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-sm" style="background:var(--cyan-dim);color:var(--cyan);">5</div>
-        <div class="card flex-1">
-          <h4 class="font-bold mb-1" data-en="Nurture → Application" data-ar="التغذية → الطلب">Nurture → Application</h4>
-          <p class="text-sm" style="color:var(--text-muted);" data-en="n8n nurture sequence fires on day 1 (value-add), 3 (social proof), 7 (urgency), 14 (consultation push), 21 (final nudge). Channel selected by language preference." data-ar="تسلسل التغذية n8n يُطلق في يوم 1 (إضافة قيمة)، 3 (إثبات اجتماعي)، 7 (إلحاح)، 14 (دفع استشارة)، 21 (دفع أخير). القناة تُختار حسب تفضيل اللغة.">n8n nurture sequence fires on day 1 (value-add), 3 (social proof), 7 (urgency), 14 (consultation push), 21 (final nudge). Channel selected by language preference.</p>
-        </div>
-      </div>
-      <div class="flex items-start gap-4 reveal reveal-delay-5">
-        <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-sm" style="background:var(--cyan-dim);color:var(--cyan);">6</div>
-        <div class="card flex-1">
-          <h4 class="font-bold mb-1" data-en="Enrollment → Dashboard" data-ar="التسجيل → لوحة التحكم">Enrollment → Dashboard</h4>
-          <p class="text-sm" style="color:var(--text-muted);" data-en="Status changes to 'Enrolled' trigger KPI capture workflow. Data pushed to Metabase for revenue, CAC, LTV calculations. Alerts fire if thresholds breached." data-ar="تغيير الحالة إلى 'مسجل' يطلق سير عمل التقاط KPI. البيانات تُدفع إلى Metabase لحسابات الإيرادات وCAC وLTV. التنبيهات تُطلق إذا تعدت العتبات.">Status changes to "Enrolled" trigger KPI capture workflow. Data pushed to Metabase for revenue, CAC, LTV calculations. Alerts fire if thresholds breached.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Security & Compliance -->
-  <section class="section section-alt">
-    <div class="section-header reveal">
-      <h2 data-en="Security & Compliance" data-ar="الأمان والامتثال">Security & Compliance</h2>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="card reveal">
-        <h3 class="font-bold mb-2" style="color:var(--cyan);">🛡️ PDPL</h3>
-        <p class="text-sm" style="color:var(--text-muted);" data-en="Saudi Personal Data Protection Law compliance built into CRM schema (consent fields), MOU (data processing clauses), and n8n workflows (72-hour breach notification)." data-ar="امتثال قانون حماية البيانات الشخصية السعودي مدمج في سكيما CRM (حقول الموافقة)، المذكرة (بنود معالجة البيانات)، وسير عمل n8n (إخطار الخرق خلال 72 ساعة).">Saudi Personal Data Protection Law compliance built into CRM schema (consent fields), MOU (data processing clauses), and n8n workflows (72-hour breach notification).</p>
-      </div>
-      <div class="card reveal reveal-delay-1">
-        <h3 class="font-bold mb-2" style="color:var(--gold);">🏛️ SAMA</h3>
-        <p class="text-sm" style="color:var(--text-muted);" data-en="Saudi Central Bank cybersecurity requirements addressed through self-hosted infrastructure, encrypted data at rest, and technical/organizational safeguards per MOU Section 8." data-ar="متطلبات الأمن السيبراني للبنك المركزي السعودي تُعالج عبر البنية التحتية المستضافة ذاتياً، البيانات المشفرة في الراحة، والضمانات التقنية/التنظيمية حسب القسم 8 من المذكرة.">Saudi Central Bank cybersecurity requirements addressed through self-hosted infrastructure, encrypted data at rest, and technical/organizational safeguards per MOU Section 8.</p>
-      </div>
-      <div class="card reveal reveal-delay-2">
-        <h3 class="font-bold mb-2" style="color:var(--success);">🔐 Encryption</h3>
-        <p class="text-sm" style="color:var(--text-muted);" data-en="All self-hosted tools support TLS 1.3. Database connections encrypted. No third-party data sharing without explicit consent. Full audit trail in CRM Activity entity." data-ar="جميع الأدوات المستضافة ذاتياً تدعم TLS 1.3. اتصالات قاعدة البيانات مشفرة. لا مشاركة بيانات مع طرف ثالث بدون موافقة صريحة. سجل تدقيق كامل في كيان Activity بـ CRM.">All self-hosted tools support TLS 1.3. Database connections encrypted. No third-party data sharing without explicit consent. Full audit trail in CRM Activity entity.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Portability -->
-  <section class="section">
-    <div class="section-header reveal">
-      <h2 data-en="Portability Guarantee" data-ar="ضمان التنقل">Portability Guarantee</h2>
-    </div>
-    <div class="glass-card reveal">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <h3 class="font-bold mb-3" style="color:var(--cyan);" data-en="The 5-Minute Migration Test" data-ar="اختبار الترحيل في 5 دقائق">The 5-Minute Migration Test</h3>
-          <div class="space-y-2 text-sm" style="color:var(--text-muted);">
-            <div class="flex items-start gap-2">
-              <span class="font-mono text-cyan">1.</span>
-              <span data-en="Clone repo to new machine" data-ar="استنساخ المستودع على آلة جديدة">Clone repo to new machine</span>
-            </div>
-            <div class="flex items-start gap-2">
-              <span class="font-mono text-cyan">2.</span>
-              <span data-en="Build landing page (npm install && npm run build)" data-ar="بناء صفحة الهبوط (npm install && npm run build)">Build landing page (npm install && npm run build)</span>
-            </div>
-            <div class="flex items-start gap-2">
-              <span class="font-mono text-cyan">3.</span>
-              <span data-en="Import CRM schema (Settings → Import → espo-schema.json)" data-ar="استيراد سكيما CRM (الإعدادات → استيراد → espo-schema.json)">Import CRM schema (Settings → Import → espo-schema.json)</span>
-            </div>
-            <div class="flex items-start gap-2">
-              <span class="font-mono text-cyan">4.</span>
-              <span data-en="Import n8n workflow (Settings → Import → workflow-*.json)" data-ar="استيراد سير عمل n8n (الإعدادات → استيراد → workflow-*.json)">Import n8n workflow (Settings → Import → workflow-*.json)</span>
-            </div>
-            <div class="flex items-start gap-2">
-              <span class="font-mono text-cyan">5.</span>
-              <span data-en="Read any Markdown file — fully actionable without any software" data-ar="قراءة أي ملف Markdown — قابل للتنفيذ بالكامل بدون أي برنامج">Read any Markdown file — fully actionable without any software</span>
-            </div>
+      <div class="glass-card reveal">
+        <div class="arch-flow" style="flex-wrap:wrap;gap:0.5rem;">
+          <div class="flow-node">
+            <div class="node-pulse" aria-hidden="true"></div>
+            <div class="flow-icon">🌐</div>
+            <span class="flow-label">Landing Page<br><small>Astro</small></span>
+          </div>
+          <div class="flow-arrow"><span class="travel-dot" aria-hidden="true"></span>→</div>
+          <div class="flow-node">
+            <div class="node-pulse" aria-hidden="true"></div>
+            <div class="flow-icon">📊</div>
+            <span class="flow-label">Plausible<br><small>Analytics</small></span>
+          </div>
+          <div class="flow-arrow"><span class="travel-dot" aria-hidden="true"></span>→</div>
+          <div class="flow-node">
+            <div class="node-pulse" aria-hidden="true"></div>
+            <div class="flow-icon">🗄️</div>
+            <span class="flow-label">CRM<br><small>Espo / Twenty</small></span>
+          </div>
+          <div class="flow-arrow"><span class="travel-dot" aria-hidden="true"></span>→</div>
+          <div class="flow-node">
+            <div class="node-pulse" aria-hidden="true"></div>
+            <div class="flow-icon">⚡</div>
+            <span class="flow-label">n8n<br><small>Automation</small></span>
+          </div>
+          <div class="flow-arrow"><span class="travel-dot" aria-hidden="true"></span>→</div>
+          <div class="flow-node">
+            <div class="node-pulse" aria-hidden="true"></div>
+            <div class="flow-icon">📈</div>
+            <span class="flow-label">Metabase<br><small>BI</small></span>
+          </div>
+          <div class="flow-arrow"><span class="travel-dot" aria-hidden="true"></span>→</div>
+          <div class="flow-node">
+            <div class="node-pulse" aria-hidden="true"></div>
+            <div class="flow-icon">🔍</div>
+            <span class="flow-label">PostHog<br><small>Events</small></span>
           </div>
         </div>
-        <div>
-          <h3 class="font-bold mb-3" style="color:var(--gold);" data-en="Vendor Independence Matrix" data-ar="مصفوفة الاستقلال عن البائعين">Vendor Independence Matrix</h3>
-          <div class="space-y-2 text-sm">
-            <div class="flex justify-between py-1" style="border-bottom:1px solid var(--border);">
-              <span style="color:var(--text-muted);">Kimi / OpenClaw</span>
-              <span class="font-mono" style="color:var(--success);" data-en="Zero dep — all in GitHub" data-ar="صفر تبعية — الكل في GitHub">Zero dep — all in GitHub</span>
-            </div>
-            <div class="flex justify-between py-1" style="border-bottom:1px solid var(--border);">
-              <span style="color:var(--text-muted);">GitHub</span>
-              <span class="font-mono" style="color:var(--success);" data-en="Clone to GitLab/Gitea" data-ar="استنساخ إلى GitLab/Gitea">Clone to GitLab/Gitea</span>
-            </div>
-            <div class="flex justify-between py-1" style="border-bottom:1px solid var(--border);">
-              <span style="color:var(--text-muted);">Astro</span>
-              <span class="font-mono" style="color:var(--success);" data-en="Static output needs nothing" data-ar="المخرج الثابت لا يحتاج شيئاً">Static output needs nothing</span>
-            </div>
-            <div class="flex justify-between py-1" style="border-bottom:1px solid var(--border);">
-              <span style="color:var(--text-muted);">EspoCRM / Twenty</span>
-              <span class="font-mono" style="color:var(--success);" data-en="SQL export → any CRM" data-ar="تصدير SQL → أي CRM">SQL export → any CRM</span>
-            </div>
-            <div class="flex justify-between py-1" style="border-bottom:1px solid var(--border);">
-              <span style="color:var(--text-muted);">n8n</span>
-              <span class="font-mono" style="color:var(--success);" data-en="JSON → new instance in min" data-ar="JSON → نسخة جديدة في دقيقة">JSON → new instance in min</span>
-            </div>
-            <div class="flex justify-between py-1">
-              <span style="color:var(--text-muted);">Plausible / PostHog</span>
-              <span class="font-mono" style="color:var(--success);" data-en="Self-hosted = data is yours" data-ar="استضافة ذاتية = البيانات لك">Self-hosted = data is yours</span>
-            </div>
+        <div style="margin-top:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+          <div class="terminal"><div class="terminal-body" style="padding:0.75rem;"><div class="comment"># Ad Platforms → Landing</div><div><span class="cmd">Google Ads</span> → UTM → Astro</div><div><span class="cmd">Meta/Snap/TikTok</span> → Pixel → Astro</div></div></div>
+          <div class="terminal"><div class="terminal-body" style="padding:0.75rem;"><div class="comment"># Landing → CRM</div><div><span class="cmd">Form Submit</span> → Webhook → n8n</div><div><span class="cmd">n8n</span> → Enrich → EspoCRM</div></div></div>
+          <div class="terminal"><div class="terminal-body" style="padding:0.75rem;"><div class="comment"># CRM → Actions</div><div><span class="cmd">Welcome Email</span> (Postal/Mailcoach)</div><div><span class="cmd">WhatsApp</span> (WAHA API)</div><div><span class="cmd">Nurture</span> (n8n schedule)</div></div></div>
+          <div class="terminal"><div class="terminal-body" style="padding:0.75rem;"><div class="comment"># Data → Dashboards</div><div><span class="cmd">Plausible</span>: Traffic + UTM</div><div><span class="cmd">PostHog</span>: Funnels + Events</div><div><span class="cmd">Metabase</span>: SQL KPIs</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tool Cards -->
+    <section class="section section-alt" aria-labelledby="tools-heading">
+      <div class="section-header reveal">
+        <h2 id="tools-heading" data-en="Tools & Components" data-ar="الأدوات والمكونات">Tools & Components</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="tool-card reveal interactive-glow">
+          <div class="tool-icon">🚀</div>
+          <h3>Astro</h3>
+          <p data-en="Static site generator. Zero JS by default. Fast, modern, content-focused." data-ar="مولد مواقع ثابت. صفر JS افتراضياً. سريع، حديث، مركز على المحتوى.">Static site generator. Zero JS by default. Fast, modern, content-focused.</p>
+          <span class="tool-oss">MIT License</span>
+        </div>
+        <div class="tool-card reveal reveal-delay-1 interactive-glow">
+          <div class="tool-icon">🎨</div>
+          <h3>Tailwind CSS</h3>
+          <p data-en="Utility-first CSS framework. Compiled, not runtime. Tiny bundle." data-ar="إطار CSS قائم على الأدوات. مترجم لا وقت تشغيل. حزمة صغيرة.">Utility-first CSS framework. Compiled, not runtime. Tiny bundle.</p>
+          <span class="tool-oss">MIT License</span>
+        </div>
+        <div class="tool-card reveal reveal-delay-2 interactive-glow">
+          <div class="tool-icon">📊</div>
+          <h3>Plausible</h3>
+          <p data-en="Privacy-first analytics. No cookies, no Google, no consent banners." data-ar="تحليلات أولوية الخصوصية. لا كوكيز، لا جوجل، لا لافتات موافقة.">Privacy-first analytics. No cookies, no Google, no consent banners.</p>
+          <span class="tool-oss">AGPL-3.0</span>
+        </div>
+        <div class="tool-card reveal reveal-delay-3 interactive-glow">
+          <div class="tool-icon">🔍</div>
+          <h3>PostHog</h3>
+          <p data-en="Product analytics, session replay, feature flags, A/B testing. Self-hosted." data-ar="تحليلات المنتج، تسجيل الجلسات، أعلام الميزات، اختبار A/B. استضافة ذاتية.">Product analytics, session replay, feature flags, A/B testing. Self-hosted.</p>
+          <span class="tool-oss">MIT License</span>
+        </div>
+        <div class="tool-card reveal interactive-glow">
+          <div class="tool-icon">📈</div>
+          <h3>Metabase</h3>
+          <p data-en="Business intelligence. SQL-native dashboards. Self-hosted. Free." data-ar="ذكاء الأعمال. لوحات SQL أصلية. استضافة ذاتية. مجاني.">Business intelligence. SQL-native dashboards. Self-hosted. Free.</p>
+          <span class="tool-oss">AGPL-3.0</span>
+        </div>
+        <div class="tool-card reveal reveal-delay-1 interactive-glow">
+          <div class="tool-icon">⚡</div>
+          <h3>n8n</h3>
+          <p data-en="Workflow automation. Visual node editor. Self-hosted. 400+ integrations." data-ar="أتمتة سير العمل. محرر عقد مرئي. استضافة ذاتية. 400+ تكامل.">Workflow automation. Visual node editor. Self-hosted. 400+ integrations.</p>
+          <span class="tool-oss">Sustainable Use License</span>
+        </div>
+        <div class="tool-card reveal reveal-delay-2 interactive-glow">
+          <div class="tool-icon">🗄️</div>
+          <h3>EspoCRM</h3>
+          <p data-en="PHP + MySQL CRM. Self-hosted. Highly customizable. API-first." data-ar="CRM PHP + MySQL. استضافة ذاتية. قابل للتخصيص بشكل كبير. API أولاً.">PHP + MySQL CRM. Self-hosted. Highly customizable. API-first.</p>
+          <span class="tool-oss">GPL-3.0</span>
+        </div>
+        <div class="tool-card reveal reveal-delay-3 interactive-glow">
+          <div class="tool-icon">✨</div>
+          <h3>Twenty</h3>
+          <p data-en="Modern CRM alternative. Node.js + Postgres. Sleek UI. Open-source." data-ar="بديل CRM حديث. Node.js + Postgres. واجهة أنيقة. مفتوح المصدر.">Modern CRM alternative. Node.js + Postgres. Sleek UI. Open-source.</p>
+          <span class="tool-oss">AGPL-3.0</span>
+        </div>
+        <div class="tool-card reveal interactive-glow">
+          <div class="tool-icon">✍️</div>
+          <h3>Documenso</h3>
+          <p data-en="Open-source DocuSign alternative. E-signatures. Self-hosted." data-ar="بديل DocuSign مفتوح المصدر. توقيعات إلكترونية. استضافة ذاتية.">Open-source DocuSign alternative. E-signatures. Self-hosted.</p>
+          <span class="tool-oss">AGPL-3.0</span>
+        </div>
+        <div class="tool-card reveal reveal-delay-1 interactive-glow">
+          <div class="tool-icon">📅</div>
+          <h3>Cal.com</h3>
+          <p data-en="Open-source Calendly alternative. Scheduling infrastructure. Self-hosted." data-ar="بديل Calendly مفتوح المصدر. بنية تحتية للجدولة. استضافة ذاتية.">Open-source Calendly alternative. Scheduling infrastructure. Self-hosted.</p>
+          <span class="tool-oss">AGPL-3.0</span>
+        </div>
+        <div class="tool-card reveal reveal-delay-2 interactive-glow">
+          <div class="tool-icon">🐙</div>
+          <h3>GitHub</h3>
+          <p data-en="Repository, version control, GitHub Pages hosting, issue tracking." data-ar="مستودع، تحكم في الإصدار، استضافة GitHub Pages، تتبع المشاكل.">Repository, version control, GitHub Pages hosting, issue tracking.</p>
+          <span class="tool-oss">Free for OSS</span>
+        </div>
+        <div class="tool-card reveal reveal-delay-3 interactive-glow">
+          <div class="tool-icon">▲</div>
+          <h3>Netlify</h3>
+          <p data-en="Static site hosting. CDN. Edge functions. Form handling. Free tier." data-ar="استضافة مواقع ثابتة. CDN. وظائف الحافة. معالجة النماذج. طبقة مجانية.">Static site hosting. CDN. Edge functions. Form handling. Free tier.</p>
+          <span class="tool-oss">Free Tier</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Flow -->
+    <section class="section" aria-labelledby="dataflow-heading">
+      <div class="section-header reveal">
+        <h2 id="dataflow-heading" data-en="Data Flow: Click to Enrollment" data-ar="تدفق البيانات: من النقر إلى التسجيل">Data Flow: Click to Enrollment</h2>
+      </div>
+      <div class="space-y-4 max-w-4xl mx-auto">
+        <div class="flex items-start gap-4 reveal">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-sm" style="background:var(--cyan-dim);color:var(--cyan);">1</div>
+          <div class="card flex-1 interactive-glow">
+            <h4 class="font-bold mb-1" data-en="Ad Click" data-ar="النقر على الإعلان">Ad Click</h4>
+            <p class="text-sm" style="color:var(--text-muted);" data-en="Engineer clicks Google/Meta/Snap/TikTok ad with UTM parameters. Plausible logs the visit with source, medium, campaign, content, and region." data-ar="المهندس ينقر على إعلان Google/Meta/Snap/TikTok مع معلمات UTM. Plausible يسجل الزيارة مع المصدر والوسيط والحملة والمحتوى والمنطقة.">Engineer clicks Google/Meta/Snap/TikTok ad with UTM parameters. Plausible logs the visit with source, medium, campaign, content, and region.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 reveal reveal-delay-1">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-sm" style="background:var(--cyan-dim);color:var(--cyan);">2</div>
+          <div class="card flex-1 interactive-glow">
+            <h4 class="font-bold mb-1" data-en="Landing Page View" data-ar="عرض صفحة الهبوط">Landing Page View</h4>
+            <p class="text-sm" style="color:var(--text-muted);" data-en="Astro serves static HTML in <100ms. PostHog captures page_view event with UTM, referrer, and device. Scroll depth and time-on-page tracked." data-ar="Astro يقدم HTML ثابت في <100 مللي ثانية. PostHog يلتقط حدث page_view مع UTM والمرجع والجهاز. عمق التمرير والوقت في الصفحة متتبع.">Astro serves static HTML in &lt;100ms. PostHog captures page_view event with UTM, referrer, and device. Scroll depth and time-on-page tracked.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 reveal reveal-delay-2">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-sm" style="background:var(--cyan-dim);color:var(--cyan);">3</div>
+          <div class="card flex-1 interactive-glow">
+            <h4 class="font-bold mb-1" data-en="CTA Click → Booking" data-ar="النقر على CTA → الحجز">CTA Click → Booking</h4>
+            <p class="text-sm" style="color:var(--text-muted);" data-en="User clicks 'Book Consultation' or WhatsApp. Cal.com iframe opens for scheduling. PostHog logs cal_booking_start and cal_booking_complete events." data-ar="المستخدم ينقر على 'احجز استشارة' أو واتساب. iframe Cal.com يفتح للجدولة. PostHog يسجل أحداث cal_booking_start وcal_booking_complete.">User clicks "Book Consultation" or WhatsApp. Cal.com iframe opens for scheduling. PostHog logs cal_booking_start and cal_booking_complete events.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 reveal reveal-delay-3">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-sm" style="background:var(--cyan-dim);color:var(--cyan);">4</div>
+          <div class="card flex-1 interactive-glow">
+            <h4 class="font-bold mb-1" data-en="Lead Capture → CRM" data-ar="التقاط العميل المتوقع → CRM">Lead Capture → CRM</h4>
+            <p class="text-sm" style="color:var(--text-muted);" data-en="Form submission triggers n8n webhook. Lead is enriched with engagement score, priority, and next action. Saved to EspoCRM/Twenty. Welcome email + WhatsApp sent automatically." data-ar="إرسال النموذج يطلق webhook n8n. العميل المتوقع يُثرى بدرجة التفاعل والأولوية والخطوة التالية. يُحفظ في EspoCRM/Twenty. بريد ترحيبي + واتساب يُرسل تلقائياً.">Form submission triggers n8n webhook. Lead is enriched with engagement score, priority, and next action. Saved to EspoCRM/Twenty. Welcome email + WhatsApp sent automatically.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 reveal reveal-delay-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-sm" style="background:var(--cyan-dim);color:var(--cyan);">5</div>
+          <div class="card flex-1 interactive-glow">
+            <h4 class="font-bold mb-1" data-en="Nurture → Application" data-ar="التغذية → الطلب">Nurture → Application</h4>
+            <p class="text-sm" style="color:var(--text-muted);" data-en="n8n nurture sequence fires on day 1 (value-add), 3 (social proof), 7 (urgency), 14 (consultation push), 21 (final nudge). Channel selected by language preference." data-ar="تسلسل التغذية n8n يُطلق في يوم 1 (إضافة قيمة)، 3 (إثبات اجتماعي)، 7 (إلحاح)، 14 (دفع استشارة)، 21 (دفع أخير). القناة تُختار حسب تفضيل اللغة.">n8n nurture sequence fires on day 1 (value-add), 3 (social proof), 7 (urgency), 14 (consultation push), 21 (final nudge). Channel selected by language preference.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 reveal reveal-delay-5">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-sm" style="background:var(--cyan-dim);color:var(--cyan);">6</div>
+          <div class="card flex-1 interactive-glow">
+            <h4 class="font-bold mb-1" data-en="Enrollment → Dashboard" data-ar="التسجيل → لوحة التحكم">Enrollment → Dashboard</h4>
+            <p class="text-sm" style="color:var(--text-muted);" data-en="Status changes to 'Enrolled' trigger KPI capture workflow. Data pushed to Metabase for revenue, CAC, LTV calculations. Alerts fire if thresholds breached." data-ar="تغيير الحالة إلى 'مسجل' يطلق سير عمل التقاط KPI. البيانات تُدفع إلى Metabase لحسابات الإيرادات وCAC وLTV. التنبيهات تُطلق إذا تعدت العتبات.">Status changes to "Enrolled" trigger KPI capture workflow. Data pushed to Metabase for revenue, CAC, LTV calculations. Alerts fire if thresholds breached.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Security & Compliance -->
+    <section class="section section-alt" aria-labelledby="security-heading">
+      <div class="section-header reveal">
+        <h2 id="security-heading" data-en="Security & Compliance" data-ar="الأمان والامتثال">Security & Compliance</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="card reveal interactive-glow">
+          <h3 class="font-bold mb-2" style="color:var(--cyan);">🛡️ PDPL</h3>
+          <p class="text-sm" style="color:var(--text-muted);" data-en="Saudi Personal Data Protection Law compliance built into CRM schema (consent fields), MOU (data processing clauses), and n8n workflows (72-hour breach notification)." data-ar="امتثال قانون حماية البيانات الشخصية السعودي مدمج في سكيما CRM (حقول الموافقة)، المذكرة (بنود معالجة البيانات)، وسير عمل n8n (إخطار الخرق خلال 72 ساعة).">Saudi Personal Data Protection Law compliance built into CRM schema (consent fields), MOU (data processing clauses), and n8n workflows (72-hour breach notification).</p>
+        </div>
+        <div class="card reveal reveal-delay-1 interactive-glow">
+          <h3 class="font-bold mb-2" style="color:var(--gold);">🏛️ SAMA</h3>
+          <p class="text-sm" style="color:var(--text-muted);" data-en="Saudi Central Bank cybersecurity requirements addressed through self-hosted infrastructure, encrypted data at rest, and technical/organizational safeguards per MOU Section 8." data-ar="متطلبات الأمن السيبراني للبنك المركزي السعودي تُعالج عبر البنية التحتية المستضافة ذاتياً، البيانات المشفرة في الراحة، والضمانات التقنية/التنظيمية حسب القسم 8 من المذكرة.">Saudi Central Bank cybersecurity requirements addressed through self-hosted infrastructure, encrypted data at rest, and technical/organizational safeguards per MOU Section 8.</p>
+        </div>
+        <div class="card reveal reveal-delay-2 interactive-glow">
+          <h3 class="font-bold mb-2" style="color:var(--success);">🔐 Encryption</h3>
+          <p class="text-sm" style="color:var(--text-muted);" data-en="All self-hosted tools support TLS 1.3. Database connections encrypted. No third-party data sharing without explicit consent. Full audit trail in CRM Activity entity." data-ar="جميع الأدوات المستضافة ذاتياً تدعم TLS 1.3. اتصالات قاعدة البيانات مشفرة. لا مشاركة بيانات مع طرف ثالث بدون موافقة صريحة. سجل تدقيق كامل في كيان Activity بـ CRM.">All self-hosted tools support TLS 1.3. Database connections encrypted. No third-party data sharing without explicit consent. Full audit trail in CRM Activity entity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portability -->
+    <section class="section" aria-labelledby="portability-heading">
+      <div class="section-header reveal">
+        <h2 id="portability-heading" data-en="Portability Guarantee" data-ar="ضمان التنقل">Portability Guarantee</h2>
+      </div>
+      <div class="glass-card reveal">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h3 class="font-bold mb-3" style="color:var(--cyan);" data-en="The 5-Minute Migration Test" data-ar="اختبار الترحيل في 5 دقائق">The 5-Minute Migration Test</h3>
+            <div class="space-y-2 text-sm" style="color:var(--text-muted);">
+              <div class="flex items-start gap-2">
+                <span class="font-mono text-cyan">1.</span>
+                <span data-en="Clone repo to new machine" data-ar="استنساخ المستودع على آلة جديدة">Clone repo to new machine</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="font-mono text-cyan">2.</span>
+                <span data-en="Build landing page (npm install && npm run build)" data-ar="بناء صفحة الهبوط (npm install && npm run build)">Build landing page (npm install && npm run build)</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="font-mono text-cyan">3.</span>
+                <span data-en="Import CRM schema (Settings → Import → espo-schema.json)" data-ar="استيراد سكيما CRM (الإعدادات → استيراد → espo-schema.json)">Import CRM schema (Settings → Import → espo-schema.json)</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="font-mono text-cyan">4.</span>
+                <span data-en="Import n8n workflow (Settings → Import → workflow-*.json)" data-ar="استيراد سير عمل n8n (الإعدادات → استيراد → workflow-*.json)">Import n8n workflow (Settings → Import → workflow-*.json)</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="font-mono text-cyan">5.</span>
+                <span data-en="Read any Markdown file — fully actionable without any software" data-ar="قراءة أي ملف Markdown — قابل للتنفيذ بالكامل بدون أي برنامج">Read any Markdown file — fully actionable without any software</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-bold mb-3" style="color:var(--gold);" data-en="Vendor Independence Matrix" data-ar="مصفوفة الاستقلال عن البائعين">Vendor Independence Matrix</h3>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between py-1" style="border-bottom:1px solid var(--border);">
+                <span style="color:var(--text-muted);">Kimi / OpenClaw</span>
+                <span class="font-mono" style="color:var(--success);" data-en="Zero dep — all in GitHub" data-ar="صفر تبعية — الكل في GitHub">Zero dep — all in GitHub</span>
+              </div>
+              <div class="flex justify-between py-1" style="border-bottom:1px solid var(--border);">
+                <span style="color:var(--text-muted);">GitHub</span>
+                <span class="font-mono" style="color:var(--success);" data-en="Clone to GitLab/Gitea" data-ar="استنساخ إلى GitLab/Gitea">Clone to GitLab/Gitea</span>
+              </div>
+              <div class="flex justify-between py-1" style="border-bottom:1px solid var(--border);">
+                <span style="color:var(--text-muted);">Astro</span>
+                <span class="font-mono" style="color:var(--success);" data-en="Static output needs nothing" data-ar="المخرج الثابت لا يحتاج شيئاً">Static output needs nothing</span>
+              </div>
+              <div class="flex justify-between py-1" style="border-bottom:1px solid var(--border);">
+                <span style="color:var(--text-muted);">EspoCRM / Twenty</span>
+                <span class="font-mono" style="color:var(--success);" data-en="SQL export → any CRM" data-ar="تصدير SQL → أي CRM">SQL export → any CRM</span>
+              </div>
+              <div class="flex justify-between py-1" style="border-bottom:1px solid var(--border);">
+                <span style="color:var(--text-muted);">n8n</span>
+                <span class="font-mono" style="color:var(--success);" data-en="JSON → new instance in min" data-ar="JSON → نسخة جديدة في دقيقة">JSON → new instance in min</span>
+              </div>
+              <div class="flex justify-between py-1">
+                <span style="color:var(--text-muted);">Plausible / PostHog</span>
+                <span class="font-mono" style="color:var(--success);" data-en="Self-hosted = data is yours" data-ar="استضافة ذاتية = البيانات لك">Self-hosted = data is yours</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
@@ -299,26 +349,28 @@
         <div class="footer-brand">JIC × GW Ecosystem</div>
         <p data-en="The complete digital ecosystem for GW Engineering Management in Saudi Arabia." data-ar="النظام البيئي الرقمي الكامل لإدارة الهندسة من GW في المملكة العربية السعودية.">The complete digital ecosystem for GW Engineering Management in Saudi Arabia.</p>
       </div>
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="Footer navigation">
         <h4 data-en="Navigate" data-ar="التنقل">Navigate</h4>
         <a href="index.html">Overview / نظرة عامة</a>
         <a href="sprints.html">Sprints / السبرينتات</a>
         <a href="stack.html">Stack / التقنية</a>
         <a href="content.html">Content / المحتوى</a>
         <a href="dashboard.html">Dashboard / لوحة التحكم</a>
-      </div>
-      <div class="footer-links">
+      </nav>
+      <nav class="footer-links" aria-label="Resources">
         <h4 data-en="Resources" data-ar="الموارد">Resources</h4>
-        <a href="https://emse.engineering.gwu.edu/ms-engineering-management" target="_blank">GW MS EM Program</a>
-        <a href="https://github.com/siyaida/dali-mission-control" target="_blank">GitHub Repository</a>
+        <a href="https://emse.engineering.gwu.edu/ms-engineering-management" target="_blank" rel="noopener">GW MS EM Program</a>
+        <a href="https://github.com/siyaida/dali-mission-control" target="_blank" rel="noopener">GitHub Repository</a>
         <a href="content.html">Content Library</a>
-      </div>
+      </nav>
     </div>
     <div class="footer-bottom">
       <p style="font-size:0.75rem;color:var(--text-muted);">© 2026 JIC × GW Engineering Management. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
-      <span class="oss-badge">● <span data-en="Built Open-Source" data-ar="مبني بمصدر مفتوح">Built Open-Source</span></span>
+      <span class="oss-badge badge-breathe"><span aria-hidden="true">●</span> <span data-en="Built Open-Source" data-ar="مبني بمصدر مفتوح">Built Open-Source</span></span>
     </div>
   </footer>
+
+  <button class="scroll-to-top" aria-label="Scroll to top" title="Scroll to top">↑</button>
 
   <script src="js/main.js"></script>
 </body>

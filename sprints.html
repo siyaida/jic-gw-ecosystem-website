@@ -5,34 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>12 Sprints — JIC × GW Engineering Management</title>
   <meta name="description" content="12 Sprints. 12 Deliverables. 14 Days. The complete deployment timeline for JIC × GW Engineering Management.">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jic-gw-ecosystem.showcase/sprints.html">
+  <meta property="og:title" content="12 Sprints — JIC × GW Engineering Management">
+  <meta property="og:description" content="12 Sprints. 12 Deliverables. 14 Days. The complete deployment timeline for JIC × GW Engineering Management.">
+  <meta property="og:image" content="https://jic-gw-ecosystem.showcase/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="12 Sprints — JIC × GW Engineering Management">
+  <meta name="twitter:description" content="12 Sprints. 12 Deliverables. 14 Days. The complete deployment timeline for JIC × GW Engineering Management.">
+
+  <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="perspective-grid"></div>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Background Effects -->
+  <div class="perspective-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
 
   <!-- Navigation -->
-  <nav class="nav-glass">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo">JIC <span>×</span> GW <span data-en="Ecosystem" data-ar="النظام البيئي">Ecosystem</span></a>
-      <ul class="nav-links">
-        <li><a href="index.html" data-en="Overview" data-ar="نظرة عامة">Overview</a></li>
-        <li><a href="sprints.html" data-en="Sprints" data-ar="السبرينتات">Sprints</a></li>
-        <li><a href="stack.html" data-en="Stack" data-ar="التقنية">Stack</a></li>
-        <li><a href="content.html" data-en="Content" data-ar="المحتوى">Content</a></li>
-        <li><a href="dashboard.html" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a></li>
-      </ul>
-      <div style="display:flex;align-items:center;gap:1rem;">
-        <button class="lang-toggle">AR / EN</button>
-        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+  <header>
+    <nav class="nav-glass" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="JIC × GW Ecosystem Home">JIC <span>×</span> GW <span data-en="Ecosystem" data-ar="النظام البيئي">Ecosystem</span></a>
+        <ul class="nav-links" role="menubar">
+          <li role="none"><a href="index.html" role="menuitem" data-en="Overview" data-ar="نظرة عامة">Overview</a></li>
+          <li role="none"><a href="sprints.html" role="menuitem" data-en="Sprints" data-ar="السبرينتات">Sprints</a></li>
+          <li role="none"><a href="stack.html" role="menuitem" data-en="Stack" data-ar="التقنية">Stack</a></li>
+          <li role="none"><a href="content.html" role="menuitem" data-en="Content" data-ar="المحتوى">Content</a></li>
+          <li role="none"><a href="dashboard.html" role="menuitem" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <button class="lang-toggle" aria-label="Switch to Arabic">AR / EN</button>
+          <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <div class="mobile-drawer">
-    <button class="mobile-close" aria-label="Close">×</button>
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile menu">
+    <button class="mobile-close" aria-label="Close menu">×</button>
     <a href="index.html">Overview / نظرة عامة</a>
     <a href="sprints.html">Sprints / السبرينتات</a>
     <a href="stack.html">Stack / التقنية</a>
@@ -40,344 +62,347 @@
     <a href="dashboard.html">Dashboard / لوحة التحكم</a>
   </div>
 
-  <!-- Page Header -->
-  <section class="page-header">
-    <div class="glow-orb" style="top:30%;right:20%;"></div>
-    <h1 class="reveal" data-en="12 Sprints. 12 Deliverables. 14 Days." data-ar="12 sprint. 12 مخرج. 14 يوماً.">12 Sprints. 12 Deliverables. 14 Days.</h1>
-    <p class="reveal reveal-delay-1" data-en="Every artifact ladders to a single number: paid enrollments in Cohort 1, Kingdom-wide." data-ar="كل مخرج يساهم في رقم واحد: التسجيلات المدفوعة في الدفعة الأولى على مستوى المملكة.">Every artifact ladders to a single number: paid enrollments in Cohort 1, Kingdom-wide.</p>
-  </section>
+  <main id="main-content">
+    <!-- Page Header -->
+    <section class="page-header" aria-label="Page header">
+      <div class="glow-orb" style="top:30%;right:20%;" aria-hidden="true"></div>
+      <div class="glow-orb orb-2" style="top:40%;left:10%;" aria-hidden="true"></div>
+      <h1 class="reveal glitch" data-text="12 Sprints. 12 Deliverables. 14 Days." data-en="12 Sprints. 12 Deliverables. 14 Days." data-ar="12 sprint. 12 مخرج. 14 يوماً.">12 Sprints. 12 Deliverables. 14 Days.</h1>
+      <p class="reveal reveal-delay-1" data-en="Every artifact ladders to a single number: paid enrollments in Cohort 1, Kingdom-wide." data-ar="كل مخرج يساهم في رقم واحد: التسجيلات المدفوعة في الدفعة الأولى على مستوى المملكة.">Every artifact ladders to a single number: paid enrollments in Cohort 1, Kingdom-wide.</p>
+    </section>
 
-  <!-- Timeline -->
-  <section class="section" style="padding-top:0;">
-    <div class="timeline reveal">
-      <div class="timeline-line"></div>
-      <div class="timeline-dots">
-        <div class="timeline-dot" data-sprint="S1"></div>
-        <div class="timeline-dot" data-sprint="S2"></div>
-        <div class="timeline-dot" data-sprint="S3"></div>
-        <div class="timeline-dot" data-sprint="S4"></div>
-        <div class="timeline-dot" data-sprint="S5"></div>
-        <div class="timeline-dot" data-sprint="S6"></div>
-        <div class="timeline-dot" data-sprint="S7"></div>
-        <div class="timeline-dot" data-sprint="S8"></div>
-        <div class="timeline-dot" data-sprint="S9"></div>
-        <div class="timeline-dot" data-sprint="S10"></div>
-        <div class="timeline-dot" data-sprint="S11"></div>
-        <div class="timeline-dot" data-sprint="S12"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sprint Grid -->
-  <section class="section section-alt">
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-
-      <!-- Sprint 1 -->
-      <div class="sprint-card reveal" id="sprint1">
-        <div class="sprint-header">
-          <div>
-            <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
-            <h3 class="text-lg font-bold mt-2">⚔️ <span data-en="Battle Card" data-ar="بطاقة المعركة">Battle Card</span></h3>
-          </div>
-          <span class="sprint-number">01</span>
-        </div>
-        <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Complete value proposition document with ICP table (5 B2C + 5 B2B personas), competitive landscape, pricing, and Saudi context analysis." data-ar="وثيقة عرض قيمة كاملة مع جدول ICP (5 B2C + 5 B2B)، المشهد التنافسي، التسعير، وتحليل السياق السعودي.">Complete value proposition document with ICP table (5 B2C + 5 B2B personas), competitive landscape, pricing, and Saudi context analysis.</p>
-        <div class="terminal">
-          <div class="terminal-body" style="padding:0.75rem;">
-            <div><span class="comment"># ICP Preview</span></div>
-            <div><span class="cmd">B2C:</span> Stuck Senior Engineer, Giga-Project Climber, Military-to-Civilian, Family-Business Heir, Female Tech Leader</div>
-            <div><span class="cmd">B2B:</span> HR/L&D, HRDF, Tuwaiq/NTDP/Misk, MCIT/SDA/SCE, Federation of Chambers</div>
-          </div>
-        </div>
-        <div class="sprint-stats">
-          <div class="sprint-stat"><strong>10</strong> <span data-en="Personas" data-ar="شخصية">Personas</span></div>
-          <div class="sprint-stat"><strong>5</strong> <span data-en="Competitors" data-ar="منافس">Competitors</span></div>
-          <div class="sprint-stat"><strong>11</strong> <span data-en="Giga-Projects" data-ar="مشروع ضخم">Giga-Projects</span></div>
+    <!-- Timeline -->
+    <section class="section" style="padding-top:0;" aria-label="Sprint timeline">
+      <div class="timeline reveal">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <div class="timeline-dots">
+          <div class="timeline-dot" data-sprint="S1" role="button" tabindex="0" aria-label="Sprint 1"></div>
+          <div class="timeline-dot" data-sprint="S2" role="button" tabindex="0" aria-label="Sprint 2"></div>
+          <div class="timeline-dot" data-sprint="S3" role="button" tabindex="0" aria-label="Sprint 3"></div>
+          <div class="timeline-dot" data-sprint="S4" role="button" tabindex="0" aria-label="Sprint 4"></div>
+          <div class="timeline-dot" data-sprint="S5" role="button" tabindex="0" aria-label="Sprint 5"></div>
+          <div class="timeline-dot" data-sprint="S6" role="button" tabindex="0" aria-label="Sprint 6"></div>
+          <div class="timeline-dot" data-sprint="S7" role="button" tabindex="0" aria-label="Sprint 7"></div>
+          <div class="timeline-dot" data-sprint="S8" role="button" tabindex="0" aria-label="Sprint 8"></div>
+          <div class="timeline-dot" data-sprint="S9" role="button" tabindex="0" aria-label="Sprint 9"></div>
+          <div class="timeline-dot" data-sprint="S10" role="button" tabindex="0" aria-label="Sprint 10"></div>
+          <div class="timeline-dot" data-sprint="S11" role="button" tabindex="0" aria-label="Sprint 11"></div>
+          <div class="timeline-dot" data-sprint="S12" role="button" tabindex="0" aria-label="Sprint 12"></div>
         </div>
       </div>
+    </section>
 
-      <!-- Sprint 2 -->
-      <div class="sprint-card reveal reveal-delay-1" id="sprint2">
-        <div class="sprint-header">
-          <div>
-            <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
-            <h3 class="text-lg font-bold mt-2">🏛️ <span data-en="Top-50 Anchor Employers" data-ar="أفضل 50 شركة رئيسية">Top-50 Anchor Employers</span></h3>
+    <!-- Sprint Grid -->
+    <section class="section section-alt" aria-label="Sprint cards">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+        <!-- Sprint 1 -->
+        <article class="sprint-card reveal" id="sprint1">
+          <div class="sprint-header">
+            <div>
+              <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
+              <h3 class="text-lg font-bold mt-2">⚔️ <span data-en="Battle Card" data-ar="بطاقة المعركة">Battle Card</span></h3>
+            </div>
+            <span class="sprint-number" aria-hidden="true">01</span>
           </div>
-          <span class="sprint-number">02</span>
-        </div>
-        <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Kingdom-wide employer intelligence: 23 Central, 12 Eastern, 5 Northwest, 6 South, 3 Western. PIF status, sector, decision-maker contacts." data-ar="ذكاء الشركات على مستوى المملكة: 23 وسطى، 12 شرقية، 5 شمالية غربية، 6 جنوبية، 3 غربية. حالة الصندوق، القطاع، جهات اتصال صانع القرار.">Kingdom-wide employer intelligence: 23 Central, 12 Eastern, 5 Northwest, 6 South, 3 Western. PIF status, sector, decision-maker contacts.</p>
-        <div class="terminal">
-          <div class="terminal-body" style="padding:0.75rem;">
-            <div><span class="comment"># Region Breakdown</span></div>
-            <div><span class="cmd">Central:</span> Aramco, SABIC, stc, Ma'aden, SAMI, Roshn, Qiddiya, ACWA Power...</div>
-            <div><span class="cmd">Eastern:</span> Aramco HQ, SABIC Jubail, Hadeed, Sadara, Petro Rabigh, SATORP...</div>
-            <div><span class="cmd">Northwest:</span> NEOM, Red Sea Global, RCU AlUla, Oxagon, Trojena</div>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Complete value proposition document with ICP table (5 B2C + 5 B2B personas), competitive landscape, pricing, and Saudi context analysis." data-ar="وثيقة عرض قيمة كاملة مع جدول ICP (5 B2C + 5 B2B)، المشهد التنافسي، التسعير، وتحليل السياق السعودي.">Complete value proposition document with ICP table (5 B2C + 5 B2B personas), competitive landscape, pricing, and Saudi context analysis.</p>
+          <div class="terminal">
+            <div class="terminal-body" style="padding:0.75rem;">
+              <div><span class="comment"># ICP Preview</span></div>
+              <div><span class="cmd">B2C:</span> Stuck Senior Engineer, Giga-Project Climber, Military-to-Civilian, Family-Business Heir, Female Tech Leader</div>
+              <div><span class="cmd">B2B:</span> HR/L&D, HRDF, Tuwaiq/NTDP/Misk, MCIT/SDA/SCE, Federation of Chambers</div>
+            </div>
           </div>
-        </div>
-        <div class="sprint-stats">
-          <div class="sprint-stat"><strong>50</strong> <span data-en="Employers" data-ar="شركة">Employers</span></div>
-          <div class="sprint-stat"><strong>5</strong> <span data-en="Regions" data-ar="منطقة">Regions</span></div>
-          <div class="sprint-stat"><strong>15</strong> <span data-en="PIF-backed" data-ar="مدعوم من الصندوق">PIF-backed</span></div>
-        </div>
+          <div class="sprint-stats">
+            <div class="sprint-stat"><strong>10</strong> <span data-en="Personas" data-ar="شخصية">Personas</span></div>
+            <div class="sprint-stat"><strong>5</strong> <span data-en="Competitors" data-ar="منافس">Competitors</span></div>
+            <div class="sprint-stat"><strong>11</strong> <span data-en="Giga-Projects" data-ar="مشروع ضخم">Giga-Projects</span></div>
+          </div>
+        </article>
+
+        <!-- Sprint 2 -->
+        <article class="sprint-card reveal reveal-delay-1" id="sprint2">
+          <div class="sprint-header">
+            <div>
+              <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
+              <h3 class="text-lg font-bold mt-2">🏛️ <span data-en="Top-50 Anchor Employers" data-ar="أفضل 50 شركة رئيسية">Top-50 Anchor Employers</span></h3>
+            </div>
+            <span class="sprint-number" aria-hidden="true">02</span>
+          </div>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Kingdom-wide employer intelligence: 23 Central, 12 Eastern, 5 Northwest, 6 South, 3 Western. PIF status, sector, decision-maker contacts." data-ar="ذكاء الشركات على مستوى المملكة: 23 وسطى، 12 شرقية، 5 شمالية غربية، 6 جنوبية، 3 غربية. حالة الصندوق، القطاع، جهات اتصال صانع القرار.">Kingdom-wide employer intelligence: 23 Central, 12 Eastern, 5 Northwest, 6 South, 3 Western. PIF status, sector, decision-maker contacts.</p>
+          <div class="terminal">
+            <div class="terminal-body" style="padding:0.75rem;">
+              <div><span class="comment"># Region Breakdown</span></div>
+              <div><span class="cmd">Central:</span> Aramco, SABIC, stc, Ma'aden, SAMI, Roshn, Qiddiya, ACWA Power...</div>
+              <div><span class="cmd">Eastern:</span> Aramco HQ, SABIC Jubail, Hadeed, Sadara, Petro Rabigh, SATORP...</div>
+              <div><span class="cmd">Northwest:</span> NEOM, Red Sea Global, RCU AlUla, Oxagon, Trojena</div>
+            </div>
+          </div>
+          <div class="sprint-stats">
+            <div class="sprint-stat"><strong>50</strong> <span data-en="Employers" data-ar="شركة">Employers</span></div>
+            <div class="sprint-stat"><strong>5</strong> <span data-en="Regions" data-ar="منطقة">Regions</span></div>
+            <div class="sprint-stat"><strong>15</strong> <span data-en="PIF-backed" data-ar="مدعوم من الصندوق">PIF-backed</span></div>
+          </div>
+        </article>
+
+        <!-- Sprint 3 -->
+        <article class="sprint-card reveal reveal-delay-2" id="sprint3">
+          <div class="sprint-header">
+            <div>
+              <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
+              <h3 class="text-lg font-bold mt-2">🛡️ <span data-en="Objection Playbook" data-ar="كتيب الاعتراضات">Objection Playbook</span></h3>
+            </div>
+            <span class="sprint-number" aria-hidden="true">03</span>
+          </div>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="25 objections × counter-arguments with proof points, regional variations, and B2C/B2B owner matrix. From 'online degrees aren't respected' to 'will an online master's be accepted for PhD?'" data-ar="25 اعتراض × حجج مضادة مع نقاط إثبات ومتغيرات إقليمية ومصفوفة مالك B2C/B2B. من 'الشهادات عن بُعد غير محترمة' إلى 'هل يقبلون ماجستير عن بُعد للدكتوراه؟'">25 objections × counter-arguments with proof points, regional variations, and B2C/B2B owner matrix. From "online degrees aren't respected" to "will an online master's be accepted for PhD?"</p>
+          <div class="terminal">
+            <div class="terminal-body" style="padding:0.75rem;">
+              <div><span class="comment"># Sample Objection</span></div>
+              <div><span class="cmd">Q:</span> "An online degree isn't respected in Saudi Arabia"</div>
+              <div><span class="cmd">A:</span> GW diploma does not say "online." Same credential, same faculty, same capstone. Aramco/SABIC/stc promoted engineers with U.S. online credentials.</div>
+            </div>
+          </div>
+          <div class="sprint-stats">
+            <div class="sprint-stat"><strong>25</strong> <span data-en="Objections" data-ar="اعتراض">Objections</span></div>
+            <div class="sprint-stat"><strong>5</strong> <span data-en="Regions" data-ar="منطقة">Regions</span></div>
+            <div class="sprint-stat"><strong>2</strong> <span data-en="Owner Types" data-ar="نوع مالك">Owner Types</span></div>
+          </div>
+        </article>
+
+        <!-- Sprint 4 -->
+        <article class="sprint-card reveal" id="sprint4">
+          <div class="sprint-header">
+            <div>
+              <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
+              <h3 class="text-lg font-bold mt-2">💬 <span data-en="120 Outbound Templates" data-ar="120 قالباً خارجياً">120 Outbound Templates</span></h3>
+            </div>
+            <span class="sprint-number" aria-hidden="true">04</span>
+          </div>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Email, WhatsApp, LinkedIn DMs across 5 regions, 2 ICPs, 2 languages, 6 categories: cold outreach, warm follow-up, value-add, urgency, social proof, re-engagement." data-ar="بريد، واتساب، رسائل لينكدإن عبر 5 مناطق، 2 ICP، لغتين، 6 فئات: تواصل بارد، متابعة دافئة، إضافة قيمة، إلحاح، إثبات اجتماعي، إعادة تفاعل.">Email, WhatsApp, LinkedIn DMs across 5 regions, 2 ICPs, 2 languages, 6 categories: cold outreach, warm follow-up, value-add, urgency, social proof, re-engagement.</p>
+          <div class="terminal">
+            <div class="terminal-body" style="padding:0.75rem;">
+              <div><span class="comment"># Matrix</span></div>
+              <div><span class="cmd">3</span> channels × <span class="cmd">5</span> regions × <span class="cmd">2</span> ICPs × <span class="cmd">2</span> languages × <span class="cmd">2</span> categories = 120</div>
+              <div><span class="cmd">Channels:</span> Email, WhatsApp, LinkedIn DM</div>
+            </div>
+          </div>
+          <div class="sprint-stats">
+            <div class="sprint-stat"><strong>120</strong> <span data-en="Templates" data-ar="قالب">Templates</span></div>
+            <div class="sprint-stat"><strong>6</strong> <span data-en="Categories" data-ar="فئة">Categories</span></div>
+            <div class="sprint-stat"><strong>3</strong> <span data-en="Channels" data-ar="قناة">Channels</span></div>
+          </div>
+        </article>
+
+        <!-- Sprint 5 -->
+        <article class="sprint-card reveal reveal-delay-1" id="sprint5">
+          <div class="sprint-header">
+            <div>
+              <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
+              <h3 class="text-lg font-bold mt-2">🌐 <span data-en="Landing Page" data-ar="صفحة الهبوط">Landing Page</span></h3>
+            </div>
+            <span class="sprint-number" aria-hidden="true">05</span>
+          </div>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Astro + Tailwind, RTL-native, bilingual, conversion-optimized with Plausible tracking, Cal.com booking integration, and WhatsApp CTA." data-ar="Astro + Tailwind، أصلي RTL، ثنائي اللغة، محسن للتحويل مع تتبع Plausible، تكامل حجز Cal.com، و CTA واتساب.">Astro + Tailwind, RTL-native, bilingual, conversion-optimized with Plausible tracking, Cal.com booking integration, and WhatsApp CTA.</p>
+          <div class="terminal">
+            <div class="terminal-body" style="padding:0.75rem;">
+              <div><span class="comment"># Tech Stack</span></div>
+              <div><span class="cmd">Framework:</span> Astro (static, fast)</div>
+              <div><span class="cmd">Styling:</span> Tailwind CSS</div>
+              <div><span class="cmd">Tracking:</span> Plausible (privacy-first)</div>
+              <div><span class="cmd">Booking:</span> Cal.com embedded</div>
+            </div>
+          </div>
+          <div class="sprint-stats">
+            <div class="sprint-stat"><strong>100</strong> <span data-en="Lighthouse" data-ar="Lighthouse">Lighthouse</span></div>
+            <div class="sprint-stat"><strong>2</strong> <span data-en="Languages" data-ar="لغة">Languages</span></div>
+            <div class="sprint-stat"><strong>0</strong> <span data-en="Cookies" data-ar="كوكيز">Cookies</span></div>
+          </div>
+        </article>
+
+        <!-- Sprint 6 -->
+        <article class="sprint-card reveal reveal-delay-2" id="sprint6">
+          <div class="sprint-header">
+            <div>
+              <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
+              <h3 class="text-lg font-bold mt-2">🗄️ <span data-en="CRM Schema" data-ar="سكيما CRM">CRM Schema</span></h3>
+            </div>
+            <span class="sprint-number" aria-hidden="true">06</span>
+          </div>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="EspoCRM + Twenty schemas with 4 entities: Lead (27 fields), Company (13 fields), Activity (12 fields), KPI (8 fields). Full pipeline + engagement scoring." data-ar="سكيما EspoCRM + Twenty مع 4 كيانات: Lead (27 حقل)، Company (13 حقل)، Activity (12 حقل)، KPI (8 حقول). خط أنابيب كامل + تسجيل النقاط.">EspoCRM + Twenty schemas with 4 entities: Lead (27 fields), Company (13 fields), Activity (12 fields), KPI (8 fields). Full pipeline + engagement scoring.</p>
+          <div class="terminal">
+            <div class="terminal-body" style="padding:0.75rem;">
+              <div><span class="comment"># Lead Entity Fields</span></div>
+              <div><span class="cmd">Core:</span> firstName, lastName, email, phone, whatsApp</div>
+              <div><span class="cmd">Context:</span> company, jobTitle, yearsExperience, region, city</div>
+              <div><span class="cmd">Tracking:</span> icpSegment, source, channel, status, priority</div>
+              <div><span class="cmd">Scoring:</span> engagementScore, tuitionInterest, employerSponsorship</div>
+            </div>
+          </div>
+          <div class="sprint-stats">
+            <div class="sprint-stat"><strong>4</strong> <span data-en="Entities" data-ar="كيان">Entities</span></div>
+            <div class="sprint-stat"><strong>60</strong> <span data-en="Total Fields" data-ar="حقل إجمالي">Total Fields</span></div>
+            <div class="sprint-stat"><strong>2</strong> <span data-en="CRM Options" data-ar="خيار CRM">CRM Options</span></div>
+          </div>
+        </article>
+
+        <!-- Sprint 7 -->
+        <article class="sprint-card reveal" id="sprint7">
+          <div class="sprint-header">
+            <div>
+              <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
+              <h3 class="text-lg font-bold mt-2">⚡ <span data-en="n8n Workflows" data-ar="سير عمل n8n">n8n Workflows</span></h3>
+            </div>
+            <span class="sprint-number" aria-hidden="true">07</span>
+          </div>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="3 automated workflows: Lead Enrichment (webhook → score → CRM → welcome email + WhatsApp), Multi-Channel Nurture (day 1/3/7/14/21 sequence), KPI Capture (aggregate → Metabase + Plausible push)." data-ar="3 سير عمل آلي: إثراء العملاء المتوقعين (webhook → score → CRM → بريد ترحيبي + واتساب)، التغذية متعددة القنوات (تسلسل يوم 1/3/7/14/21)، التقاط KPI (تجميع → Metabase + Plausible).">3 automated workflows: Lead Enrichment (webhook → score → CRM → welcome email + WhatsApp), Multi-Channel Nurture (day 1/3/7/14/21 sequence), KPI Capture (aggregate → Metabase + Plausible push).</p>
+          <div class="terminal">
+            <div class="terminal-body" style="padding:0.75rem;">
+              <div><span class="comment"># Workflow 01: Lead Enrichment</span></div>
+              <div><span class="cmd">Trigger:</span> Webhook → Parse → Enrich (score/priority) → CRM Create</div>
+              <div><span class="cmd">Output:</span> Welcome Email + WhatsApp confirmation</div>
+            </div>
+          </div>
+          <div class="sprint-stats">
+            <div class="sprint-stat"><strong>3</strong> <span data-en="Workflows" data-ar="سير عمل">Workflows</span></div>
+            <div class="sprint-stat"><strong>5</strong> <span data-en="Touchpoints" data-ar="نقطة تلامس">Touchpoints</span></div>
+            <div class="sprint-stat"><strong>2</strong> <span data-en="Channels" data-ar="قناة">Channels</span></div>
+          </div>
+        </article>
+
+        <!-- Sprint 8 -->
+        <article class="sprint-card reveal reveal-delay-1" id="sprint8">
+          <div class="sprint-header">
+            <div>
+              <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
+              <h3 class="text-lg font-bold mt-2">🎬 <span data-en="Info-Session Script" data-ar="سكريبت جلسة المعلومات">Info-Session Script</span></h3>
+            </div>
+            <span class="sprint-number" aria-hidden="true">08</span>
+          </div>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="45-minute bilingual webinar script with slide cues, Q&A bank, and 6 short-form storyboards (60-90s) for TikTok, Reels, Snapchat, LinkedIn, YouTube Shorts." data-ar="سكريبت webinar ثنائي اللغة 45 دقيقة مع إشارات الشرائح، بنك الأسئلة، و6 لوحات قصيرة (60-90 ثانية) لـ TikTok وReels وSnapchat وLinkedIn وYouTube Shorts.">45-minute bilingual webinar script with slide cues, Q&A bank, and 6 short-form storyboards (60-90s) for TikTok, Reels, Snapchat, LinkedIn, YouTube Shorts.</p>
+          <div class="terminal">
+            <div class="terminal-body" style="padding:0.75rem;">
+              <div><span class="comment"># Storyboard Clips</span></div>
+              <div><span class="cmd">1.</span> The Stuck Engineer (60s)</div>
+              <div><span class="cmd">2.</span> NEOM Needs You (90s)</div>
+              <div><span class="cmd">3.</span> GW Brand Power (60s)</div>
+              <div><span class="cmd">4.</span> JIC Support (60s)</div>
+              <div><span class="cmd">5.</span> Salary Jump (60s)</div>
+              <div><span class="cmd">6.</span> Cohort 1 Scarcity (30s)</div>
+            </div>
+          </div>
+          <div class="sprint-stats">
+            <div class="sprint-stat"><strong>45</strong> <span data-en="Min Script" data-ar="دقيقة سكريبت">Min Script</span></div>
+            <div class="sprint-stat"><strong>6</strong> <span data-en="Storyboards" data-ar="لوحة">Storyboards</span></div>
+            <div class="sprint-stat"><strong>5</strong> <span data-en="Platforms" data-ar="منصة">Platforms</span></div>
+          </div>
+        </article>
+
+        <!-- Sprint 9 -->
+        <article class="sprint-card reveal reveal-delay-2" id="sprint9">
+          <div class="sprint-header">
+            <div>
+              <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
+              <h3 class="text-lg font-bold mt-2">🤝 <span data-en="Corporate MOU Template" data-ar="نموذج مذكرة الشركات">Corporate MOU Template</span></h3>
+            </div>
+            <span class="sprint-number" aria-hidden="true">09</span>
+          </div>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Documenso-ready MOU with 3 sponsorship options (full, partial, cohort), PDPL compliance, SAMA cybersecurity, SCCA dispute resolution, and bilingual signature blocks." data-ar="مذكرة جاهزة لـ Documenso مع 3 خيارات رعاية (كاملة، جزئية، دفعة)، امتثال PDPL، الأمن السيبراني لـ SAMA، حل النزاعات SCCA، وكتل توقيع ثنائية اللغة.">Documenso-ready MOU with 3 sponsorship options (full, partial, cohort), PDPL compliance, SAMA cybersecurity, SCCA dispute resolution, and bilingual signature blocks.</p>
+          <div class="terminal">
+            <div class="terminal-body" style="padding:0.75rem;">
+              <div><span class="comment"># Sponsorship Options</span></div>
+              <div><span class="cmd">A:</span> Full — 100% tuition, X-year retention</div>
+              <div><span class="cmd">B:</span> Partial — 50-80%, reduced commitment</div>
+              <div><span class="cmd">C:</span> Cohort — N employees, volume discount</div>
+            </div>
+          </div>
+          <div class="sprint-stats">
+            <div class="sprint-stat"><strong>11</strong> <span data-en="Sections" data-ar="قسم">Sections</span></div>
+            <div class="sprint-stat"><strong>3</strong> <span data-en="Sponsor Options" data-ar="خيار رعاية">Sponsor Options</span></div>
+            <div class="sprint-stat"><strong>2</strong> <span data-en="Languages" data-ar="لغة">Languages</span></div>
+          </div>
+        </article>
+
+        <!-- Sprint 10 -->
+        <article class="sprint-card reveal" id="sprint10">
+          <div class="sprint-header">
+            <div>
+              <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
+              <h3 class="text-lg font-bold mt-2">📊 <span data-en="Lead Magnet" data-ar="المغناطيس الرصاص">Lead Magnet</span></h3>
+            </div>
+            <span class="sprint-number" aria-hidden="true">10</span>
+          </div>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Saudi Engineering Leadership Index 2026 — 15-20 page gated report covering Vision 2030 gap analysis, top 50 employers, salary benchmarks, giga-project pipeline, and education landscape." data-ar="مؤشر القيادة الهندسية السعودية 2026 — تقرير مغلق 15-20 صفحة يغطي تحليل فجوة رؤية 2030، أفضل 50 شركة، معايير الرواتب، خط المشاريع الضخمة، ومشهد التعليم.">Saudi Engineering Leadership Index 2026 — 15-20 page gated report covering Vision 2030 gap analysis, top 50 employers, salary benchmarks, giga-project pipeline, and education landscape.</p>
+          <div class="terminal">
+            <div class="terminal-body" style="padding:0.75rem;">
+              <div><span class="comment"># Report Sections</span></div>
+              <div><span class="cmd">1-2:</span> Executive Summary + Vision 2030</div>
+              <div><span class="cmd">3-4:</span> Engineering Management Gap</div>
+              <div><span class="cmd">5-6:</span> Top 50 Employers + Salary Benchmarks</div>
+              <div><span class="cmd">7-8:</span> Giga-Project Pipeline + Education Landscape</div>
+              <div><span class="cmd">9-10:</span> GW × JIC Case + Methodology + CTA</div>
+            </div>
+          </div>
+          <div class="sprint-stats">
+            <div class="sprint-stat"><strong>10</strong> <span data-en="Sections" data-ar="قسم">Sections</span></div>
+            <div class="sprint-stat"><strong>15-20</strong> <span data-en="Pages" data-ar="صفحة">Pages</span></div>
+            <div class="sprint-stat"><strong>6</strong> <span data-en="Channels" data-ar="قناة">Channels</span></div>
+          </div>
+        </article>
+
+        <!-- Sprint 11 -->
+        <article class="sprint-card reveal reveal-delay-1" id="sprint11">
+          <div class="sprint-header">
+            <div>
+              <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
+              <h3 class="text-lg font-bold mt-2">🎯 <span data-en="Paid-Ads Creative Brief" data-ar="موجز الإعلان المدفوع">Paid-Ads Creative Brief</span></h3>
+            </div>
+            <span class="sprint-number" aria-hidden="true">11</span>
+          </div>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Complete brief for Google Ads, Meta (FB+IG), Snapchat, TikTok — search keywords, ad copy (EN+AR), carousel/story/video specs, regional variants, A/B test plan, and SAR 48K/month budget allocation." data-ar="موجز كامل لـ Google Ads، Meta (FB+IG)، Snapchat، TikTok — كلمات مفتاحية، نصوص إعلانية (EN+AR)، مواصفات carousel/story/video، متغيرات إقليمية، خطة اختبار A/B، وميزانية 48 ألف ريال/شهر.">Complete brief for Google Ads, Meta (FB+IG), Snapchat, TikTok — search keywords, ad copy (EN+AR), carousel/story/video specs, regional variants, A/B test plan, and SAR 48K/month budget allocation.</p>
+          <div class="terminal">
+            <div class="terminal-body" style="padding:0.75rem;">
+              <div><span class="comment"># Budget Allocation (SAR/month)</span></div>
+              <div><span class="cmd">Google Ads:</span> 15,000 | <span class="cmd">Meta:</span> 20,000</div>
+              <div><span class="cmd">Snapchat:</span> 5,000 | <span class="cmd">TikTok:</span> 5,000</div>
+              <div><span class="cmd">Creative:</span> 3,000 | <span class="cmd">Total:</span> 48,000 (~$12,800)</div>
+            </div>
+          </div>
+          <div class="sprint-stats">
+            <div class="sprint-stat"><strong>4</strong> <span data-en="Platforms" data-ar="منصة">Platforms</span></div>
+            <div class="sprint-stat"><strong>5</strong> <span data-en="Regions" data-ar="منطقة">Regions</span></div>
+            <div class="sprint-stat"><strong>48K</strong> <span data-en="SAR/Month" data-ar="ريال/شهر">SAR/Month</span></div>
+          </div>
+        </article>
+
+        <!-- Sprint 12 -->
+        <article class="sprint-card reveal reveal-delay-2" id="sprint12">
+          <div class="sprint-header">
+            <div>
+              <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
+              <h3 class="text-lg font-bold mt-2">📈 <span data-en="KPI Dashboard Spec" data-ar="مواصفات لوحة KPI">KPI Dashboard Spec</span></h3>
+            </div>
+            <span class="sprint-number" aria-hidden="true">12</span>
+          </div>
+          <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="4-dashboard specification: Plausible (traffic), PostHog (funnels + events), Metabase (CRM SQL + revenue + CAC/LTV), and n8n alert automation. Complete SQL queries, UTM taxonomy, conversion targets, and alert rules." data-ar="مواصفات 4 لوحات: Plausible (الحركة)، PostHog (القمع + الأحداث)، Metabase (CRM SQL + الإيرادات + CAC/LTV)، وأتمتة تنبيهات n8n. استعلامات SQL كاملة، تصنيف UTM، أهداف التحويل، وقواعد التنبيه.">4-dashboard specification: Plausible (traffic), PostHog (funnels + events), Metabase (CRM SQL + revenue + CAC/LTV), and n8n alert automation. Complete SQL queries, UTM taxonomy, conversion targets, and alert rules.</p>
+          <div class="terminal">
+            <div class="terminal-body" style="padding:0.75rem;">
+              <div><span class="comment"># Alert Rules</span></div>
+              <div><span class="cmd">🚨</span> Enrollment rate &lt; 10% for 3 days → Email + WhatsApp</div>
+              <div><span class="cmd">🚨</span> Lead volume &lt; 50% of 7-day avg → Email</div>
+              <div><span class="cmd">🚨</span> CAC &gt; SAR 10,000 → Leadership email</div>
+              <div><span class="cmd">✅</span> Milestone: 10 enrollments → WhatsApp group</div>
+            </div>
+          </div>
+          <div class="sprint-stats">
+            <div class="sprint-stat"><strong>4</strong> <span data-en="Dashboards" data-ar="لوحة">Dashboards</span></div>
+            <div class="sprint-stat"><strong>7</strong> <span data-en="Alert Rules" data-ar="قاعدة تنبيه">Alert Rules</span></div>
+            <div class="sprint-stat"><strong>12</strong> <span data-en="SQL Queries" data-ar="استعلام SQL">SQL Queries</span></div>
+          </div>
+        </article>
+
       </div>
-
-      <!-- Sprint 3 -->
-      <div class="sprint-card reveal reveal-delay-2" id="sprint3">
-        <div class="sprint-header">
-          <div>
-            <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
-            <h3 class="text-lg font-bold mt-2">🛡️ <span data-en="Objection Playbook" data-ar="كتيب الاعتراضات">Objection Playbook</span></h3>
-          </div>
-          <span class="sprint-number">03</span>
-        </div>
-        <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="25 objections × counter-arguments with proof points, regional variations, and B2C/B2B owner matrix. From 'online degrees aren't respected' to 'will an online master's be accepted for PhD?'" data-ar="25 اعتراض × حجج مضادة مع نقاط إثبات ومتغيرات إقليمية ومصفوفة مالك B2C/B2B. من 'الشهادات عن بُعد غير محترمة' إلى 'هل يقبلون ماجستير عن بُعد للدكتوراه؟'">25 objections × counter-arguments with proof points, regional variations, and B2C/B2B owner matrix. From "online degrees aren't respected" to "will an online master's be accepted for PhD?"</p>
-        <div class="terminal">
-          <div class="terminal-body" style="padding:0.75rem;">
-            <div><span class="comment"># Sample Objection</span></div>
-            <div><span class="cmd">Q:</span> "An online degree isn't respected in Saudi Arabia"</div>
-            <div><span class="cmd">A:</span> GW diploma does not say "online." Same credential, same faculty, same capstone. Aramco/SABIC/stc promoted engineers with U.S. online credentials.</div>
-          </div>
-        </div>
-        <div class="sprint-stats">
-          <div class="sprint-stat"><strong>25</strong> <span data-en="Objections" data-ar="اعتراض">Objections</span></div>
-          <div class="sprint-stat"><strong>5</strong> <span data-en="Regions" data-ar="منطقة">Regions</span></div>
-          <div class="sprint-stat"><strong>2</strong> <span data-en="Owner Types" data-ar="نوع مالك">Owner Types</span></div>
-        </div>
-      </div>
-
-      <!-- Sprint 4 -->
-      <div class="sprint-card reveal" id="sprint4">
-        <div class="sprint-header">
-          <div>
-            <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
-            <h3 class="text-lg font-bold mt-2">💬 <span data-en="120 Outbound Templates" data-ar="120 قالباً خارجياً">120 Outbound Templates</span></h3>
-          </div>
-          <span class="sprint-number">04</span>
-        </div>
-        <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Email, WhatsApp, LinkedIn DMs across 5 regions, 2 ICPs, 2 languages, 6 categories: cold outreach, warm follow-up, value-add, urgency, social proof, re-engagement." data-ar="بريد، واتساب، رسائل لينكدإن عبر 5 مناطق، 2 ICP، لغتين، 6 فئات: تواصل بارد، متابعة دافئة، إضافة قيمة، إلحاح، إثبات اجتماعي، إعادة تفاعل.">Email, WhatsApp, LinkedIn DMs across 5 regions, 2 ICPs, 2 languages, 6 categories: cold outreach, warm follow-up, value-add, urgency, social proof, re-engagement.</p>
-        <div class="terminal">
-          <div class="terminal-body" style="padding:0.75rem;">
-            <div><span class="comment"># Matrix</span></div>
-            <div><span class="cmd">3</span> channels × <span class="cmd">5</span> regions × <span class="cmd">2</span> ICPs × <span class="cmd">2</span> languages × <span class="cmd">2</span> categories = 120</div>
-            <div><span class="cmd">Channels:</span> Email, WhatsApp, LinkedIn DM</div>
-          </div>
-        </div>
-        <div class="sprint-stats">
-          <div class="sprint-stat"><strong>120</strong> <span data-en="Templates" data-ar="قالب">Templates</span></div>
-          <div class="sprint-stat"><strong>6</strong> <span data-en="Categories" data-ar="فئة">Categories</span></div>
-          <div class="sprint-stat"><strong>3</strong> <span data-en="Channels" data-ar="قناة">Channels</span></div>
-        </div>
-      </div>
-
-      <!-- Sprint 5 -->
-      <div class="sprint-card reveal reveal-delay-1" id="sprint5">
-        <div class="sprint-header">
-          <div>
-            <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
-            <h3 class="text-lg font-bold mt-2">🌐 <span data-en="Landing Page" data-ar="صفحة الهبوط">Landing Page</span></h3>
-          </div>
-          <span class="sprint-number">05</span>
-        </div>
-        <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Astro + Tailwind, RTL-native, bilingual, conversion-optimized with Plausible tracking, Cal.com booking integration, and WhatsApp CTA." data-ar="Astro + Tailwind، أصلي RTL، ثنائي اللغة، محسن للتحويل مع تتبع Plausible، تكامل حجز Cal.com، و CTA واتساب.">Astro + Tailwind, RTL-native, bilingual, conversion-optimized with Plausible tracking, Cal.com booking integration, and WhatsApp CTA.</p>
-        <div class="terminal">
-          <div class="terminal-body" style="padding:0.75rem;">
-            <div><span class="comment"># Tech Stack</span></div>
-            <div><span class="cmd">Framework:</span> Astro (static, fast)</div>
-            <div><span class="cmd">Styling:</span> Tailwind CSS</div>
-            <div><span class="cmd">Tracking:</span> Plausible (privacy-first)</div>
-            <div><span class="cmd">Booking:</span> Cal.com embedded</div>
-          </div>
-        </div>
-        <div class="sprint-stats">
-          <div class="sprint-stat"><strong>100</strong> <span data-en="Lighthouse" data-ar="Lighthouse">Lighthouse</span></div>
-          <div class="sprint-stat"><strong>2</strong> <span data-en="Languages" data-ar="لغة">Languages</span></div>
-          <div class="sprint-stat"><strong>0</strong> <span data-en="Cookies" data-ar="كوكيز">Cookies</span></div>
-        </div>
-      </div>
-
-      <!-- Sprint 6 -->
-      <div class="sprint-card reveal reveal-delay-2" id="sprint6">
-        <div class="sprint-header">
-          <div>
-            <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
-            <h3 class="text-lg font-bold mt-2">🗄️ <span data-en="CRM Schema" data-ar="سكيما CRM">CRM Schema</span></h3>
-          </div>
-          <span class="sprint-number">06</span>
-        </div>
-        <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="EspoCRM + Twenty schemas with 4 entities: Lead (27 fields), Company (13 fields), Activity (12 fields), KPI (8 fields). Full pipeline + engagement scoring." data-ar="سكيما EspoCRM + Twenty مع 4 كيانات: Lead (27 حقل)، Company (13 حقل)، Activity (12 حقل)، KPI (8 حقول). خط أنابيب كامل + تسجيل النقاط.">EspoCRM + Twenty schemas with 4 entities: Lead (27 fields), Company (13 fields), Activity (12 fields), KPI (8 fields). Full pipeline + engagement scoring.</p>
-        <div class="terminal">
-          <div class="terminal-body" style="padding:0.75rem;">
-            <div><span class="comment"># Lead Entity Fields</span></div>
-            <div><span class="cmd">Core:</span> firstName, lastName, email, phone, whatsApp</div>
-            <div><span class="cmd">Context:</span> company, jobTitle, yearsExperience, region, city</div>
-            <div><span class="cmd">Tracking:</span> icpSegment, source, channel, status, priority</div>
-            <div><span class="cmd">Scoring:</span> engagementScore, tuitionInterest, employerSponsorship</div>
-          </div>
-        </div>
-        <div class="sprint-stats">
-          <div class="sprint-stat"><strong>4</strong> <span data-en="Entities" data-ar="كيان">Entities</span></div>
-          <div class="sprint-stat"><strong>60</strong> <span data-en="Total Fields" data-ar="حقل إجمالي">Total Fields</span></div>
-          <div class="sprint-stat"><strong>2</strong> <span data-en="CRM Options" data-ar="خيار CRM">CRM Options</span></div>
-        </div>
-      </div>
-
-      <!-- Sprint 7 -->
-      <div class="sprint-card reveal" id="sprint7">
-        <div class="sprint-header">
-          <div>
-            <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
-            <h3 class="text-lg font-bold mt-2">⚡ <span data-en="n8n Workflows" data-ar="سير عمل n8n">n8n Workflows</span></h3>
-          </div>
-          <span class="sprint-number">07</span>
-        </div>
-        <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="3 automated workflows: Lead Enrichment (webhook → score → CRM → welcome email + WhatsApp), Multi-Channel Nurture (day 1/3/7/14/21 sequence), KPI Capture (aggregate → Metabase + Plausible push)." data-ar="3 سير عمل آلي: إثراء العملاء المتوقعين (webhook → score → CRM → بريد ترحيبي + واتساب)، التغذية متعددة القنوات (تسلسل يوم 1/3/7/14/21)، التقاط KPI (تجميع → Metabase + Plausible).">3 automated workflows: Lead Enrichment (webhook → score → CRM → welcome email + WhatsApp), Multi-Channel Nurture (day 1/3/7/14/21 sequence), KPI Capture (aggregate → Metabase + Plausible push).</p>
-        <div class="terminal">
-          <div class="terminal-body" style="padding:0.75rem;">
-            <div><span class="comment"># Workflow 01: Lead Enrichment</span></div>
-            <div><span class="cmd">Trigger:</span> Webhook → Parse → Enrich (score/priority) → CRM Create</div>
-            <div><span class="cmd">Output:</span> Welcome Email + WhatsApp confirmation</div>
-          </div>
-        </div>
-        <div class="sprint-stats">
-          <div class="sprint-stat"><strong>3</strong> <span data-en="Workflows" data-ar="سير عمل">Workflows</span></div>
-          <div class="sprint-stat"><strong>5</strong> <span data-en="Touchpoints" data-ar="نقطة تلامس">Touchpoints</span></div>
-          <div class="sprint-stat"><strong>2</strong> <span data-en="Channels" data-ar="قناة">Channels</span></div>
-        </div>
-      </div>
-
-      <!-- Sprint 8 -->
-      <div class="sprint-card reveal reveal-delay-1" id="sprint8">
-        <div class="sprint-header">
-          <div>
-            <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
-            <h3 class="text-lg font-bold mt-2">🎬 <span data-en="Info-Session Script" data-ar="سكريبت جلسة المعلومات">Info-Session Script</span></h3>
-          </div>
-          <span class="sprint-number">08</span>
-        </div>
-        <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="45-minute bilingual webinar script with slide cues, Q&A bank, and 6 short-form storyboards (60-90s) for TikTok, Reels, Snapchat, LinkedIn, YouTube Shorts." data-ar="سكريبت webinar ثنائي اللغة 45 دقيقة مع إشارات الشرائح، بنك الأسئلة، و6 لوحات قصيرة (60-90 ثانية) لـ TikTok وReels وSnapchat وLinkedIn وYouTube Shorts.">45-minute bilingual webinar script with slide cues, Q&A bank, and 6 short-form storyboards (60-90s) for TikTok, Reels, Snapchat, LinkedIn, YouTube Shorts.</p>
-        <div class="terminal">
-          <div class="terminal-body" style="padding:0.75rem;">
-            <div><span class="comment"># Storyboard Clips</span></div>
-            <div><span class="cmd">1.</span> The Stuck Engineer (60s)</div>
-            <div><span class="cmd">2.</span> NEOM Needs You (90s)</div>
-            <div><span class="cmd">3.</span> GW Brand Power (60s)</div>
-            <div><span class="cmd">4.</span> JIC Support (60s)</div>
-            <div><span class="cmd">5.</span> Salary Jump (60s)</div>
-            <div><span class="cmd">6.</span> Cohort 1 Scarcity (30s)</div>
-          </div>
-        </div>
-        <div class="sprint-stats">
-          <div class="sprint-stat"><strong>45</strong> <span data-en="Min Script" data-ar="دقيقة سكريبت">Min Script</span></div>
-          <div class="sprint-stat"><strong>6</strong> <span data-en="Storyboards" data-ar="لوحة">Storyboards</span></div>
-          <div class="sprint-stat"><strong>5</strong> <span data-en="Platforms" data-ar="منصة">Platforms</span></div>
-        </div>
-      </div>
-
-      <!-- Sprint 9 -->
-      <div class="sprint-card reveal reveal-delay-2" id="sprint9">
-        <div class="sprint-header">
-          <div>
-            <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
-            <h3 class="text-lg font-bold mt-2">🤝 <span data-en="Corporate MOU Template" data-ar="نموذج مذكرة الشركات">Corporate MOU Template</span></h3>
-          </div>
-          <span class="sprint-number">09</span>
-        </div>
-        <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Documenso-ready MOU with 3 sponsorship options (full, partial, cohort), PDPL compliance, SAMA cybersecurity, SCCA dispute resolution, and bilingual signature blocks." data-ar="مذكرة جاهزة لـ Documenso مع 3 خيارات رعاية (كاملة، جزئية، دفعة)، امتثال PDPL، الأمن السيبراني لـ SAMA، حل النزاعات SCCA، وكتل توقيع ثنائية اللغة.">Documenso-ready MOU with 3 sponsorship options (full, partial, cohort), PDPL compliance, SAMA cybersecurity, SCCA dispute resolution, and bilingual signature blocks.</p>
-        <div class="terminal">
-          <div class="terminal-body" style="padding:0.75rem;">
-            <div><span class="comment"># Sponsorship Options</span></div>
-            <div><span class="cmd">A:</span> Full — 100% tuition, X-year retention</div>
-            <div><span class="cmd">B:</span> Partial — 50-80%, reduced commitment</div>
-            <div><span class="cmd">C:</span> Cohort — N employees, volume discount</div>
-          </div>
-        </div>
-        <div class="sprint-stats">
-          <div class="sprint-stat"><strong>11</strong> <span data-en="Sections" data-ar="قسم">Sections</span></div>
-          <div class="sprint-stat"><strong>3</strong> <span data-en="Sponsor Options" data-ar="خيار رعاية">Sponsor Options</span></div>
-          <div class="sprint-stat"><strong>2</strong> <span data-en="Languages" data-ar="لغة">Languages</span></div>
-        </div>
-      </div>
-
-      <!-- Sprint 10 -->
-      <div class="sprint-card reveal" id="sprint10">
-        <div class="sprint-header">
-          <div>
-            <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
-            <h3 class="text-lg font-bold mt-2">📊 <span data-en="Lead Magnet" data-ar="المغناطيس الرصاص">Lead Magnet</span></h3>
-          </div>
-          <span class="sprint-number">10</span>
-        </div>
-        <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Saudi Engineering Leadership Index 2026 — 15-20 page gated report covering Vision 2030 gap analysis, top 50 employers, salary benchmarks, giga-project pipeline, and education landscape." data-ar="مؤشر القيادة الهندسية السعودية 2026 — تقرير مغلق 15-20 صفحة يغطي تحليل فجوة رؤية 2030، أفضل 50 شركة، معايير الرواتب، خط المشاريع الضخمة، ومشهد التعليم.">Saudi Engineering Leadership Index 2026 — 15-20 page gated report covering Vision 2030 gap analysis, top 50 employers, salary benchmarks, giga-project pipeline, and education landscape.</p>
-        <div class="terminal">
-          <div class="terminal-body" style="padding:0.75rem;">
-            <div><span class="comment"># Report Sections</span></div>
-            <div><span class="cmd">1-2:</span> Executive Summary + Vision 2030</div>
-            <div><span class="cmd">3-4:</span> Engineering Management Gap</div>
-            <div><span class="cmd">5-6:</span> Top 50 Employers + Salary Benchmarks</div>
-            <div><span class="cmd">7-8:</span> Giga-Project Pipeline + Education Landscape</div>
-            <div><span class="cmd">9-10:</span> GW × JIC Case + Methodology + CTA</div>
-          </div>
-        </div>
-        <div class="sprint-stats">
-          <div class="sprint-stat"><strong>10</strong> <span data-en="Sections" data-ar="قسم">Sections</span></div>
-          <div class="sprint-stat"><strong>15-20</strong> <span data-en="Pages" data-ar="صفحة">Pages</span></div>
-          <div class="sprint-stat"><strong>6</strong> <span data-en="Channels" data-ar="قناة">Channels</span></div>
-        </div>
-      </div>
-
-      <!-- Sprint 11 -->
-      <div class="sprint-card reveal reveal-delay-1" id="sprint11">
-        <div class="sprint-header">
-          <div>
-            <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
-            <h3 class="text-lg font-bold mt-2">🎯 <span data-en="Paid-Ads Creative Brief" data-ar="موجز الإعلان المدفوع">Paid-Ads Creative Brief</span></h3>
-          </div>
-          <span class="sprint-number">11</span>
-        </div>
-        <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="Complete brief for Google Ads, Meta (FB+IG), Snapchat, TikTok — search keywords, ad copy (EN+AR), carousel/story/video specs, regional variants, A/B test plan, and SAR 48K/month budget allocation." data-ar="موجز كامل لـ Google Ads، Meta (FB+IG)، Snapchat، TikTok — كلمات مفتاحية، نصوص إعلانية (EN+AR)، مواصفات carousel/story/video، متغيرات إقليمية، خطة اختبار A/B، وميزانية 48 ألف ريال/شهر.">Complete brief for Google Ads, Meta (FB+IG), Snapchat, TikTok — search keywords, ad copy (EN+AR), carousel/story/video specs, regional variants, A/B test plan, and SAR 48K/month budget allocation.</p>
-        <div class="terminal">
-          <div class="terminal-body" style="padding:0.75rem;">
-            <div><span class="comment"># Budget Allocation (SAR/month)</span></div>
-            <div><span class="cmd">Google Ads:</span> 15,000 | <span class="cmd">Meta:</span> 20,000</div>
-            <div><span class="cmd">Snapchat:</span> 5,000 | <span class="cmd">TikTok:</span> 5,000</div>
-            <div><span class="cmd">Creative:</span> 3,000 | <span class="cmd">Total:</span> 48,000 (~$12,800)</div>
-          </div>
-        </div>
-        <div class="sprint-stats">
-          <div class="sprint-stat"><strong>4</strong> <span data-en="Platforms" data-ar="منصة">Platforms</span></div>
-          <div class="sprint-stat"><strong>5</strong> <span data-en="Regions" data-ar="منطقة">Regions</span></div>
-          <div class="sprint-stat"><strong>48K</strong> <span data-en="SAR/Month" data-ar="ريال/شهر">SAR/Month</span></div>
-        </div>
-      </div>
-
-      <!-- Sprint 12 -->
-      <div class="sprint-card reveal reveal-delay-2" id="sprint12">
-        <div class="sprint-header">
-          <div>
-            <span class="badge badge-shipped" data-en="SHIPPED" data-ar="منفذ">SHIPPED</span>
-            <h3 class="text-lg font-bold mt-2">📈 <span data-en="KPI Dashboard Spec" data-ar="مواصفات لوحة KPI">KPI Dashboard Spec</span></h3>
-          </div>
-          <span class="sprint-number">12</span>
-        </div>
-        <p class="text-sm mb-4" style="color:var(--text-muted);" data-en="4-dashboard specification: Plausible (traffic), PostHog (funnels + events), Metabase (CRM SQL + revenue + CAC/LTV), and n8n alert automation. Complete SQL queries, UTM taxonomy, conversion targets, and alert rules." data-ar="مواصفات 4 لوحات: Plausible (الحركة)، PostHog (القمع + الأحداث)، Metabase (CRM SQL + الإيرادات + CAC/LTV)، وأتمتة تنبيهات n8n. استعلامات SQL كاملة، تصنيف UTM، أهداف التحويل، وقواعد التنبيه.">4-dashboard specification: Plausible (traffic), PostHog (funnels + events), Metabase (CRM SQL + revenue + CAC/LTV), and n8n alert automation. Complete SQL queries, UTM taxonomy, conversion targets, and alert rules.</p>
-        <div class="terminal">
-          <div class="terminal-body" style="padding:0.75rem;">
-            <div><span class="comment"># Alert Rules</span></div>
-            <div><span class="cmd">🚨</span> Enrollment rate &lt; 10% for 3 days → Email + WhatsApp</div>
-            <div><span class="cmd">🚨</span> Lead volume &lt; 50% of 7-day avg → Email</div>
-            <div><span class="cmd">🚨</span> CAC &gt; SAR 10,000 → Leadership email</div>
-            <div><span class="cmd">✅</span> Milestone: 10 enrollments → WhatsApp group</div>
-          </div>
-        </div>
-        <div class="sprint-stats">
-          <div class="sprint-stat"><strong>4</strong> <span data-en="Dashboards" data-ar="لوحة">Dashboards</span></div>
-          <div class="sprint-stat"><strong>7</strong> <span data-en="Alert Rules" data-ar="قاعدة تنبيه">Alert Rules</span></div>
-          <div class="sprint-stat"><strong>12</strong> <span data-en="SQL Queries" data-ar="استعلام SQL">SQL Queries</span></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
@@ -386,26 +411,28 @@
         <div class="footer-brand">JIC × GW Ecosystem</div>
         <p data-en="The complete digital ecosystem for GW Engineering Management in Saudi Arabia." data-ar="النظام البيئي الرقمي الكامل لإدارة الهندسة من GW في المملكة العربية السعودية.">The complete digital ecosystem for GW Engineering Management in Saudi Arabia.</p>
       </div>
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="Footer navigation">
         <h4 data-en="Navigate" data-ar="التنقل">Navigate</h4>
         <a href="index.html">Overview / نظرة عامة</a>
         <a href="sprints.html">Sprints / السبرينتات</a>
         <a href="stack.html">Stack / التقنية</a>
         <a href="content.html">Content / المحتوى</a>
         <a href="dashboard.html">Dashboard / لوحة التحكم</a>
-      </div>
-      <div class="footer-links">
+      </nav>
+      <nav class="footer-links" aria-label="Resources">
         <h4 data-en="Resources" data-ar="الموارد">Resources</h4>
-        <a href="https://emse.engineering.gwu.edu/ms-engineering-management" target="_blank">GW MS EM Program</a>
-        <a href="https://github.com/siyaida/dali-mission-control" target="_blank">GitHub Repository</a>
+        <a href="https://emse.engineering.gwu.edu/ms-engineering-management" target="_blank" rel="noopener">GW MS EM Program</a>
+        <a href="https://github.com/siyaida/dali-mission-control" target="_blank" rel="noopener">GitHub Repository</a>
         <a href="content.html">Content Library</a>
-      </div>
+      </nav>
     </div>
     <div class="footer-bottom">
       <p style="font-size:0.75rem;color:var(--text-muted);">© 2026 JIC × GW Engineering Management. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
-      <span class="oss-badge">● <span data-en="Built Open-Source" data-ar="مبني بمصدر مفتوح">Built Open-Source</span></span>
+      <span class="oss-badge badge-breathe"><span aria-hidden="true">●</span> <span data-en="Built Open-Source" data-ar="مبني بمصدر مفتوح">Built Open-Source</span></span>
     </div>
   </footer>
+
+  <button class="scroll-to-top" aria-label="Scroll to top" title="Scroll to top">↑</button>
 
   <script src="js/main.js"></script>
 </body>

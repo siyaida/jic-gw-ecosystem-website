@@ -3,35 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Analytics Dashboard - JIC x GW Engineering Management</title>
-<meta name="description" content="Real-time analytics preview for JIC x GW Engineering Management - Plausible traffic, PostHog funnels, Metabase KPIs.">
+<title>Analytics Dashboard — JIC × GW Engineering Management</title>
+<meta name="description" content="Real-time analytics preview for JIC × GW Engineering Management — Plausible traffic, PostHog funnels, Metabase KPIs.">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jic-gw-ecosystem.showcase/dashboard.html">
+<meta property="og:title" content="Analytics Dashboard — JIC × GW Engineering Management">
+<meta property="og:description" content="Real-time analytics preview for JIC × GW Engineering Management — Plausible traffic, PostHog funnels, Metabase KPIs.">
+<meta property="og:image" content="https://jic-gw-ecosystem.showcase/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Analytics Dashboard — JIC × GW Engineering Management">
+<meta name="twitter:description" content="Real-time analytics preview for JIC × GW Engineering Management — Plausible traffic, PostHog funnels, Metabase KPIs.">
+
+<!-- Preconnect -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="perspective-grid"></div>
+<a href="#main-content" class="skip-link">Skip to content</a>
 
-<nav class="nav-glass">
+<!-- Background Effects -->
+<div class="perspective-grid" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<!-- Navigation -->
+<header>
+<nav class="nav-glass" aria-label="Main navigation">
 <div class="nav-inner">
-<a href="index.html" class="nav-logo">JIC <span>x</span> GW <span data-en="Ecosystem" data-ar="النظام البيئي">Ecosystem</span></a>
-<ul class="nav-links">
-<li><a href="index.html" data-en="Overview" data-ar="نظرة عامة">Overview</a></li>
-<li><a href="sprints.html" data-en="Sprints" data-ar="السبرينتات">Sprints</a></li>
-<li><a href="stack.html" data-en="Stack" data-ar="التقنية">Stack</a></li>
-<li><a href="content.html" data-en="Content" data-ar="المحتوى">Content</a></li>
-<li><a href="dashboard.html" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a></li>
+<a href="index.html" class="nav-logo" aria-label="JIC × GW Ecosystem Home">JIC <span>×</span> GW <span data-en="Ecosystem" data-ar="النظام البيئي">Ecosystem</span></a>
+<ul class="nav-links" role="menubar">
+<li role="none"><a href="index.html" role="menuitem" data-en="Overview" data-ar="نظرة عامة">Overview</a></li>
+<li role="none"><a href="sprints.html" role="menuitem" data-en="Sprints" data-ar="السبرينتات">Sprints</a></li>
+<li role="none"><a href="stack.html" role="menuitem" data-en="Stack" data-ar="التقنية">Stack</a></li>
+<li role="none"><a href="content.html" role="menuitem" data-en="Content" data-ar="المحتوى">Content</a></li>
+<li role="none"><a href="dashboard.html" role="menuitem" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a></li>
 </ul>
 <div style="display:flex;align-items:center;gap:1rem;">
-<button class="lang-toggle">AR / EN</button>
-<button class="mobile-menu-btn" aria-label="Menu">&#9776;</button>
+<button class="lang-toggle" aria-label="Switch to Arabic">AR / EN</button>
+<button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">&#9776;</button>
 </div>
 </div>
 </nav>
+</header>
 
-<div class="mobile-drawer">
-<button class="mobile-close" aria-label="Close">&times;</button>
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile menu">
+<button class="mobile-close" aria-label="Close menu">&times;</button>
 <a href="index.html">Overview / نظرة عامة</a>
 <a href="sprints.html">Sprints / السبرينتات</a>
 <a href="stack.html">Stack / التقنية</a>
@@ -39,13 +62,15 @@
 <a href="dashboard.html">Dashboard / لوحة التحكم</a>
 </div>
 
-<section class="page-header">
-<div class="glow-orb" style="top:30%;left:20%;"></div>
-<h1 class="reveal" data-en="Analytics Dashboard" data-ar="لوحة التحكم التحليلية">Analytics Dashboard</h1>
-<p class="reveal reveal-delay-1" data-en="Real-time visibility into the enrollment engine. Traffic, funnels, KPIs, alerts - all in one mission control." data-ar="رؤية فورية لمحرك التسجيل. الحركة، القمع، مؤشرات الأداء الرئيسية، التنبيهات - كلها في مركز تحكم واحد.">Real-time visibility into the enrollment engine. Traffic, funnels, KPIs, alerts - all in one mission control.</p>
-<div class="live-status mt-4 reveal reveal-delay-2">
-<span class="pulse-dot"></span>
-<span data-en="System Online - All dashboards operational" data-ar="النظام يعمل - جميع لوحات التحكم تعمل">System Online - All dashboards operational</span>
+<main id="main-content">
+<section class="page-header" aria-label="Page header">
+<div class="glow-orb" style="top:30%;left:20%;" aria-hidden="true"></div>
+<div class="glow-orb orb-2" style="top:25%;right:15%;" aria-hidden="true"></div>
+<h1 class="reveal glitch" data-text="Analytics Dashboard" data-en="Analytics Dashboard" data-ar="لوحة التحكم التحليلية">Analytics Dashboard</h1>
+<p class="reveal reveal-delay-1" data-en="Real-time visibility into the enrollment engine. Traffic, funnels, KPIs, alerts — all in one mission control." data-ar="رؤية فورية لمحرك التسجيل. الحركة، القمع، مؤشرات الأداء الرئيسية، التنبيهات — كلها في مركز تحكم واحد.">Real-time visibility into the enrollment engine. Traffic, funnels, KPIs, alerts — all in one mission control.</p>
+<div class="live-status mt-4 reveal reveal-delay-2 badge-breathe">
+<span class="pulse-dot" aria-hidden="true"></span>
+<span data-en="System Online — All dashboards operational" data-ar="النظام يعمل — جميع لوحات التحكم تعمل">System Online — All dashboards operational</span>
 </div>
 </section>
 
@@ -53,21 +78,21 @@
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
 <div class="dash-panel reveal">
-<h3>&#128202; <span data-en="Plausible - Traffic" data-ar="Plausible - الحركة">Plausible - Traffic</span></h3>
+<h3>&#128202; <span data-en="Plausible — Traffic" data-ar="Plausible — الحركة">Plausible — Traffic</span></h3>
 <div class="grid grid-cols-4 gap-3 mb-4">
-<div class="card text-center p-3">
+<div class="card text-center p-3 interactive-glow">
 <div class="text-xl font-bold font-mono" style="color:var(--cyan);">12.5K</div>
 <div class="text-xs" style="color:var(--text-muted);" data-en="Visitors (7d)" data-ar="زائر (7 أيام)">Visitors (7d)</div>
 </div>
-<div class="card text-center p-3">
+<div class="card text-center p-3 interactive-glow">
 <div class="text-xl font-bold font-mono" style="color:var(--cyan);">28.3K</div>
 <div class="text-xs" style="color:var(--text-muted);" data-en="Pageviews" data-ar="عرض صفحة">Pageviews</div>
 </div>
-<div class="card text-center p-3">
+<div class="card text-center p-3 interactive-glow">
 <div class="text-xl font-bold font-mono" style="color:var(--success);">42%</div>
 <div class="text-xs" style="color:var(--text-muted);" data-en="Bounce Rate" data-ar="معدل الارتداد">Bounce Rate</div>
 </div>
-<div class="card text-center p-3">
+<div class="card text-center p-3 interactive-glow">
 <div class="text-xl font-bold font-mono" style="color:var(--gold);">2:34</div>
 <div class="text-xs" style="color:var(--text-muted);" data-en="Avg Duration" data-ar="متوسط المدة">Avg Duration</div>
 </div>
@@ -109,26 +134,26 @@
 </div>
 
 <div class="dash-panel reveal reveal-delay-1">
-<h3>&#128269; <span data-en="PostHog - Funnel" data-ar="PostHog - القمع">PostHog - Funnel</span></h3>
+<h3>&#128269; <span data-en="PostHog — Funnel" data-ar="PostHog — القمع">PostHog — Funnel</span></h3>
 <div class="funnel mt-4">
 <div class="funnel-step"><div class="funnel-bar" data-width="100" style="width:0%">Landing Page View</div><span class="funnel-pct">100%</span></div>
 <div class="funnel-step"><div class="funnel-bar" data-width="60" style="width:0%">Scroll to CTA Section</div><span class="funnel-pct">60%</span></div>
-<div class="funnel-step"><div class="funnel-bar" data-width="15" style="width:0%">Click CTA - Book/WhatsApp</div><span class="funnel-pct">15%</span></div>
+<div class="funnel-step"><div class="funnel-bar" data-width="15" style="width:0%">Click CTA — Book/WhatsApp</div><span class="funnel-pct">15%</span></div>
 <div class="funnel-step"><div class="funnel-bar" data-width="8" style="width:0%">Complete Booking / Chat</div><span class="funnel-pct">8%</span></div>
 <div class="funnel-step"><div class="funnel-bar" data-width="5" style="width:0%">Attend Consultation</div><span class="funnel-pct">5%</span></div>
 <div class="funnel-step"><div class="funnel-bar" data-width="2" style="width:0%">Submit Application</div><span class="funnel-pct">2%</span></div>
 <div class="funnel-step"><div class="funnel-bar" data-width="1" style="width:0%">Pay Enrollment Deposit</div><span class="funnel-pct">1%</span></div>
 </div>
 <div class="mt-4 grid grid-cols-3 gap-3">
-<div class="card p-3 text-center">
+<div class="card p-3 text-center interactive-glow">
 <div class="text-lg font-bold font-mono" style="color:var(--success);">250</div>
 <div class="text-xs" style="color:var(--text-muted);" data-en="Consultations" data-ar="استشارات">Consultations</div>
 </div>
-<div class="card p-3 text-center">
+<div class="card p-3 text-center interactive-glow">
 <div class="text-lg font-bold font-mono" style="color:var(--gold);">50</div>
 <div class="text-xs" style="color:var(--text-muted);" data-en="Applications" data-ar="طلبات">Applications</div>
 </div>
-<div class="card p-3 text-center">
+<div class="card p-3 text-center interactive-glow">
 <div class="text-lg font-bold font-mono" style="color:var(--cyan);">10</div>
 <div class="text-xs" style="color:var(--text-muted);" data-en="Enrollments" data-ar="تسجيلات">Enrollments</div>
 </div>
@@ -136,7 +161,7 @@
 </div>
 
 <div class="dash-panel reveal">
-<h3>&#128200; <span data-en="Metabase - CRM KPIs" data-ar="Metabase - مؤشرات CRM">Metabase - CRM KPIs</span></h3>
+<h3>&#128200; <span data-en="Metabase — CRM KPIs" data-ar="Metabase — مؤشرات CRM">Metabase — CRM KPIs</span></h3>
 <div class="grid grid-cols-3 gap-4 mb-4">
 <div class="text-center">
 <div class="gauge">
@@ -147,26 +172,26 @@
 </div>
 <div class="text-center">
 <div class="gauge">
-<svg viewBox="0 0 100 100"><circle class="gauge-bg" cx="50" cy="50" r="40"></circle><circle class="gauge-fill" data-percent="12" cx="50" cy="50" r="40" transform="rotate(-90 50 50)" stroke-dasharray="251" stroke-dashoffset="251"></circle></svg>
-<div class="gauge-value">12%</div>
+<svg viewBox="0 0 100 100"><circle class="gauge-bg" cx="50" cy="50" r="40"></circle><circle class="gauge-fill gold-stroke" data-percent="12" cx="50" cy="50" r="40" transform="rotate(-90 50 50)" stroke-dasharray="251" stroke-dashoffset="251"></circle></svg>
+<div class="gauge-value" style="color:var(--gold);">12%</div>
 </div>
 <div class="gauge-label" data-en="SQL Rate" data-ar="معدل SQL">SQL Rate</div>
 </div>
 <div class="text-center">
 <div class="gauge">
-<svg viewBox="0 0 100 100"><circle class="gauge-bg" cx="50" cy="50" r="40"></circle><circle class="gauge-fill" data-percent="4" cx="50" cy="50" r="40" transform="rotate(-90 50 50)" stroke-dasharray="251" stroke-dashoffset="251"></circle></svg>
-<div class="gauge-value">4%</div>
+<svg viewBox="0 0 100 100"><circle class="gauge-bg" cx="50" cy="50" r="40"></circle><circle class="gauge-fill success-stroke" data-percent="4" cx="50" cy="50" r="40" transform="rotate(-90 50 50)" stroke-dasharray="251" stroke-dashoffset="251"></circle></svg>
+<div class="gauge-value" style="color:var(--success);">4%</div>
 </div>
 <div class="gauge-label" data-en="Enrollment Rate" data-ar="معدل التسجيل">Enrollment Rate</div>
 </div>
 </div>
 <h4 class="text-xs font-bold mb-2" style="color:var(--text-muted);" data-en="Regional Performance" data-ar="الأداء الإقليمي">Regional Performance</h4>
 <div class="bar-chart mb-4" style="height:80px;">
-<div class="bar-item"><div class="bar-fill" data-height="85" data-value="4.2K" style="height:0%"></div><span class="bar-label">Central</span></div>
-<div class="bar-item"><div class="bar-fill" data-height="65" data-value="3.1K" style="height:0%"></div><span class="bar-label">Eastern</span></div>
-<div class="bar-item"><div class="bar-fill" data-height="40" data-value="1.8K" style="height:0%"></div><span class="bar-label">Western</span></div>
-<div class="bar-item"><div class="bar-fill" data-height="30" data-value="1.2K" style="height:0%"></div><span class="bar-label">Northwest</span></div>
-<div class="bar-item"><div class="bar-fill" data-height="25" data-value="0.9K" style="height:0%"></div><span class="bar-label">South</span></div>
+<div class="bar-item"><div class="bar-fill gold-fill" data-height="85" data-value="4.2K" style="height:0%"></div><span class="bar-label">Central</span></div>
+<div class="bar-item"><div class="bar-fill gold-fill" data-height="65" data-value="3.1K" style="height:0%"></div><span class="bar-label">Eastern</span></div>
+<div class="bar-item"><div class="bar-fill gold-fill" data-height="40" data-value="1.8K" style="height:0%"></div><span class="bar-label">Western</span></div>
+<div class="bar-item"><div class="bar-fill gold-fill" data-height="30" data-value="1.2K" style="height:0%"></div><span class="bar-label">Northwest</span></div>
+<div class="bar-item"><div class="bar-fill gold-fill" data-height="25" data-value="0.9K" style="height:0%"></div><span class="bar-label">South</span></div>
 </div>
 <h4 class="text-xs font-bold mb-2" style="color:var(--text-muted);" data-en="SQL Queries" data-ar="استعلامات SQL">SQL Queries</h4>
 <div class="terminal">
@@ -182,22 +207,22 @@
 <div class="dash-panel reveal reveal-delay-1">
 <h3>&#128176; <span data-en="Financial KPIs" data-ar="المؤشرات المالية">Financial KPIs</span></h3>
 <div class="grid grid-cols-2 gap-3 mb-4">
-<div class="card p-3">
+<div class="card p-3 interactive-glow">
 <div class="text-xs" style="color:var(--text-muted);" data-en="Customer Acquisition Cost" data-ar="تكلفة اكتساب العميل">Customer Acquisition Cost</div>
 <div class="text-2xl font-bold font-mono" style="color:var(--cyan);">SAR 4,800</div>
 <div class="text-xs" style="color:var(--success);" data-en="Target: below SAR 10,000" data-ar="الهدف: أقل من 10,000 ريال">Target: below SAR 10,000</div>
 </div>
-<div class="card p-3">
+<div class="card p-3 interactive-glow">
 <div class="text-xs" style="color:var(--text-muted);" data-en="Lifetime Value (LTV)" data-ar="القيمة الدائمة">Lifetime Value (LTV)</div>
 <div class="text-2xl font-bold font-mono" style="color:var(--gold);">SAR 70,740</div>
 <div class="text-xs" style="color:var(--text-muted);" data-en="GW tuition + JIC onboarding" data-ar="رسوم GW + onboarding JIC">GW tuition + JIC onboarding</div>
 </div>
-<div class="card p-3">
+<div class="card p-3 interactive-glow">
 <div class="text-xs" style="color:var(--text-muted);" data-en="LTV:CAC Ratio" data-ar="نسبة LTV:CAC">LTV:CAC Ratio</div>
 <div class="text-2xl font-bold font-mono" style="color:var(--success);">14.7:1</div>
 <div class="text-xs" style="color:var(--success);" data-en="Excellent (above 3:1)" data-ar="ممتاز (أعلى من 3:1)">Excellent (above 3:1)</div>
 </div>
-<div class="card p-3">
+<div class="card p-3 interactive-glow">
 <div class="text-xs" style="color:var(--text-muted);" data-en="Monthly Ad Spend" data-ar="الإنفاق الإعلاني الشهري">Monthly Ad Spend</div>
 <div class="text-2xl font-bold font-mono" style="color:var(--orange);">SAR 48,000</div>
 <div class="text-xs" style="color:var(--text-muted);" data-en="~$12,800 USD" data-ar="~12,800 دولار">~$12,800 USD</div>
@@ -245,7 +270,7 @@
 <h3>&#128203; <span data-en="Daily Report Preview" data-ar="معاينة التقرير اليومي">Daily Report Preview</span></h3>
 <div class="terminal">
 <div class="terminal-body">
-<div><span class="comment"># Daily Report - 2026-05-08 09:00 KSA</span></div>
+<div><span class="comment"># Daily Report — 2026-05-08 09:00 KSA</span></div>
 <div style="margin-top:0.5rem;"><span class="cmd">Traffic:</span> 1,847 visitors (+12% WoW) | 4,203 pageviews (+15%)</div>
 <div><span class="cmd">Leads:</span> 42 new | 18 qualified | 8 consultations booked | 2 applications | 0 enrollments</div>
 <div><span class="cmd">Funnel:</span> LP to CTA 14.2% | CTA to Booking 52% | Booking to Attendance 68% | App to Enroll 25%</div>
@@ -257,33 +282,36 @@
 </div>
 </div>
 </section>
+</main>
 
 <footer class="footer">
 <div class="footer-grid">
 <div>
-<div class="footer-brand">JIC x GW Ecosystem</div>
+<div class="footer-brand">JIC × GW Ecosystem</div>
 <p data-en="The complete digital ecosystem for GW Engineering Management in Saudi Arabia." data-ar="النظام البيئي الرقمي الكامل لإدارة الهندسة من GW في المملكة العربية السعودية.">The complete digital ecosystem for GW Engineering Management in Saudi Arabia.</p>
 </div>
-<div class="footer-links">
+<nav class="footer-links" aria-label="Footer navigation">
 <h4 data-en="Navigate" data-ar="التنقل">Navigate</h4>
 <a href="index.html">Overview / نظرة عامة</a>
 <a href="sprints.html">Sprints / السبرينتات</a>
 <a href="stack.html">Stack / التقنية</a>
 <a href="content.html">Content / المحتوى</a>
 <a href="dashboard.html">Dashboard / لوحة التحكم</a>
-</div>
-<div class="footer-links">
+</nav>
+<nav class="footer-links" aria-label="Resources">
 <h4 data-en="Resources" data-ar="الموارد">Resources</h4>
-<a href="https://emse.engineering.gwu.edu/ms-engineering-management" target="_blank">GW MS EM Program</a>
-<a href="https://github.com/siyaida/dali-mission-control" target="_blank">GitHub Repository</a>
+<a href="https://emse.engineering.gwu.edu/ms-engineering-management" target="_blank" rel="noopener">GW MS EM Program</a>
+<a href="https://github.com/siyaida/dali-mission-control" target="_blank" rel="noopener">GitHub Repository</a>
 <a href="content.html">Content Library</a>
-</div>
+</nav>
 </div>
 <div class="footer-bottom">
-<p style="font-size:0.75rem;color:var(--text-muted);">&#169; 2026 JIC x GW Engineering Management. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
-<span class="oss-badge">&#9679; <span data-en="Built Open-Source" data-ar="مبني بمصدر مفتوح">Built Open-Source</span></span>
+<p style="font-size:0.75rem;color:var(--text-muted);">&#169; 2026 JIC × GW Engineering Management. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+<span class="oss-badge badge-breathe"><span aria-hidden="true">&#9679;</span> <span data-en="Built Open-Source" data-ar="مبني بمصدر مفتوح">Built Open-Source</span></span>
 </div>
 </footer>
+
+<button class="scroll-to-top" aria-label="Scroll to top" title="Scroll to top">&#8593;</button>
 
 <script src="js/main.js"></script>
 </body>

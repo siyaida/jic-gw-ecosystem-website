@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html data-lang="en" dir="ltr" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | JIC × GW Ecosystem</title>
+  <meta name="description" content="The requested page could not be found in the JIC × GW Engineering Management digital ecosystem.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .error-404 { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; position: relative; }
+    .error-terminal { background: #0d0d12; border: 1px solid var(--border); border-radius: 16px; padding: 3rem; max-width: 640px; width: 100%; font-family: var(--font-mono); position: relative; overflow: hidden; }
+    .error-terminal::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--danger), var(--orange), var(--danger)); opacity: 0.6; }
+    .error-code { font-size: 5rem; font-weight: 800; color: var(--danger); text-shadow: 0 0 40px rgba(255,68,68,0.3); line-height: 1; margin-bottom: 1.5rem; animation: errorPulse 3s ease-in-out infinite; }
+    @keyframes errorPulse { 0%, 100% { text-shadow: 0 0 40px rgba(255,68,68,0.3); } 50% { text-shadow: 0 0 60px rgba(255,68,68,0.5); } }
+    .error-label { font-size: 0.75rem; color: var(--danger); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 1.5rem; }
+    .error-prompt { color: var(--cyan); font-size: 0.9rem; text-align: left; background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border); }
+    .error-prompt .line { display: block; margin-bottom: 0.25rem; }
+    .error-prompt .cmd { color: var(--danger); }
+    .error-prompt .cursor { animation: cursorBlink 1s step-end infinite; }
+    .error-actions { margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="perspective-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <main class="error-404">
+    <div class="error-terminal">
+      <div class="error-label">System Exception</div>
+      <div class="error-code">404</div>
+      <div class="error-prompt">
+        <span class="line"><span class="cmd">&gt;</span> ERROR 404: PAGE_NOT_FOUND</span>
+        <span class="line"><span class="cmd">&gt;</span> SECTOR: <span id="sector">UNKNOWN</span></span>
+        <span class="line"><span class="cmd">&gt;</span> TIMESTAMP: <span id="timestamp">--</span></span>
+        <span class="line"><span class="cmd">&gt;</span> REQUEST_ID: <span id="reqid">--</span></span>
+        <span class="line"><span class="cmd">&gt;</span> STATUS: <span style="color:var(--danger);">CRITICAL</span></span>
+        <span class="line" style="margin-top:0.5rem;"><span class="cmd">&gt;</span> <span class="cursor">_</span></span>
+      </div>
+      <div class="error-actions">
+        <a href="index.html" class="cta-btn">← Return to Mission Control</a>
+        <a href="sprints.html" class="cta-btn cta-btn-outline">View Sprints</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      // Generate random request ID
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let reqId = 'REQ-';
+      for (let i = 0; i < 12; i++) reqId += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById('reqid').textContent = reqId;
+      document.getElementById('timestamp').textContent = new Date().toISOString().replace('T', ' ').substring(0, 19) + ' KSA';
+
+      // Random sector from path
+      const sectors = ['NAVIGATION', 'TELEMETRY', 'ARCHIVE', 'DASHBOARD', 'CONTENT', 'SPRINTS', 'STACK'];
+      const path = window.location.pathname.split('/').pop().replace('.html', '').toUpperCase();
+      document.getElementById('sector').textContent = path && path !== '' ? path : sectors[Math.floor(Math.random() * sectors.length)];
+    })();
+  </script>
+</body>
+</html>
