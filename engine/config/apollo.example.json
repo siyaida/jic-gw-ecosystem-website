@@ -1,0 +1,26 @@
+{
+  "_comment": "Copy to apollo.json (gitignored) and fill. API key lives ONLY in the n8n credentials vault — never here.",
+  "workspace": {
+    "plan": "professional",
+    "seats": 2,
+    "monthly_export_budget": 3000
+  },
+  "saved_searches": [
+    { "id": "REPLACE_SEARCH_ID", "key": "B2C-1", "label": "Stuck Senior Engineer", "titles": ["Senior Engineer", "Lead Engineer", "Principal Engineer"], "years_experience": [6, 15], "locations": ["Saudi Arabia"], "industries": ["construction", "oil & energy", "utilities", "civil engineering", "mechanical or industrial engineering"] },
+    { "id": "REPLACE_SEARCH_ID", "key": "B2C-2", "label": "Rising PM", "titles": ["Project Engineer", "Project Manager", "Planning Engineer"], "keywords": ["PMP", "PMO"], "locations": ["Saudi Arabia"] },
+    { "id": "REPLACE_SEARCH_ID", "key": "B2B-1", "label": "HR / L&D decision-makers", "titles": ["CHRO", "HR Director", "Learning and Development Manager", "Talent Development Manager"], "company_list": "top50_anchors" },
+    { "id": "REPLACE_SEARCH_ID", "key": "B2B-2", "label": "Engineering executives", "titles": ["VP Engineering", "Engineering Director", "Technical Director", "Chief Engineer"], "company_list": "top50_anchors" },
+    { "id": "REPLACE_SEARCH_ID", "key": "B2B-3", "label": "Giga-project delivery orgs", "companies": ["NEOM", "Red Sea Global", "Qiddiya", "Diriyah Company", "ROSHN"], "include_tier1_contractors": true }
+  ],
+  "sync": {
+    "schedule_cron": "0 2 * * *",
+    "max_new_records_per_run": 500,
+    "verify_emails_before_queue": true,
+    "min_fit_score_for_sdr_queue": 70
+  },
+  "suppression_sync": {
+    "push_unsubscribes_to_apollo": true,
+    "note": "suppression list is engine-wide and wins over everything"
+  },
+  "provenance_fields": ["source", "search_id", "pulled_at", "apollo_id"]
+}

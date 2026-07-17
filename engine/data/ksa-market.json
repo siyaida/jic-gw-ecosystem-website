@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "KSA market stats — JIC × GW Engineering Management",
+    "compiled": "2026-07-17",
+    "statuses": ["verified", "partial", "derived", "unverified"],
+    "full_sources": "research-ksa-full.md"
+  },
+  "stats": [
+    { "id": "ksa_pipeline", "label": "Active construction & real-estate pipeline", "value": 1500000000000, "unit": "USD", "display": ">$1.5T", "source": "Al Arabiya English, May 2025", "status": "verified" },
+    { "id": "giga_awards_2025", "label": "Giga-project contract awards 2025", "value": 196000000000, "unit": "USD", "display": "$196B (+20% YoY)", "source": "Knight Frank via Arab News", "status": "verified" },
+    { "id": "neom_value", "label": "NEOM announced value", "value": 500000000000, "unit": "USD", "display": "$500B", "source": "PIF / Blooloop 2025", "status": "verified" },
+    { "id": "diriyah_value", "label": "Diriyah announced value", "value": 63200000000, "unit": "USD", "display": "$63.2B", "source": "The National 2024", "status": "verified" },
+    { "id": "jeddah_central_value", "label": "Jeddah Central project", "value": 20000000000, "unit": "USD", "display": "$20B (SAR 75B)", "source": "Vision 2030 official", "status": "verified" },
+    { "id": "sce_engineers", "label": "Engineers registered with Saudi Council of Engineers", "value": 310562, "unit": "engineers", "display": "310,562 (Nov 2025)", "source": "SCE via Argaam / Aleqtisadiah", "status": "verified" },
+    { "id": "saudi_engineer_share", "label": "Saudi nationals among registered engineers", "value": 34.17, "unit": "%", "display": "~34% — 2 of 3 engineers are expats", "source": "SCE 2024–2025", "status": "verified" },
+    { "id": "saudization_engineering", "label": "Engineering Saudization quota", "value": 30, "unit": "%", "display": "25% (Jul 2024) → 30% (2025–26), 46 professions", "source": "Zawya / Argaam / SPA / HRSD", "status": "verified", "note": "effective-date sources conflict: 2025-12-31 vs 2026-06-30" },
+    { "id": "saudization_min_salary", "label": "Min salary for Saudization counting", "value": 8000, "unit": "SAR/month", "display": "SAR 8,000/mo", "source": "Argaam / SPA", "status": "verified" },
+    { "id": "salary_senior_engineer", "label": "Senior Engineer total comp (Riyadh)", "value": 19142, "unit": "SAR/month", "display": "~SAR 19K/mo", "source": "Glassdoor 2025", "status": "verified" },
+    { "id": "salary_construction_mgr", "label": "Construction Manager avg", "value": 35000, "unit": "SAR/month", "display": "SAR 25–45K, avg 35K", "source": "Hays KSA Salary Guide 2025", "status": "verified" },
+    { "id": "salary_project_mgr", "label": "Project Manager avg", "value": 47500, "unit": "SAR/month", "display": "SAR 40–55K, avg 47.5K", "source": "Hays KSA Salary Guide 2025", "status": "verified" },
+    { "id": "salary_project_director", "label": "Project Director avg", "value": 85000, "unit": "SAR/month", "display": "SAR 70–95K, avg 85K", "source": "Hays KSA Salary Guide 2025", "status": "verified" },
+    { "id": "mgmt_uplift", "label": "Engineer → management-track pay uplift", "value": 4.5, "unit": "x", "display": "2–4.5x ladder (19K → 85K)", "source": "derived from Glassdoor + Hays rows", "status": "derived" },
+    { "id": "pif_aum", "label": "PIF assets under management", "value": 1000000000000, "unit": "USD", "display": "$1T+ (crossed Jul 2025)", "source": "Semafor / Global SWF", "status": "verified" },
+    { "id": "non_oil_gdp", "label": "Non-oil share of real GDP", "value": 55, "unit": "%", "display": "~55%; GDP +4.5% (2025)", "source": "GASTAT", "status": "verified" },
+    { "id": "talent_gap_2030", "label": "Projected skilled-worker shortage by 2030", "value": 663000, "unit": "workers", "display": "663K (industry estimate)", "source": "The Gulf Pulse (secondary)", "status": "partial" },
+    { "id": "internet_penetration", "label": "Internet penetration", "value": 99, "unit": "%", "display": "99% (34.4M users)", "source": "DataReportal 2026 / GASTAT", "status": "verified" },
+    { "id": "whatsapp_usage", "label": "WhatsApp share of internet users (#1 app)", "value": 92.2, "unit": "%", "display": "92.2%", "source": "Saudi Center for Opinion Polling 2025", "status": "verified" },
+    { "id": "tiktok_reach", "label": "TikTok ad reach", "value": 34100000, "unit": "people", "display": "34.1M", "source": "DataReportal 2025", "status": "verified" },
+    { "id": "snapchat_reach", "label": "Snapchat ad reach", "value": 24700000, "unit": "people", "display": "24.7M", "source": "DataReportal 2025", "status": "verified" },
+    { "id": "social_daily_time", "label": "Daily social media time", "value": 186, "unit": "minutes", "display": "3h06m/day", "source": "DataReportal", "status": "verified" },
+    { "id": "biz_messaging_growth", "label": "Saudi business-messaging interactions growth", "value": 107, "unit": "% YoY", "display": "+107% YoY", "source": "Campaign Middle East 2026", "status": "partial" },
+    { "id": "saudi_students_us", "label": "Saudi students in the US (2024/25)", "value": 13563, "unit": "students", "display": "13,563 (38.9% graduate)", "source": "IIE Open Doors 2025", "status": "verified" },
+    { "id": "elearning_market", "label": "KSA e-learning market", "value": 2400000000, "unit": "USD", "display": "$2.4B (2024) → ~$7B (2033)", "source": "IMARC", "status": "verified" },
+    { "id": "jeddah_population", "label": "Jeddah population", "value": 3800000, "unit": "people", "display": "~3.8M (Makkah region ~9.3M)", "source": "World Population Review / GASTAT", "status": "verified" },
+    { "id": "pdpl_enforceable", "label": "PDPL fully enforceable", "value": "2024-09-14", "unit": "date", "display": "since 14 Sep 2024; 48 enforcement decisions by Jan 2026", "source": "Morgan Lewis / Clyde & Co", "status": "verified" },
+    { "id": "pdpl_breach_window", "label": "PDPL breach notification window", "value": 72, "unit": "hours", "display": "72h to SDAIA", "source": "DLA Piper", "status": "verified" },
+    { "id": "moe_distance_rule", "label": "MoE distance-degree equivalency", "value": "top-200", "unit": "rule", "display": "Foreign distance degrees equalized only for QS/ARWU/THE top-200 in suitable disciplines; GW QS ~#358 → use on-site cohort model", "source": "MoE eqs.moe.gov.sa rules PDF (2024)", "status": "verified", "note": "re-confirm before public use; strategic flag #1" },
+    { "id": "gw_gulf_precedent", "label": "GW on-site MSEM in the Gulf", "value": "Ahlia (Bahrain) + A'Sharqiyah (Oman)", "unit": "precedent", "display": "Same GW curriculum, weekend on-site format", "source": "GW + Ahlia official pages", "status": "verified" }
+  ]
+}

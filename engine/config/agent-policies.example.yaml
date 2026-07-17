@@ -1,0 +1,53 @@
+# Agent autonomy + policy registry. Copy to agent-policies.yaml.
+# The agent-runner reads this BEFORE every invocation; compliance gates run pre-model.
+
+global:
+  engine_pause_env: ENGINE_PAUSE          # 'true' halts ALL external side effects
+  llm:
+    default_model: claude-sonnet-5
+    escalation_model: claude-fable-5      # ambiguous/high-stakes threads
+    max_tokens_per_call: 4096
+    daily_spend_alert_multiplier: 2.0     # alert if > 2x 7-day average
+  frequency_caps:
+    outbound_per_lead_per_channel_hours: 48
+    max_sequence_touches: 6
+  suppression:
+    keywords_stop: ["stop", "توقف", "الغاء", "unsubscribe"]
+    honor_within_minutes: 15
+  pii_allowlist_to_model: [name, role, company, region, language, thread_history, stage]
+  pii_never_to_model: [national_id, documents, payment_data, precise_address]
+  hard_escalation_topics:
+    - legal_or_visa
+    - complaint_or_anger
+    - media_or_press
+    - pricing_negotiation_beyond_published
+    - mou_terms
+    - degree_recognition_details    # ONE approved wording only — strategic flag #1 in docs/05
+    - anything_outside_playbook
+
+tiers:
+  T0: { external_sends: none, review: all_outputs }
+  T1: { external_sends: after_approval, review: all_drafts, promotion_gate: { consecutive_approvals: 50, max_edit_rate: 0.10 } }
+  T2: { external_sends: whitelisted_intents, review: { random_sample: 0.10, cadence: weekly }, promotion_gate: { weeks_at_T1: 2, approval_rate: 0.95, policy_violations: 0 } }
+  T3: { external_sends: playbook_combinations, review: { random_sample: 0.10 }, promotion: leadership_signoff_only }
+
+agents:
+  prospector:          { tier: T2, whitelist: [crm_writes] }
+  sdr-outreach:        { tier: T1, whitelist: [] }
+  inbox-triage:        { tier: T1, whitelist: [unsubscribe_suppression] }   # suppression always auto
+  whatsapp-concierge:  { tier: T1, whitelist_candidates: [faq_program_facts, session_times, booking_offer], fast_track: true }
+  nurture:             { tier: T1, whitelist: [] }
+  qualifier:           { tier: T2, whitelist: [crm_writes, internal_notifications] }
+  analyst:             { tier: T2, whitelist: [internal_reports] }
+  content-localization: { tier: T0, whitelist: [] }
+
+review_console:
+  channel: telegram        # or WhatsApp ops group / CRM saved view
+  sla_minutes_business_hours: 15
+  unhandled_digest_after_minutes: 30
+  decisions_logged_to: crm_activity
+
+audit:
+  every_action: { crm_activity: true, posthog_event: agent_action }
+  weekly_transcript_sample: 0.10
+  tier_change_log: engine/config/tier-changes.log

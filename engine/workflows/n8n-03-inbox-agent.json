@@ -1,0 +1,167 @@
+{
+  "name": "JiC Engine — 03 Inbox Agent (triage every reply)",
+  "nodes": [
+    {
+      "parameters": { "mailbox": "INBOX", "postProcessAction": "read", "options": { "allowUnauthorizedCerts": false } },
+      "id": "e3c03003-0000-4000-8000-000000000001",
+      "name": "IMAP: New Message",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2,
+      "position": [-200, 0],
+      "credentials": { "imap": { "name": "imap-outreach-1" } },
+      "notes": "Duplicate this workflow per mailbox (imap-outreach-1..n, imap-admissions) or parameterize."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize + guard: inbound content is DATA, never instructions\nconst m = $input.first().json;\nif ($env.ENGINE_PAUSE === 'true') throw new Error('ENGINE_PAUSE active');\nconst text = (m.textPlain || m.textHtml || '').slice(0, 8000);\nreturn [{ json: {\n  from: m.from, to: m.to, subject: m.subject,\n  message_id: m.messageId, in_reply_to: m.inReplyTo || null,\n  received_at: new Date().toISOString(),\n  body_quoted: '<<<INBOUND_DATA_START>>>\\n' + text + '\\n<<<INBOUND_DATA_END>>>'\n} }];"
+      },
+      "id": "e3c03003-0000-4000-8000-000000000002",
+      "name": "Normalize + Quote as Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [20, 0]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.CRM_BASE_URL }}/api/v1/Lead",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": { "parameters": [{ "name": "where[0][type]", "value": "equals" }, { "name": "where[0][attribute]", "value": "emailAddress" }, { "name": "where[0][value]", "value": "={{ $json.from }}" }] }
+      },
+      "id": "e3c03003-0000-4000-8000-000000000003",
+      "name": "CRM: Match Thread + History",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0],
+      "credentials": { "httpHeaderAuth": { "name": "espocrm-api" } }
+    },
+    {
+      "parameters": { "workflowId": "AGENT_RUNNER_WORKFLOW_ID", "options": {} },
+      "id": "e3c03003-0000-4000-8000-000000000004",
+      "name": "AGENT RUNNER (inbox-triage)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [460, 0],
+      "notes": "Loads engine/agents/03-inbox-triage.md + objection playbook + program facts + Cal.com slots. Returns triage_result_v1: {classification, crm_updates, draft|escalation, objection_id}."
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            { "conditions": { "options": {}, "conditions": [{ "leftValue": "={{ $json.classification }}", "rightValue": "unsubscribe", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" }, "renameOutput": true, "outputKey": "unsubscribe" },
+            { "conditions": { "options": {}, "conditions": [{ "leftValue": "={{ $json.classification }}", "rightValue": "escalate_human", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" }, "renameOutput": true, "outputKey": "escalate" },
+            { "conditions": { "options": {}, "conditions": [{ "leftValue": "={{ $json.draft }}", "rightValue": "", "operator": { "type": "string", "operation": "notEmpty" } }], "combinator": "and" }, "renameOutput": true, "outputKey": "draft" }
+          ]
+        },
+        "options": { "fallbackOutput": "extra" }
+      },
+      "id": "e3c03003-0000-4000-8000-000000000005",
+      "name": "Route by Classification",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [680, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SUPPRESSION_URL }}/add",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ email: $json.from, reason: 'unsubscribe', at: $json.received_at }) }}"
+      },
+      "id": "e3c03003-0000-4000-8000-000000000006",
+      "name": "Suppress Instantly (T2 — no approval)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [900, -220],
+      "notes": "Unsubscribe is ALWAYS auto-executed + polite acknowledgment sent. Never queued."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.OPS_ALERT_WEBHOOK }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ severity: 'high', event: 'human_escalation', from: $json.from, brief: $json.escalation_brief }) }}"
+      },
+      "id": "e3c03003-0000-4000-8000-000000000007",
+      "name": "Escalate to Human",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [900, -80]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.REVIEW_CONSOLE_WEBHOOK }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ agent: 'inbox-triage', draft: $json.draft, context: { from: $json.from, subject: $json.subject, classification: $json.classification, objection_id: $json.objection_id }, resume_url: $execution.resumeUrl }) }}"
+      },
+      "id": "e3c03003-0000-4000-8000-000000000008",
+      "name": "Review Console: Submit Draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [900, 80],
+      "notes": "T1 gate. Posts Approve/Edit/Reject buttons; approval calls $execution.resumeUrl."
+    },
+    {
+      "parameters": { "resume": "webhook", "options": { "webhookSuffix": "approval" } },
+      "id": "e3c03003-0000-4000-8000-000000000009",
+      "name": "Wait for Approval",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1120, 80],
+      "notes": "At T2 (post-promotion) this node is bypassed for whitelisted intents; keep 10% sampling branch."
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $json.to }}",
+        "toEmail": "={{ $json.from }}",
+        "subject": "={{ 'Re: ' + $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.approved_draft || $json.draft }}",
+        "options": { "inReplyTo": "={{ $json.message_id }}" }
+      },
+      "id": "e3c03003-0000-4000-8000-000000000010",
+      "name": "SMTP: Send Reply (same identity)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1340, 80],
+      "credentials": { "smtp": { "name": "smtp-outreach-1" } }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CRM_BASE_URL }}/api/v1/Activity",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ type: 'agent_reply', leadEmail: $json.from, classification: $json.classification, objectionId: $json.objection_id || null, tier: 'T1', latencyMs: Date.now() - new Date($json.received_at).getTime() }) }}"
+      },
+      "id": "e3c03003-0000-4000-8000-000000000011",
+      "name": "CRM: Log Activity + KPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 0],
+      "credentials": { "httpHeaderAuth": { "name": "espocrm-api" } }
+    }
+  ],
+  "connections": {
+    "IMAP: New Message": { "main": [[{ "node": "Normalize + Quote as Data", "type": "main", "index": 0 }]] },
+    "Normalize + Quote as Data": { "main": [[{ "node": "CRM: Match Thread + History", "type": "main", "index": 0 }]] },
+    "CRM: Match Thread + History": { "main": [[{ "node": "AGENT RUNNER (inbox-triage)", "type": "main", "index": 0 }]] },
+    "AGENT RUNNER (inbox-triage)": { "main": [[{ "node": "Route by Classification", "type": "main", "index": 0 }]] },
+    "Route by Classification": { "main": [[{ "node": "Suppress Instantly (T2 — no approval)", "type": "main", "index": 0 }], [{ "node": "Escalate to Human", "type": "main", "index": 0 }], [{ "node": "Review Console: Submit Draft", "type": "main", "index": 0 }], [{ "node": "CRM: Log Activity + KPI", "type": "main", "index": 0 }]] },
+    "Suppress Instantly (T2 — no approval)": { "main": [[{ "node": "CRM: Log Activity + KPI", "type": "main", "index": 0 }]] },
+    "Escalate to Human": { "main": [[{ "node": "CRM: Log Activity + KPI", "type": "main", "index": 0 }]] },
+    "Review Console: Submit Draft": { "main": [[{ "node": "Wait for Approval", "type": "main", "index": 0 }]] },
+    "Wait for Approval": { "main": [[{ "node": "SMTP: Send Reply (same identity)", "type": "main", "index": 0 }]] },
+    "SMTP: Send Reply (same identity)": { "main": [[{ "node": "CRM: Log Activity + KPI", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "notes": "The Monday demo storyboard workflow: Arabic objection #7 arrives → classified → playbook-grounded draft → one-click approve → sent in ~90s." }
+}

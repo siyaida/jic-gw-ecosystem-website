@@ -1,0 +1,147 @@
+{
+  "name": "JiC Engine — 01 Apollo Prospect Sync (nightly)",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [{ "field": "cronExpression", "expression": "0 2 * * *" }] } },
+      "id": "e1a01001-0000-4000-8000-000000000001",
+      "name": "Nightly 02:00 AST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-200, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Engine pause + saved-search registry\nif ($env.ENGINE_PAUSE === 'true') { return []; }\nconst searches = [\n  { id: 'SEARCH_ID_B2C1', persona: 'B2C-1', label: 'Stuck Senior Engineer' },\n  { id: 'SEARCH_ID_B2C2', persona: 'B2C-2', label: 'Rising PM' },\n  { id: 'SEARCH_ID_B2B1', persona: 'B2B-1', label: 'HR / L&D decision-makers' },\n  { id: 'SEARCH_ID_B2B2', persona: 'B2B-2', label: 'Engineering executives' },\n  { id: 'SEARCH_ID_B2B3', persona: 'B2B-3', label: 'Giga-project delivery orgs' }\n];\nreturn searches.map(s => ({ json: s }));"
+      },
+      "id": "e1a01001-0000-4000-8000-000000000002",
+      "name": "Load Saved Searches",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [20, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apollo.io/v1/mixed_people/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ q_saved_search_id: $json.id, page: 1, per_page: 100 }) }}",
+        "options": { "batching": { "batch": { "batchSize": 1, "batchInterval": 2000 } } }
+      },
+      "id": "e1a01001-0000-4000-8000-000000000003",
+      "name": "Apollo: Pull Search Delta",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0],
+      "credentials": { "httpHeaderAuth": { "name": "apollo-api" } },
+      "notes": "Credential 'apollo-api' = header X-Api-Key. Paginate in production; capped 100/search here."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.CRM_BASE_URL }}/api/v1/Lead",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": { "parameters": [{ "name": "select", "value": "emailAddress,linkedinUrl" }] }
+      },
+      "id": "e1a01001-0000-4000-8000-000000000004",
+      "name": "CRM: Dedupe Keys",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 0],
+      "credentials": { "httpHeaderAuth": { "name": "espocrm-api" } }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Merge Apollo results, drop known emails/LinkedIn URLs + suppression list, build agent batch\nconst suppression = []; // TODO: load from suppression store\nconst known = new Set(); // TODO: fill from CRM: Dedupe Keys node output\nconst batch = [];\nfor (const item of $input.all()) {\n  const people = item.json.people || [];\n  for (const p of people) {\n    const email = (p.email || '').toLowerCase();\n    if (!email || known.has(email) || suppression.includes(email)) continue;\n    batch.push({ external_id: `apollo:${p.id}`, name: p.name, title: p.title, email,\n      linkedin: p.linkedin_url, company: p.organization?.name, industry: p.organization?.industry,\n      city: p.city, seniority: p.seniority, persona_hint: item.json.persona });\n  }\n}\nreturn [{ json: { agent_id: 'prospector', task: 'score_batch', context: { records: batch.slice(0, 500) } } }];"
+      },
+      "id": "e1a01001-0000-4000-8000-000000000005",
+      "name": "Dedupe + Build Batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 0]
+    },
+    {
+      "parameters": { "workflowId": "AGENT_RUNNER_WORKFLOW_ID", "options": {} },
+      "id": "e1a01001-0000-4000-8000-000000000006",
+      "name": "AGENT RUNNER (prospector)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [900, 0],
+      "notes": "Sub-workflow: loads engine/agents/01-prospector.md, calls LLM, validates prospector_batch_v1 schema."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CRM_BASE_URL }}/api/v1/Lead",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.crm_payload) }}",
+        "options": { "batching": { "batch": { "batchSize": 10, "batchInterval": 500 } } }
+      },
+      "id": "e1a01001-0000-4000-8000-000000000007",
+      "name": "CRM: Upsert Scored Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1120, 0],
+      "credentials": { "httpHeaderAuth": { "name": "espocrm-api" } },
+      "notes": "Map agent output → Lead fields: persona, fitScore, fitReason, route, source=apollo, provenance."
+    },
+    {
+      "parameters": {
+        "conditions": { "options": { "caseSensitive": true }, "conditions": [{ "leftValue": "={{ $json.route }}", "rightValue": "sdr_queue", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" }
+      },
+      "id": "e1a01001-0000-4000-8000-000000000008",
+      "name": "High Fit?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1340, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.N8N_BASE_URL }}/webhook/sdr-queue",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      },
+      "id": "e1a01001-0000-4000-8000-000000000009",
+      "name": "Queue for SDR Agent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, -100]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.POSTHOG_URL }}/capture/",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ api_key: $env.POSTHOG_KEY, event: 'agent_action', properties: { agent: 'prospector', action: 'nightly_sync', summary: $json.summary } }) }}"
+      },
+      "id": "e1a01001-0000-4000-8000-000000000010",
+      "name": "PostHog: Audit Event",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 100]
+    }
+  ],
+  "connections": {
+    "Nightly 02:00 AST": { "main": [[{ "node": "Load Saved Searches", "type": "main", "index": 0 }]] },
+    "Load Saved Searches": { "main": [[{ "node": "Apollo: Pull Search Delta", "type": "main", "index": 0 }]] },
+    "Apollo: Pull Search Delta": { "main": [[{ "node": "CRM: Dedupe Keys", "type": "main", "index": 0 }]] },
+    "CRM: Dedupe Keys": { "main": [[{ "node": "Dedupe + Build Batch", "type": "main", "index": 0 }]] },
+    "Dedupe + Build Batch": { "main": [[{ "node": "AGENT RUNNER (prospector)", "type": "main", "index": 0 }]] },
+    "AGENT RUNNER (prospector)": { "main": [[{ "node": "CRM: Upsert Scored Records", "type": "main", "index": 0 }]] },
+    "CRM: Upsert Scored Records": { "main": [[{ "node": "High Fit?", "type": "main", "index": 0 }]] },
+    "High Fit?": { "main": [[{ "node": "Queue for SDR Agent", "type": "main", "index": 0 }], [{ "node": "PostHog: Audit Event", "type": "main", "index": 0 }]] },
+    "Queue for SDR Agent": { "main": [[{ "node": "PostHog: Audit Event", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "notes": "Skeleton — wire credentials (apollo-api, espocrm-api), env (CRM_BASE_URL, N8N_BASE_URL, POSTHOG_URL/KEY, ENGINE_PAUSE), replace SEARCH_ID_* and AGENT_RUNNER_WORKFLOW_ID before activating." }
+}

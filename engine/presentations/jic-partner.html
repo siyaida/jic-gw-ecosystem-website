@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIC × GW — The Enrollment Engine | محرك التسجيل</title>
+<style>
+/* ============ JIC × GW Enrollment Engine — partner deck (bilingual, offline) ============ */
+:root{
+  --bg:#020204; --surface:#0a0a0f; --elevated:#111118;
+  --cyan:#00f0ff; --cyan-dim:rgba(0,240,255,.14);
+  --gold:#C9A227; --success:#00ff88; --danger:#ff4444; --orange:#ff6b35;
+  --text:#e8e8e8; --muted:#8899a6; --border:#1a1a2e; --border-glow:rgba(0,240,255,.3);
+  --bar-base:#31414f;
+  --f:'Inter','Segoe UI',system-ui,-apple-system,Tahoma,sans-serif;
+  --m:'JetBrains Mono',ui-monospace,'SF Mono',Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--f);background:var(--bg);color:var(--text);overflow:hidden}
+[dir=rtl] body,[dir=rtl] .slide{letter-spacing:0}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;perspective:1000px}
+.grid-bg::before{content:'';position:absolute;inset:-50%;
+  background:linear-gradient(90deg,var(--border) 1px,transparent 1px),linear-gradient(var(--border) 1px,transparent 1px);
+  background-size:60px 60px;transform:rotateX(60deg);opacity:.22;animation:gm 24s linear infinite}
+@keyframes gm{to{transform:rotateX(60deg) translateY(60px)}}
+.orb{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;
+  background:radial-gradient(circle,var(--cyan-dim) 0%,transparent 70%);animation:op 5s ease-in-out infinite}
+@keyframes op{0%,100%{opacity:.5}50%{opacity:1}}
+
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:4.5vh 6vw 9vh;z-index:1}
+.slide.active{display:flex;animation:fi .45s ease}
+@keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--m);font-size:.85rem;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase;margin-bottom:1rem}
+[dir=rtl] .kicker{letter-spacing:0;font-family:var(--f);font-weight:600}
+h1{font-size:clamp(2.1rem,5vw,4rem);font-weight:800;line-height:1.12;letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3.3vw,2.5rem);font-weight:800;line-height:1.2;letter-spacing:-.015em;margin-bottom:1.5rem}
+[dir=rtl] h1,[dir=rtl] h2{letter-spacing:0;line-height:1.35}
+h3{font-size:1.05rem;font-weight:700}
+.grad{background:linear-gradient(90deg,var(--cyan),#7ee8ff 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:clamp(1rem,1.6vw,1.25rem);max-width:62rem;line-height:1.7}
+.lead{font-size:clamp(1.05rem,1.9vw,1.4rem);line-height:1.6;max-width:60rem}
+.mono{font-family:var(--m)}
+.cy{color:var(--cyan)}.gd{color:var(--gold)}.gn{color:var(--success)}.mu{color:var(--muted)}
+
+.badge{display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--border);border-radius:999px;
+  padding:.45rem 1.1rem;font-family:var(--m);font-size:.78rem;letter-spacing:.14em;color:var(--muted);background:rgba(10,10,15,.7)}
+[dir=rtl] .badge{letter-spacing:0;font-family:var(--f)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:op 1.6s infinite}
+
+.cards{display:grid;gap:1rem}
+.c2{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+.card{background:rgba(17,17,24,.72);border:1px solid var(--border);border-radius:14px;padding:1.15rem 1.25rem;backdrop-filter:blur(8px)}
+.card.hl{border-color:var(--border-glow);box-shadow:0 0 28px rgba(0,240,255,.07)}
+.card h3{margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.9rem;line-height:1.6}
+.card .big{font-family:var(--m);font-size:clamp(1.45rem,2.5vw,2.2rem);font-weight:700;color:var(--cyan);line-height:1.1}
+.card .big.g{color:var(--gold)}.card .big.s{color:var(--success)}
+.card .lbl{font-size:.8rem;color:var(--muted);margin-top:.35rem;line-height:1.5}
+
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th{font-family:var(--m);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:start;padding:.5rem .8rem;border-bottom:1px solid var(--border)}
+[dir=rtl] .tbl th{letter-spacing:0;font-family:var(--f)}
+.tbl td{padding:.55rem .8rem;border-bottom:1px solid rgba(26,26,46,.6);vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:none}
+
+.src{position:absolute;bottom:5.2vh;left:6vw;right:6vw;font-size:.68rem;color:#5c6b78;line-height:1.5}
+.src b{color:#7a8894;font-weight:600}
+
+.bar-row{display:grid;grid-template-columns:13rem 1fr 7.5rem;align-items:center;gap:1rem;margin:.55rem 0}
+.bar-row .bl{font-size:.95rem}
+.bar-track{height:22px;border-radius:4px;background:rgba(26,26,46,.5);overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,rgba(0,240,255,.35),var(--cyan));border-radius:0 4px 4px 0}
+[dir=rtl] .bar{background:linear-gradient(270deg,rgba(0,240,255,.35),var(--cyan));border-radius:4px 0 0 4px}
+.bar.base{background:var(--bar-base)}
+.bar.gold{background:linear-gradient(90deg,rgba(201,162,39,.35),var(--gold))}
+[dir=rtl] .bar.gold{background:linear-gradient(270deg,rgba(201,162,39,.35),var(--gold))}
+.bar-row .val{font-family:var(--m);font-size:.95rem;text-align:end}
+
+.flow{display:flex;align-items:stretch;gap:.6rem;flex-wrap:wrap}
+.fnode{flex:1;min-width:8.5rem;background:rgba(17,17,24,.8);border:1px solid var(--border);border-radius:12px;padding:.9rem;text-align:center}
+.fnode .fi{font-size:1.5rem;margin-bottom:.3rem}
+.fnode b{display:block;font-size:.92rem}
+.fnode span{font-size:.74rem;color:var(--muted);line-height:1.45;display:block;margin-top:.25rem}
+.farrow{display:flex;align-items:center;color:var(--cyan);font-size:1.2rem}
+[dir=rtl] .farrow{transform:scaleX(-1)}
+
+.steps{counter-reset:s}
+.step{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;align-items:start;margin:.65rem 0}
+.step .n{counter-increment:s;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--cyan-dim);color:var(--cyan);font-family:var(--m);font-weight:700;display:flex;align-items:center;justify-content:center}
+.step .n::before{content:counter(s)}
+.step p{color:var(--muted);font-size:.93rem;line-height:1.6}
+.step b{color:var(--text)}
+
+.agents-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.agent{background:rgba(17,17,24,.8);border:1px solid var(--border);border-radius:12px;padding:.85rem .9rem;text-align:center}
+.agent .ai{font-size:1.6rem}
+.agent b{display:block;font-size:.9rem;margin-top:.3rem}
+.agent span{font-size:.72rem;color:var(--muted);line-height:1.45;display:block;margin-top:.25rem}
+
+.funnel-line{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;font-family:var(--m)}
+.fstat{text-align:center}
+.fstat .fv{font-size:clamp(1.3rem,2.4vw,2rem);font-weight:700;color:var(--cyan)}
+.fstat .fv.final{color:var(--success)}
+.fstat .fl{font-size:.72rem;color:var(--muted);margin-top:.2rem;font-family:var(--f)}
+.fsep{color:#3a4a58;font-size:1.3rem}
+[dir=rtl] .fsep{transform:scaleX(-1)}
+
+.foot{position:fixed;bottom:0;left:0;right:0;height:4.6vh;min-height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;font-family:var(--m);font-size:.68rem;color:#5c6b78;border-top:1px solid rgba(26,26,46,.7);background:rgba(2,2,4,.8);z-index:5}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--gold));z-index:9;transition:width .3s}
+.topbar{position:fixed;top:1rem;inset-inline-end:1.4rem;z-index:8;display:flex;gap:.8rem;align-items:center}
+.lang-toggle{font-family:var(--m);font-size:.75rem;letter-spacing:.1em;color:var(--cyan);background:rgba(10,10,15,.8);border:1px solid var(--border-glow);border-radius:999px;padding:.4rem 1rem;cursor:pointer}
+.lang-toggle:hover{box-shadow:0 0 14px rgba(0,240,255,.25)}
+.hint{font-family:var(--m);font-size:.66rem;color:#5c6b78}
+
+ul.tick{list-style:none}
+ul.tick li{padding-inline-start:1.6rem;position:relative;margin:.5rem 0;color:var(--muted);line-height:1.6;font-size:.95rem}
+ul.tick li::before{content:'▸';position:absolute;inset-inline-start:.2rem;color:var(--cyan)}
+[dir=rtl] ul.tick li::before{content:'◂'}
+ul.tick li b{color:var(--text)}
+
+@media print{
+  body{overflow:visible}
+  .slide{display:flex !important;position:relative;inset:auto;height:100vh;page-break-after:always;animation:none}
+  .foot,.topbar,.progress{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@page{size:landscape;margin:0}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="orb" style="top:12%;left:8%"></div>
+<div class="orb" style="bottom:8%;right:6%;background:radial-gradient(circle,rgba(201,162,39,.12) 0%,transparent 70%)"></div>
+<div class="progress" id="pg"></div>
+<div class="topbar">
+  <span class="hint" data-en="← → · F fullscreen · P print" data-ar="→ ← · F ملء الشاشة · P طباعة">← → · F fullscreen · P print</span>
+  <button class="lang-toggle" id="lt">AR / EN</button>
+</div>
+
+<!-- 1 · TITLE -->
+<section class="slide active">
+  <div class="badge" style="margin-bottom:2rem"><span class="dot"></span> <span data-en="COHORT 1 — MISSION BRIEFING · JULY 2026" data-ar="الدفعة الأولى — إحاطة المهمة · يوليو 2026">COHORT 1 — MISSION BRIEFING · JULY 2026</span></div>
+  <h1><span data-en="The JIC × GW" data-ar="محرك التسجيل">The JIC × GW</span> <span class="grad" data-en="Enrollment Engine" data-ar="JIC × GW">Enrollment Engine</span></h1>
+  <p class="sub" style="margin-top:1.4rem" data-en="From exclusive Kingdom-wide rights to an enrolled cohort — powered by the digital ecosystem already built, and a new layer of intelligence and always-on AI agents. Prepared by Siyadatech."
+     data-ar="من الحقوق الحصرية على مستوى المملكة إلى دفعة مسجلة — بقوة النظام الرقمي المكتمل، وطبقة جديدة من الذكاء ووكلاء ذكاء اصطناعي يعملون على مدار الساعة. من إعداد سيادة تك.">From exclusive Kingdom-wide rights to an enrolled cohort — powered by the digital ecosystem already built, and a new layer of intelligence and always-on AI agents. Prepared by Siyadatech.</p>
+  <p class="mono" style="margin-top:2rem;color:var(--cyan);font-size:.9rem"><bdi dir="ltr">$ deploy engine --client=JIC --cohort=1 --lang=ar,en --sla=5min</bdi></p>
+</section>
+
+<!-- 2 · THE MOMENT -->
+<section class="slide">
+  <div class="kicker" data-en="01 · The moment" data-ar="٠١ · اللحظة">01 · The moment</div>
+  <h2><span data-en="The Kingdom is building the future." data-ar="المملكة تبني المستقبل.">The Kingdom is building the future.</span><br><span class="gd" data-en="Someone must lead the engineering." data-ar="ويجب أن يقود أحدٌ هندسته.">Someone must lead the engineering.</span></h2>
+  <div class="cards c4">
+    <div class="card hl"><div class="big g">$1.5T</div><div class="lbl" data-en="active construction & real-estate pipeline across Saudi Arabia" data-ar="حجم مشاريع البناء والتطوير النشطة في المملكة">active construction &amp; real-estate pipeline across Saudi Arabia</div></div>
+    <div class="card hl"><div class="big g">$196B</div><div class="lbl" data-en="giga-project contracts awarded in 2025 alone — up 20% in one year" data-ar="عقود المشاريع العملاقة الموقعة في 2025 وحده — بنمو 20% في سنة واحدة">giga-project contracts awarded in 2025 alone — up 20% in one year</div></div>
+    <div class="card"><div class="big">$500B</div><div class="lbl" data-en="NEOM · plus Diriyah $63B, Jeddah Central $20B, Red Sea, Qiddiya…" data-ar="نيوم · إضافة إلى الدرعية 63 مليار$، وسط جدة 20 مليار$، البحر الأحمر، القدية…">NEOM · plus Diriyah $63B, Jeddah Central $20B, Red Sea, Qiddiya…</div></div>
+    <div class="card"><div class="big">$1T+</div><div class="lbl" data-en="Public Investment Fund assets powering it — non-oil is now ~55% of GDP" data-ar="أصول صندوق الاستثمارات العامة — القطاع غير النفطي الآن ~55% من الناتج المحلي">Public Investment Fund assets powering it — non-oil is now ~55% of GDP</div></div>
+  </div>
+  <p class="lead" style="margin-top:1.5rem" data-en="Every one of these projects needs engineers who can manage scope, cost, risk, and teams — engineering managers, not only engineers."
+     data-ar="كل مشروع من هذه المشاريع يحتاج مهندسين قادرين على إدارة النطاق والتكلفة والمخاطر والفرق — مديري هندسة، لا مهندسين فحسب.">Every one of these projects needs engineers who can manage scope, cost, risk, and teams — engineering managers, not only engineers.</p>
+  <div class="src"><b data-en="Sources:" data-ar="المصادر:">Sources:</b> Al Arabiya (May 2025) · Knight Frank Giga Projects Report 2025 via Arab News · Vision 2030 project pages · Semafor/Global SWF · GASTAT</div>
+</section>
+
+<!-- 3 · THE GAP -->
+<section class="slide">
+  <div class="kicker" data-en="02 · The talent gap" data-ar="٠٢ · فجوة المواهب">02 · The talent gap</div>
+  <h2 data-en="Two of every three engineers in the Kingdom are expatriates" data-ar="اثنان من كل ثلاثة مهندسين في المملكة من الوافدين">Two of every three engineers in the Kingdom are expatriates</h2>
+  <div class="cards c3">
+    <div class="card"><div class="big">310,562</div><div class="lbl" data-en="engineers registered with the Saudi Council of Engineers (Nov 2025)" data-ar="مهندساً مسجلاً في الهيئة السعودية للمهندسين (نوفمبر 2025)">engineers registered with the Saudi Council of Engineers (Nov 2025)</div></div>
+    <div class="card"><div class="big g">~34%</div><div class="lbl" data-en="only — the share who are Saudi nationals" data-ar="فقط — نسبة السعوديين منهم">only — the share who are Saudi nationals</div></div>
+    <div class="card"><div class="big g">30%</div><div class="lbl" data-en="new Saudization quota for engineering professions (up from 25%), enforced 2025–26" data-ar="نسبة التوطين الجديدة للمهن الهندسية (من 25%)، تُطبق 2025–26">new Saudization quota for engineering professions (up from 25%), enforced 2025–26</div></div>
+  </div>
+  <h3 style="margin:1.4rem 0 .5rem" data-en="What moving into management is worth (SAR/month)" data-ar="قيمة الانتقال إلى الإدارة (ريال/شهر)">What moving into management is worth (SAR/month)</h3>
+  <div style="max-width:58rem">
+    <div class="bar-row"><span class="bl" data-en="Senior Engineer" data-ar="مهندس أول">Senior Engineer</span><div class="bar-track"><div class="bar" style="width:22%"></div></div><span class="val">~19,000</span></div>
+    <div class="bar-row"><span class="bl" data-en="Construction Manager" data-ar="مدير إنشاءات">Construction Manager</span><div class="bar-track"><div class="bar" style="width:41%"></div></div><span class="val">~35,000</span></div>
+    <div class="bar-row"><span class="bl" data-en="Project Manager" data-ar="مدير مشروع">Project Manager</span><div class="bar-track"><div class="bar" style="width:56%"></div></div><span class="val">~47,500</span></div>
+    <div class="bar-row"><span class="bl"><b data-en="Project Director" data-ar="مدير إدارة مشاريع">Project Director</b></span><div class="bar-track"><div class="bar gold" style="width:100%"></div></div><span class="val gd">70–95,000</span></div>
+  </div>
+  <div class="src"><b data-en="Sources:" data-ar="المصادر:">Sources:</b> SCE via Argaam/Aleqtisadiah · Zawya/SPA/HRSD (Saudization) · Glassdoor Riyadh 2025 · Hays Saudi Arabia Salary Guide 2025</div>
+</section>
+
+<!-- 4 · WHAT JIC HOLDS -->
+<section class="slide">
+  <div class="kicker" data-en="03 · What JIC holds" data-ar="٠٣ · ما تملكه كلية جدة العالمية">03 · What JIC holds</div>
+  <h2><span data-en="A top-5 U.S. engineering master's," data-ar="ماجستير هندسي أمريكي ضمن الخمسة الأوائل،">A top-5 U.S. engineering master's,</span> <span class="cy" data-en="delivered in Jeddah" data-ar="يُقدَّم في جدة">delivered in Jeddah</span></h2>
+  <div class="cards c2" style="grid-template-columns:1.05fr .95fr;align-items:start">
+    <div class="card hl">
+      <h3 class="cy" data-en="George Washington University — M.S. Engineering Management" data-ar="جامعة جورج واشنطن — ماجستير إدارة الهندسة">George Washington University — M.S. Engineering Management</h3>
+      <div style="display:flex;gap:1.8rem;margin:.8rem 0;flex-wrap:wrap">
+        <div><div class="big">#5</div><div class="lbl" data-en="of 111 — U.S. News Best Online Master's in Engineering 2026; the top private university in the category" data-ar="من 111 — تصنيف U.S. News لأفضل برامج الماجستير الهندسية 2026؛ الجامعة الخاصة الأولى في الفئة">of 111 — U.S. News Best Online Master's in Engineering 2026; the top private university in the category</div></div>
+        <div><div class="big">$167,740</div><div class="lbl" data-en="median U.S. pay for engineering managers (BLS) — the role this degree targets" data-ar="متوسط أجر مديري الهندسة في أمريكا (BLS) — الدور الذي تستهدفه الدرجة">median U.S. pay for engineering managers (BLS) — the role this degree targets</div></div>
+      </div>
+      <p data-en="Launching at JIC: cohort-based delivery in Jeddah on the same model GW runs with Ahlia University in Bahrain — weekend format, working professionals, the same GW curriculum and degree."
+         data-ar="ينطلق في كلية جدة العالمية: نموذج دفعات في جدة على غرار شراكة الجامعة القائمة مع جامعة الأهلية في البحرين — نظام نهاية الأسبوع، للمهنيين العاملين، بنفس منهج ودرجة جورج واشنطن.">Launching at JIC: cohort-based delivery in Jeddah on the same model GW runs with Ahlia University in Bahrain — weekend format, working professionals, the same GW curriculum and degree.</p>
+    </div>
+    <div class="card">
+      <h3 class="gd" data-en="Why JIC wins this" data-ar="لماذا كلية جدة العالمية">Why JIC wins this</h3>
+      <ul class="tick">
+        <li data-en="Exclusive Kingdom-wide onboarding pathway" data-ar="مسار حصري للالتحاق على مستوى المملكة">Exclusive Kingdom-wide onboarding pathway</li>
+        <li data-en="Jeddah: 3.8M people; Makkah region ~9.3M; a $20B downtown rebuild next door" data-ar="جدة: 3.8 مليون نسمة؛ منطقة مكة ~9.3 مليون؛ ومشروع وسط جدة بـ20 مليار دولار">Jeddah: 3.8M people; Makkah region ~9.3M; a $20B downtown rebuild next door</li>
+        <li data-en="International partnerships already on campus (Harvard GSD Executive Education)" data-ar="شراكات دولية قائمة في الحرم (برامج هارفارد التنفيذية GSD)">International partnerships already on campus (Harvard GSD Executive Education)</li>
+        <li data-en="Employers under a 30% engineering-Saudization mandate need exactly this bench" data-ar="جهات توظيف ملزمة بتوطين 30% من المهن الهندسية تحتاج هذه الكفاءات تحديداً">Employers under a 30% engineering-Saudization mandate need exactly this bench</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b data-en="Sources:" data-ar="المصادر:">Sources:</b> GW SEAS / U.S. News 2026 · U.S. BLS OOH 2024 · GW–Ahlia program pages · Harvard GSD ExecEd · GASTAT / Vision 2030</div>
+</section>
+
+<!-- 5 · ALREADY BUILT -->
+<section class="slide">
+  <div class="kicker" data-en="04 · Already built" data-ar="٠٤ · ما بُني بالفعل">04 · Already built</div>
+  <h2><span data-en="The ecosystem shipped:" data-ar="النظام الرقمي جاهز:">The ecosystem shipped:</span> <span class="cy">12/12</span></h2>
+  <div class="cards c4">
+    <div class="card"><div class="big">50</div><div class="lbl" data-en="anchor employers mapped across 5 regions with decision-makers" data-ar="جهة توظيف رئيسية مغطاة في 5 مناطق مع صنّاع القرار">anchor employers mapped across 5 regions with decision-makers</div></div>
+    <div class="card"><div class="big">25</div><div class="lbl" data-en="objections with proven counter-arguments, in both languages" data-ar="اعتراضاً مع ردود مثبتة، باللغتين">objections with proven counter-arguments, in both languages</div></div>
+    <div class="card"><div class="big">120</div><div class="lbl" data-en="message templates — email, WhatsApp, LinkedIn" data-ar="قالب رسالة — بريد، واتساب، لينكدإن">message templates — email, WhatsApp, LinkedIn</div></div>
+    <div class="card"><div class="big">4</div><div class="lbl" data-en="live dashboards: traffic, funnels, CRM KPIs, alerts" data-ar="لوحات متابعة: الزيارات، القمع، مؤشرات CRM، التنبيهات">live dashboards: traffic, funnels, CRM KPIs, alerts</div></div>
+  </div>
+  <p class="lead" style="margin-top:1.3rem" data-en="Plus: bilingual landing page, CRM, automation workflows, webinar script, corporate MOU, the Saudi Engineering Leadership Index report, and a full paid-ads plan. All open-source, all owned by the program — zero lock-in."
+     data-ar="إضافة إلى: صفحة هبوط ثنائية اللغة، نظام CRM، تدفقات أتمتة، سكريبت ندوة، مذكرة تفاهم للشركات، تقرير مؤشر القيادة الهندسية السعودية، وخطة إعلانات كاملة. كله مفتوح المصدر ومملوك للبرنامج — دون أي ارتباط ببائع.">Plus: bilingual landing page, CRM, automation workflows, webinar script, corporate MOU, the Saudi Engineering Leadership Index report, and a full paid-ads plan. All open-source, all owned by the program — zero lock-in.</p>
+  <p class="mono cy" style="margin-top:1rem;font-size:.85rem" data-en="→ live tour: index · sprints · dashboard" data-ar="→ جولة مباشرة: الرئيسية · السبرينتات · لوحة التحكم">→ live tour: index · sprints · dashboard</p>
+</section>
+
+<!-- 6 · THE INDUSTRY PROBLEM -->
+<section class="slide">
+  <div class="kicker" data-en="05 · The problem nobody fixed" data-ar="٠٥ · المشكلة التي لم يعالجها أحد">05 · The problem nobody fixed</div>
+  <h2 data-en="Interest dies waiting for a reply" data-ar="الاهتمام يموت في انتظار الرد">Interest dies waiting for a reply</h2>
+  <div class="cards c3">
+    <div class="card"><div class="big" style="color:var(--danger)">42–47h</div><div class="lbl" data-en="median first-response time to a new inquiry (2025–26 benchmarks)" data-ar="متوسط زمن الرد الأول على استفسار جديد (قياسات 2025–26)">median first-response time to a new inquiry (2025–26 benchmarks)</div></div>
+    <div class="card"><div class="big" style="color:var(--danger)">63.5%</div><div class="lbl" data-en="of organizations tested never responded at all" data-ar="من الجهات المختبَرة لم ترد إطلاقاً">of organizations tested never responded at all</div></div>
+    <div class="card hl"><div class="big s">52%</div><div class="lbl" data-en="of prospective students enroll at the first institution that responds to them" data-ar="من الطلاب المحتملين يلتحقون بأول مؤسسة تردّ عليهم">of prospective students enroll at the first institution that responds to them</div></div>
+  </div>
+  <p class="lead" style="margin-top:1.5rem" data-en="A working engineer researches programs at night, between site visits, on WhatsApp. If the answer comes in two days — someone else already answered."
+     data-ar="المهندس العامل يبحث عن البرامج ليلاً، بين زيارات الموقع، وعبر واتساب. إذا جاء الرد بعد يومين — يكون غيرُنا قد أجاب قبلنا.">A working engineer researches programs at night, between site visits, on WhatsApp. If the answer comes in two days — someone else already answered.</p>
+  <div class="src"><b data-en="Sources:" data-ar="المصادر:">Sources:</b> Artemis GTM 2026 (253K leads) · RevenueHero 1,000-company test 2024 · Liaison Inquiry Response Project (higher-ed)</div>
+</section>
+
+<!-- 7 · 5-MINUTE RULE -->
+<section class="slide">
+  <div class="kicker" data-en="06 · The five-minute rule" data-ar="٠٦ · قاعدة الدقائق الخمس">06 · The five-minute rule</div>
+  <h2><span data-en="Answer in 5 minutes —" data-ar="الرد خلال 5 دقائق —">Answer in 5 minutes —</span> <span class="cy" data-en="or lose the lead" data-ar="أو خسارة العميل">or lose the lead</span></h2>
+  <div class="cards c3">
+    <div class="card hl"><div class="big">21×</div><div class="lbl" data-en="more likely to qualify a lead contacted within 5 minutes vs 30 minutes (MIT-affiliated study — still the canonical number)" data-ar="فرصة أعلى لتأهيل العميل عند التواصل خلال 5 دقائق مقابل 30 دقيقة (دراسة MIT — الرقم المرجعي حتى اليوم)">more likely to qualify a lead contacted within 5 minutes vs 30 minutes (MIT-affiliated study — still the canonical number)</div></div>
+    <div class="card hl"><div class="big">100×</div><div class="lbl" data-en="more likely to reach them at all in that window" data-ar="فرصة أعلى للوصول إليه أصلاً في تلك النافذة">more likely to reach them at all in that window</div></div>
+    <div class="card"><div class="big">25%</div><div class="lbl" data-en="of online-program prospects expect a personalized reply within minutes" data-ar="من المهتمين ببرامج الدراسة عن بُعد يتوقعون رداً شخصياً خلال دقائق">of online-program prospects expect a personalized reply within minutes</div></div>
+  </div>
+  <div style="margin-top:1.5rem;max-width:58rem">
+    <div class="bar-row"><span class="bl mu" data-en="Industry median" data-ar="متوسط السوق">Industry median</span><div class="bar-track"><div class="bar base" style="width:100%"></div></div><span class="val">42–47 h</span></div>
+    <div class="bar-row"><span class="bl"><b data-en="Engine commitment" data-ar="التزام المحرك">Engine commitment</b></span><div class="bar-track"><div class="bar" style="width:2%"></div></div><span class="val cy" data-en="&lt; 5 min · 24/7 · AR+EN" data-ar="أقل من 5 دقائق · 24/7 · عربي+إنجليزي">&lt; 5 min · 24/7 · AR+EN</span></div>
+  </div>
+  <div class="src"><b data-en="Sources:" data-ar="المصادر:">Sources:</b> Lead Response Management Study (Oldroyd, MIT/InsideSales) · Ruffalo Noel Levitz · full evidence pack in the repo</div>
+</section>
+
+<!-- 8 · INTRODUCING THE ENGINE -->
+<section class="slide">
+  <div class="kicker" data-en="07 · Introducing the engine" data-ar="٠٧ · نقدّم لكم المحرك">07 · Introducing the engine</div>
+  <h2><span data-en="A system that finds, engages, and books —" data-ar="نظام يجد، ويتواصل، ويحجز —">A system that finds, engages, and books —</span> <span class="cy" data-en="around the clock" data-ar="على مدار الساعة">around the clock</span></h2>
+  <div class="flow" style="margin-top:.6rem">
+    <div class="fnode"><div class="fi">🔭</div><b data-en="FINDS" data-ar="يجد">FINDS</b><span data-en="Apollo intelligence: every engineering leader & HR decision-maker in the Kingdom, verified" data-ar="ذكاء Apollo: كل قائد هندسي وصانع قرار موارد بشرية في المملكة، ببيانات موثقة">Apollo intelligence: every engineering leader &amp; HR decision-maker in the Kingdom, verified</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fi">🤖</div><b data-en="ENGAGES" data-ar="يتواصل">ENGAGES</b><span data-en="AI agents draft personal, bilingual outreach — grounded in the playbooks" data-ar="وكلاء ذكاء اصطناعي يكتبون رسائل شخصية ثنائية اللغة — مستندة إلى كتيبات معتمدة">AI agents draft personal, bilingual outreach — grounded in the playbooks</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fi">💬</div><b data-en="CONVERSES" data-ar="يحاور">CONVERSES</b><span data-en="Email, WhatsApp, LinkedIn — every reply answered in minutes, any hour" data-ar="بريد، واتساب، لينكدإن — كل رد يُجاب خلال دقائق، في أي ساعة">Email, WhatsApp, LinkedIn — every reply answered in minutes, any hour</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fi">📅</div><b data-en="BOOKS" data-ar="يحجز">BOOKS</b><span data-en="Consultations land on your team's calendar with a full pre-call brief" data-ar="استشارات تُحجز في تقويم فريقكم مع ملخص كامل قبل المكالمة">Consultations land on your team's calendar with a full pre-call brief</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fi">📈</div><b data-en="LEARNS" data-ar="يتعلّم">LEARNS</b><span data-en="Every touch measured; dashboards and a weekly one-page report" data-ar="كل تفاعل يُقاس؛ لوحات متابعة وتقرير أسبوعي من صفحة واحدة">Every touch measured; dashboards and a weekly one-page report</span></div>
+  </div>
+  <p class="lead" style="margin-top:1.6rem" data-en="It never sleeps. It never forgets a follow-up. And whenever it is unsure — it asks a human."
+     data-ar="لا ينام، ولا ينسى متابعة، وكلما ساوره شك — سأل إنساناً.">It never sleeps. It never forgets a follow-up. And whenever it is unsure — it asks a human.</p>
+</section>
+
+<!-- 9 · STEP 1 APOLLO -->
+<section class="slide">
+  <div class="kicker" data-en="08 · Layer 1 — intelligence" data-ar="٠٨ · الطبقة الأولى — الذكاء">08 · Layer 1 — intelligence</div>
+  <h2><span data-en="We already know" data-ar="نعرف مسبقاً">We already know</span> <span class="cy" data-en="exactly who to talk to" data-ar="من نخاطب بالضبط">exactly who to talk to</span></h2>
+  <div class="cards c3">
+    <div class="card hl"><div class="big">230M+</div><div class="lbl" data-en="professional profiles in Apollo — the world's leading B2B intelligence platform (600K+ companies use it)" data-ar="ملفاً مهنياً في منصة Apollo — المنصة الرائدة عالمياً في بيانات الأعمال (تستخدمها 600 ألف شركة)">professional profiles in Apollo — the world's leading B2B intelligence platform (600K+ companies use it)</div></div>
+    <div class="card hl"><div class="big">50</div><div class="lbl" data-en="anchor employers already mapped — NEOM to Aramco ecosystem — with named decision-makers" data-ar="جهة توظيف رئيسية مغطاة — من نيوم إلى منظومة أرامكو — بأسماء صنّاع القرار">anchor employers already mapped — NEOM to Aramco ecosystem — with named decision-makers</div></div>
+    <div class="card"><div class="big">5</div><div class="lbl" data-en="precision audiences: senior engineers, rising PMs, HR & L&D leaders, engineering executives, giga-project orgs" data-ar="جماهير دقيقة: مهندسون أوائل، مديرو مشاريع صاعدون، قادة موارد بشرية وتدريب، تنفيذيو هندسة، جهات المشاريع العملاقة">precision audiences: senior engineers, rising PMs, HR &amp; L&amp;D leaders, engineering executives, giga-project orgs</div></div>
+  </div>
+  <ul class="tick" style="margin-top:1.3rem;max-width:60rem">
+    <li data-en="Every inbound lead is enriched in seconds — role, employer, seniority — so the first reply is already personal" data-ar="كل استفسار وارد يُثرى ببياناته خلال ثوانٍ — الدور، جهة العمل، الأقدمية — ليأتي أول رد شخصياً بالفعل">Every inbound lead is enriched in seconds — role, employer, seniority — so the first reply is already personal</li>
+    <li data-en="Every email verified before use — protecting the program's sending reputation" data-ar="كل بريد يُتحقق منه قبل الاستخدام — حمايةً لسمعة مراسلات البرنامج">Every email verified before use — protecting the program's sending reputation</li>
+    <li data-en="All data lands in the program's own CRM — the program owns the asset, forever" data-ar="كل البيانات تستقر في نظام CRM المملوك للبرنامج — الأصل ملككم، دائماً">All data lands in the program's own CRM — the program owns the asset, forever</li>
+  </ul>
+  <div class="src"><b data-en="Source:" data-ar="المصدر:">Source:</b> apollo.io (2026) · Sprint 2 employer map</div>
+</section>
+
+<!-- 10 · STEP 2 AGENTS -->
+<section class="slide">
+  <div class="kicker" data-en="09 · Layer 2 — the digital admissions team" data-ar="٠٩ · الطبقة الثانية — فريق القبول الرقمي">09 · Layer 2 — the digital admissions team</div>
+  <h2><span data-en="Eight specialists." data-ar="ثمانية متخصصين.">Eight specialists.</span> <span class="cy" data-en="Zero sleep." data-ar="بلا نوم.">Zero sleep.</span></h2>
+  <div class="agents-grid" style="margin-top:.4rem">
+    <div class="agent"><div class="ai">🔭</div><b data-en="The Scout" data-ar="الكشّاف">The Scout</b><span data-en="refreshes the map of who to reach, nightly" data-ar="يحدّث خريطة المستهدفين كل ليلة">refreshes the map of who to reach, nightly</span></div>
+    <div class="agent"><div class="ai">✍️</div><b data-en="The Writer" data-ar="الكاتب">The Writer</b><span data-en="drafts personal outreach in both languages" data-ar="يصوغ رسائل شخصية باللغتين">drafts personal outreach in both languages</span></div>
+    <div class="agent"><div class="ai">📥</div><b data-en="The Responder" data-ar="المجيب">The Responder</b><span data-en="reads every reply, answers from the approved playbook" data-ar="يقرأ كل رد ويجيب من الكتيب المعتمد">reads every reply, answers from the approved playbook</span></div>
+    <div class="agent"><div class="ai">💬</div><b data-en="The Concierge" data-ar="المستشار الفوري">The Concierge</b><span data-en="24/7 WhatsApp advisor: questions, eligibility, booking" data-ar="مستشار واتساب 24/7: أسئلة، أهلية، حجز">24/7 WhatsApp advisor: questions, eligibility, booking</span></div>
+    <div class="agent"><div class="ai">🌱</div><b data-en="The Companion" data-ar="المرافق">The Companion</b><span data-en="follows up with value at the right moments" data-ar="يتابع بقيمة حقيقية في اللحظات المناسبة">follows up with value at the right moments</span></div>
+    <div class="agent"><div class="ai">🎯</div><b data-en="The Qualifier" data-ar="المقيّم">The Qualifier</b><span data-en="scores interest, preps your team before every call" data-ar="يقيّم الاهتمام ويجهّز فريقكم قبل كل مكالمة">scores interest, preps your team before every call</span></div>
+    <div class="agent"><div class="ai">📊</div><b data-en="The Analyst" data-ar="المحلل">The Analyst</b><span data-en="daily digest + weekly one-page report to leadership" data-ar="ملخص يومي وتقرير أسبوعي من صفحة للإدارة">daily digest + weekly one-page report to leadership</span></div>
+    <div class="agent"><div class="ai">🎬</div><b data-en="The Studio" data-ar="الاستوديو">The Studio</b><span data-en="fresh ad & content variants from live performance" data-ar="نسخ إعلانية ومحتوى متجدد وفق الأداء الفعلي">fresh ad &amp; content variants from live performance</span></div>
+  </div>
+  <p class="lead" style="margin-top:1.4rem" data-en="Each one works from the assets we built together — the battle card, the 25-objection playbook, the employer map — never from improvisation."
+     data-ar="كلٌّ منهم يعمل من الأصول التي بنيناها معاً — بطاقة المعركة، كتيب الاعتراضات الخمسة والعشرين، خريطة جهات التوظيف — لا من الارتجال أبداً.">Each one works from the assets we built together — the battle card, the 25-objection playbook, the employer map — never from improvisation.</p>
+</section>
+
+<!-- 11 · TRUST / HITL -->
+<section class="slide">
+  <div class="kicker" data-en="10 · Human in the loop" data-ar="١٠ · الإشراف البشري">10 · Human in the loop</div>
+  <h2><span data-en="Autonomy is earned —" data-ar="الاستقلالية تُكتسب —">Autonomy is earned —</span> <span class="cy" data-en="your team holds the keys" data-ar="والمفاتيح بيد فريقكم">your team holds the keys</span></h2>
+  <div class="cards c3">
+    <div class="card"><h3 class="mono" style="color:var(--orange)" data-en="Stage 1 · Drafts" data-ar="المرحلة ١ · مسودات">Stage 1 · Drafts</h3><p data-en="Agents only draft. A person approves every message with one click before it sends." data-ar="الوكلاء يكتبون مسودات فقط، ويعتمد إنسانٌ كلَّ رسالة بنقرة واحدة قبل إرسالها.">Agents only draft. A person approves every message with one click before it sends.</p></div>
+    <div class="card"><h3 class="mono gd" data-en="Stage 2 · Proven" data-ar="المرحلة ٢ · إثبات">Stage 2 · Proven</h3><p data-en="After 95%+ approval over weeks, routine answers go out directly — with weekly sampled audits." data-ar="بعد اعتماد يفوق 95% لأسابيع، تُرسل الإجابات الروتينية مباشرة — مع تدقيق عينات أسبوعياً.">After 95%+ approval over weeks, routine answers go out directly — with weekly sampled audits.</p></div>
+    <div class="card"><h3 class="mono gn" data-en="Always human" data-ar="بشري دائماً">Always human</h3><p data-en="Legal, pricing, complaints, recognition details — always a person. Plus an instant stop switch for everything." data-ar="القانوني والتسعير والشكاوى وتفاصيل الاعتراف — دائماً لإنسان. مع مفتاح إيقاف فوري لكل شيء.">Legal, pricing, complaints, recognition details — always a person. Plus an instant stop switch for everything.</p></div>
+  </div>
+  <div class="card hl" style="margin-top:1.1rem;max-width:62rem">
+    <h3 class="cy" data-en="The proof this works in admissions — a randomized trial" data-ar="الدليل من ميدان القبول الجامعي — تجربة عشوائية محكمة">The proof this works in admissions — a randomized trial</h3>
+    <div style="display:flex;gap:2.2rem;margin-top:.6rem;flex-wrap:wrap">
+      <div><div class="big s">+3.3pp</div><div class="lbl" data-en="enrollment lift — Georgia State University's AI assistant (RCT)" data-ar="زيادة في الالتحاق — المساعد الذكي بجامعة ولاية جورجيا (تجربة عشوائية)">enrollment lift — Georgia State University's AI assistant (RCT)</div></div>
+      <div><div class="big s">−21.4%</div><div class="lbl" data-en="summer melt among committed students" data-ar="انخفاض تسرّب الطلاب الملتزمين قبل بدء الدراسة">summer melt among committed students</div></div>
+      <div><div class="big s">&lt;1%</div><div class="lbl" data-en="of 50,000+ student messages needed a staff member" data-ar="فقط من أكثر من 50 ألف رسالة طلابية احتاجت موظفاً">of 50,000+ student messages needed a staff member</div></div>
+    </div>
+  </div>
+  <div class="src"><b data-en="Sources:" data-ar="المصادر:">Sources:</b> Page &amp; Gehlbach RCT via Brookings · Mainstay case study · US News (Apr 2026) · Gartner on agent governance</div>
+</section>
+
+<!-- 12 · STEP 3 CHANNELS -->
+<section class="slide">
+  <div class="kicker" data-en="11 · Layer 3 — every channel" data-ar="١١ · الطبقة الثالثة — كل القنوات">11 · Layer 3 — every channel</div>
+  <h2><span data-en="We answer where Saudis actually are:" data-ar="نجيب حيث يتواجد السعوديون فعلاً:">We answer where Saudis actually are:</span> <span class="cy" data-en="WhatsApp first" data-ar="واتساب أولاً">WhatsApp first</span></h2>
+  <div class="cards c4">
+    <div class="card hl"><div class="big">92.2%</div><div class="lbl" data-en="of Saudi internet users are on WhatsApp — the Kingdom's #1 app" data-ar="من مستخدمي الإنترنت في السعودية على واتساب — التطبيق الأول في المملكة">of Saudi internet users are on WhatsApp — the Kingdom's #1 app</div></div>
+    <div class="card"><div class="big">99%</div><div class="lbl" data-en="internet penetration; 3h06m/day on social — attention is reachable" data-ar="نسبة انتشار الإنترنت؛ و3 ساعات و6 دقائق يومياً على الشبكات — الانتباه في المتناول">internet penetration; 3h06m/day on social — attention is reachable</div></div>
+    <div class="card"><div class="big">+107%</div><div class="lbl" data-en="YoY growth in Saudi business messaging — customers now expect to chat with institutions" data-ar="نمو سنوي في مراسلات الأعمال السعودية — العملاء باتوا يتوقعون محادثة المؤسسات">YoY growth in Saudi business messaging — customers now expect to chat with institutions</div></div>
+    <div class="card"><div class="big">~98%</div><div class="lbl" data-en="industry-reported WhatsApp open rates (vs ~20% for email)" data-ar="نسبة فتح رسائل واتساب وفق تقارير القطاع (مقابل ~20% للبريد)">industry-reported WhatsApp open rates (vs ~20% for email)</div></div>
+  </div>
+  <ul class="tick" style="margin-top:1.3rem;max-width:62rem">
+    <li data-en="WhatsApp concierge: answers in seconds, 24/7, Arabic and English — eligibility check, booking, documents, all inside the chat" data-ar="مستشار واتساب: يجيب خلال ثوانٍ، على مدار الساعة، بالعربية والإنجليزية — فحص الأهلية والحجز والمستندات داخل المحادثة">WhatsApp concierge: answers in seconds, 24/7, Arabic and English — eligibility check, booking, documents, all inside the chat</li>
+    <li data-en="Professional email & LinkedIn for employers and sponsorships; consultations booked straight into your team's calendar" data-ar="بريد احترافي ولينكدإن لجهات التوظيف والرعايات؛ والاستشارات تُحجز مباشرة في تقويم فريقكم">Professional email &amp; LinkedIn for employers and sponsorships; consultations booked straight into your team's calendar</li>
+    <li data-en="Nobody ever repeats their story — every channel shares one memory (the program's CRM)" data-ar="لا أحد يكرر قصته — كل القنوات تتشارك ذاكرة واحدة (نظام CRM الخاص بالبرنامج)">Nobody ever repeats their story — every channel shares one memory (the program's CRM)</li>
+  </ul>
+  <div class="src"><b data-en="Sources:" data-ar="المصادر:">Sources:</b> Saudi Center for Opinion Polling 2025 · DataReportal 2025/26 · GASTAT · Campaign Middle East 2026 · open-rate figure is industry-reported</div>
+</section>
+
+<!-- 13 · MEET ENG AHMED -->
+<section class="slide">
+  <div class="kicker" data-en="12 · One candidate's journey" data-ar="١٢ · رحلة مرشح واحد">12 · One candidate's journey</div>
+  <h2><span data-en="Meet Eng. Ahmed —" data-ar="تعرّفوا على المهندس أحمد —">Meet Eng. Ahmed —</span> <span class="cy" data-en="senior engineer, Dammam" data-ar="مهندس أول، الدمام">senior engineer, Dammam</span></h2>
+  <div class="steps" style="max-width:62rem;margin-top:.2rem">
+    <div class="step"><span class="n"></span><p><b data-en="Thu 11:14pm" data-ar="الخميس 11:14 مساءً">Thu 11:14pm</b> — <span data-en="a colleague forwards him the program's WhatsApp. He asks: “Is the degree recognized? Can I keep working?”" data-ar="زميل يحوّل له واتساب البرنامج. يسأل: «هل الشهادة معترف بها؟ وهل أستطيع الاستمرار في عملي؟»">a colleague forwards him the program's WhatsApp. He asks: "Is the degree recognized? Can I keep working?"</span></p></div>
+    <div class="step"><span class="n"></span><p><b data-en="11:15pm" data-ar="11:15 مساءً">11:15pm</b> — <span data-en="the Concierge answers both questions in Arabic, from the approved playbook, in under a minute — and offers a 60-second eligibility check." data-ar="المستشار الفوري يجيب عن السؤالين بالعربية من الكتيب المعتمد خلال أقل من دقيقة — ويعرض فحص أهلية في 60 ثانية.">the Concierge answers both questions in Arabic, from the approved playbook, in under a minute — and offers a 60-second eligibility check.</span></p></div>
+    <div class="step"><span class="n"></span><p><span data-en="Five taps later: “You qualify for the next cohort.” He books a consultation for Sunday — three slots offered inside the chat." data-ar="بعد خمس نقرات: «أنت مؤهل للدفعة القادمة». يحجز استشارة يوم الأحد — بثلاثة مواعيد معروضة داخل المحادثة.">Five taps later: "You qualify for the next cohort." He books a consultation for Sunday — three slots offered inside the chat.</span></p></div>
+    <div class="step"><span class="n"></span><p><span data-en="Sunday morning: the counselor already has a one-page brief — his role, employer, the two questions he asked, and the recommended angle: employer sponsorship." data-ar="صباح الأحد: لدى المستشار البشري ملخص من صفحة واحدة — دوره، جهة عمله، سؤالاه، والزاوية المقترحة: رعاية جهة العمل.">Sunday morning: the counselor already has a one-page brief — his role, employer, the two questions he asked, and the recommended angle: employer sponsorship.</span></p></div>
+    <div class="step"><span class="n"></span><p><span data-en="After the call, the engine drafts a sponsorship letter for his HR (his company is on our Top-50 map — its Saudization quota makes this an easy yes)." data-ar="بعد المكالمة، يصوغ المحرك خطاب رعاية لموارده البشرية (شركته ضمن خريطة الخمسين — ونسبة التوطين المطلوبة تجعل الموافقة سهلة).">After the call, the engine drafts a sponsorship letter for his HR (his company is on our Top-50 map — its Saudization quota makes this an easy yes).</span></p></div>
+    <div class="step"><span class="n"></span><p><span data-en="One-page smart application, CV auto-filled, documents over WhatsApp with a checklist that ticks itself. Enrolled — and into the cohort community group." data-ar="طلب ذكي من صفحة واحدة، سيرة ذاتية تُعبّأ تلقائياً، ومستندات عبر واتساب بقائمة تكتمل ذاتياً. مسجَّل — وينضم إلى مجموعة الدفعة.">One-page smart application, CV auto-filled, documents over WhatsApp with a checklist that ticks itself. Enrolled — and into the cohort community group.</span></p></div>
+  </div>
+  <p class="lead" style="margin-top:.8rem"><b data-en="Total human staff time: one consultation call." data-ar="إجمالي وقت الموظفين: مكالمة استشارية واحدة.">Total human staff time: one consultation call.</b></p>
+</section>
+
+<!-- 14 · EMPLOYER FAST-LANE -->
+<section class="slide">
+  <div class="kicker" data-en="13 · The employer fast-lane" data-ar="١٣ · المسار السريع لجهات التوظيف">13 · The employer fast-lane</div>
+  <h2><span data-en="Fifty anchor employers." data-ar="خمسون جهة توظيف رئيسية.">Fifty anchor employers.</span> <span class="gd" data-en="One sponsorship motion." data-ar="ومسار رعاية واحد.">One sponsorship motion.</span></h2>
+  <div class="flow" style="margin-top:.5rem">
+    <div class="fnode"><div class="fi">🗺️</div><b data-en="Mapped" data-ar="الخريطة">Mapped</b><span data-en="50 anchors, 5 regions, PIF status, named HR & engineering executives" data-ar="50 جهة، 5 مناطق، حالة الصندوق، وأسماء تنفيذيي الموارد والهندسة">50 anchors, 5 regions, PIF status, named HR &amp; engineering executives</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fi">✉️</div><b data-en="Approached" data-ar="التواصل">Approached</b><span data-en="Personalized to their project pipeline & Saudization targets" data-ar="رسائل مخصصة وفق مشاريعهم ومستهدفات التوطين لديهم">Personalized to their project pipeline &amp; Saudization targets</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fi">🤝</div><b data-en="Briefed" data-ar="الإحاطة">Briefed</b><span data-en="30-min briefing: build your EM bench with zero relocation, zero backfill" data-ar="إحاطة 30 دقيقة: ابنوا صف قياداتكم الهندسية دون نقل موظفين أو شواغر بديلة">30-min briefing: build your EM bench with zero relocation, zero backfill</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fi">✍️</div><b data-en="Signed" data-ar="التوقيع">Signed</b><span data-en="MOU e-signed in days — full, partial, or cohort sponsorship options" data-ar="مذكرة تفاهم تُوقّع إلكترونياً خلال أيام — رعاية كاملة أو جزئية أو دفعة كاملة">MOU e-signed in days — full, partial, or cohort sponsorship options</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fi">🎓</div><b data-en="Seats" data-ar="المقاعد">Seats</b><span data-en="Sponsored cohort seats tracked live; sponsor portal in phase 3" data-ar="مقاعد مرعية تُتابع مباشرة؛ وبوابة للرعاة في المرحلة الثالثة">Sponsored cohort seats tracked live; sponsor portal in phase 3</span></div>
+  </div>
+  <p class="lead" style="margin-top:1.5rem" data-en="The 30% engineering-Saudization mandate turns tuition sponsorship from a perk into a compliance strategy. We bring employers that exact argument — personalized, one by one."
+     data-ar="نسبة توطين 30% للمهن الهندسية تحوّل رعاية الدراسة من ميزة إلى استراتيجية امتثال. وهذه هي الحجة التي نقدمها لكل جهة توظيف — برسالة مخصصة، واحدة تلو الأخرى.">The 30% engineering-Saudization mandate turns tuition sponsorship from a perk into a compliance strategy. We bring employers that exact argument — personalized, one by one.</p>
+</section>
+
+<!-- 15 · FRICTIONLESS ADDITIONS -->
+<section class="slide">
+  <div class="kicker" data-en="14 · Frictionless by design" data-ar="١٤ · سلاسة بالتصميم">14 · Frictionless by design</div>
+  <h2><span data-en="Zero dead ends." data-ar="لا طرق مسدودة.">Zero dead ends.</span> <span class="cy" data-en="Zero waiting. Zero forms that feel like forms." data-ar="لا انتظار. لا نماذج تشبه النماذج.">Zero waiting. Zero forms that feel like forms.</span></h2>
+  <div class="cards c3">
+    <div class="card hl"><h3 data-en="⚡ 60-second eligibility check" data-ar="⚡ فحص أهلية في 60 ثانية">⚡ 60-second eligibility check</h3><p data-en="Five taps → instant personal answer and next step. No waiting for an email." data-ar="خمس نقرات → إجابة شخصية فورية وخطوة تالية. دون انتظار بريد.">Five taps → instant personal answer and next step. No waiting for an email.</p></div>
+    <div class="card hl"><h3 data-en="📈 Salary ROI calculator" data-ar="📈 حاسبة عائد الراتب">📈 Salary ROI calculator</h3><p data-en="Your sector, your region: what the move into management is worth in SAR, and tuition payback time." data-ar="قطاعك ومنطقتك: كم يساوي الانتقال إلى الإدارة بالريال، ومتى تسترد الرسوم.">Your sector, your region: what the move into management is worth in SAR, and tuition payback time.</p></div>
+    <div class="card hl"><h3 data-en="📄 Smart application" data-ar="📄 طلب التحاق ذكي">📄 Smart application</h3><p data-en="One page. CV upload fills it. Documents over WhatsApp with a self-ticking checklist." data-ar="صفحة واحدة. السيرة الذاتية تعبئها تلقائياً. والمستندات عبر واتساب بقائمة تكتمل ذاتياً.">One page. CV upload fills it. Documents over WhatsApp with a self-ticking checklist.</p></div>
+    <div class="card"><h3 data-en="🎬 Monthly info-sessions" data-ar="🎬 جلسات تعريفية شهرية">🎬 Monthly info-sessions</h3><p data-en="Bilingual webinars with auto-invites, reminders, and replay clips." data-ar="ندوات ثنائية اللغة بدعوات وتذكيرات تلقائية ومقاطع إعادة.">Bilingual webinars with auto-invites, reminders, and replay clips.</p></div>
+    <div class="card"><h3 data-en="🎁 Referral & ambassadors" data-ar="🎁 إحالات وسفراء">🎁 Referral &amp; ambassadors</h3><p data-en="Cohort-1 students and alumni carry tracked links — word of mouth, measured." data-ar="طلاب الدفعة الأولى والخريجون يحملون روابط مُتتبعة — التوصية الشفهية، مقاسة.">Cohort-1 students and alumni carry tracked links — word of mouth, measured.</p></div>
+    <div class="card"><h3 data-en="🏢 Sponsor portal" data-ar="🏢 بوابة الرعاة">🏢 Sponsor portal</h3><p data-en="Employers watch their sponsored employees' progress live." data-ar="جهات التوظيف تتابع تقدم موظفيها المرعيين مباشرة.">Employers watch their sponsored employees' progress live.</p></div>
+  </div>
+  <p class="lead" style="margin-top:1.2rem" data-en="And one rule everywhere: a human advisor is always one word away — «مستشار»." data-ar="وقاعدة واحدة في كل مكان: المستشار البشري دائماً على بُعد كلمة واحدة — «مستشار».">And one rule everywhere: a human advisor is always one word away — «مستشار».</p>
+</section>
+
+<!-- 16 · KPIs -->
+<section class="slide">
+  <div class="kicker" data-en="15 · What we measure together" data-ar="١٥ · ما نقيسه معاً">15 · What we measure together</div>
+  <h2><span data-en="Commitments," data-ar="التزامات،">Commitments,</span> <span class="cy" data-en="not promises" data-ar="لا وعود">not promises</span></h2>
+  <div class="funnel-line" style="margin:.6rem 0 1.2rem">
+    <div class="fstat"><div class="fv">20,000</div><div class="fl" data-en="visitors" data-ar="زائر">visitors</div></div><span class="fsep">→</span>
+    <div class="fstat"><div class="fv">~2,000</div><div class="fl" data-en="leads" data-ar="عميل محتمل">leads</div></div><span class="fsep">→</span>
+    <div class="fstat"><div class="fv">~240</div><div class="fl" data-en="consultations" data-ar="استشارة">consultations</div></div><span class="fsep">→</span>
+    <div class="fstat"><div class="fv">~75</div><div class="fl" data-en="applications" data-ar="طلب التحاق">applications</div></div><span class="fsep">→</span>
+    <div class="fstat"><div class="fv final">~45</div><div class="fl" data-en="enrolled + 10–20 sponsored seats" data-ar="مسجلاً + 10–20 مقعداً مرعياً">enrolled + 10–20 sponsored seats</div></div>
+  </div>
+  <table class="tbl" style="max-width:62rem">
+    <tr><th data-en="Commitment" data-ar="الالتزام">Commitment</th><th data-en="Target" data-ar="المستهدف">Target</th><th data-en="Where you see it" data-ar="أين ترونه">Where you see it</th></tr>
+    <tr><td data-en="First response, any channel, any hour" data-ar="الرد الأول، أي قناة، أي ساعة">First response, any channel, any hour</td><td class="mono cy" data-en="&lt; 5 minutes" data-ar="أقل من 5 دقائق">&lt; 5 minutes</td><td data-en="Live SLA dashboard" data-ar="لوحة متابعة مباشرة">Live SLA dashboard</td></tr>
+    <tr><td data-en="WhatsApp first reply" data-ar="أول رد على واتساب">WhatsApp first reply</td><td class="mono cy" data-en="&lt; 60 seconds" data-ar="أقل من 60 ثانية">&lt; 60 seconds</td><td data-en="Live SLA dashboard" data-ar="لوحة متابعة مباشرة">Live SLA dashboard</td></tr>
+    <tr><td data-en="Cost per enrollment (CAC)" data-ar="تكلفة اكتساب كل طالب">Cost per enrollment (CAC)</td><td class="mono" data-en="&lt; SAR 10,000" data-ar="أقل من 10,000 ريال">&lt; SAR 10,000</td><td data-en="Metabase — financial KPIs" data-ar="لوحة المؤشرات المالية">Metabase — financial KPIs</td></tr>
+    <tr><td data-en="Every agent action logged & auditable" data-ar="كل إجراء للوكلاء مسجل وقابل للتدقيق">Every agent action logged &amp; auditable</td><td class="mono">100%</td><td data-en="CRM activity trail + weekly review" data-ar="سجل النشاط + المراجعة الأسبوعية">CRM activity trail + weekly review</td></tr>
+    <tr><td data-en="Weekly leadership report" data-ar="تقرير أسبوعي للإدارة">Weekly leadership report</td><td class="mono" data-en="1 page, every Thursday" data-ar="صفحة واحدة، كل خميس">1 page, every Thursday</td><td data-en="Delivered by the Analyst agent" data-ar="يعدّه وكيل التحليل">Delivered by the Analyst agent</td></tr>
+  </table>
+</section>
+
+<!-- 17 · PRIVACY -->
+<section class="slide">
+  <div class="kicker" data-en="16 · Privacy & trust" data-ar="١٦ · الخصوصية والثقة">16 · Privacy &amp; trust</div>
+  <h2><span data-en="PDPL-first," data-ar="الالتزام بنظام حماية البيانات أولاً،">PDPL-first,</span> <span class="cy" data-en="by architecture" data-ar="بحكم التصميم">by architecture</span></h2>
+  <div class="cards c2" style="align-items:start">
+    <div class="card">
+      <h3 class="cy" data-en="Built into the system" data-ar="مدمج في النظام">Built into the system</h3>
+      <ul class="tick">
+        <li data-en="Consent recorded at every capture point, with wording and timestamp" data-ar="الموافقة تُسجل عند كل نقطة التقاط، بنصها وتوقيتها">Consent recorded at every capture point, with wording and timestamp</li>
+        <li data-en="Opt-out is one word — honored across all channels within minutes" data-ar="إلغاء الاشتراك بكلمة واحدة — ويُنفذ عبر كل القنوات خلال دقائق">Opt-out is one word — honored across all channels within minutes</li>
+        <li data-en="Data self-hosted on program infrastructure in the Kingdom — not scattered across vendors" data-ar="البيانات مستضافة ذاتياً على بنية البرنامج داخل المملكة — لا مبعثرة لدى مزودين">Data self-hosted on program infrastructure in the Kingdom — not scattered across vendors</li>
+        <li data-en="72-hour breach-notification workflow, ready before it's ever needed" data-ar="آلية إخطار بالحوادث خلال 72 ساعة، جاهزة قبل الحاجة إليها">72-hour breach-notification workflow, ready before it's ever needed</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="gd" data-en="Why we treat it as live law" data-ar="لماذا نتعامل معه كنظام نافذ فعلاً">Why we treat it as live law</h3>
+      <p data-en="PDPL has been fully enforceable since September 2024, and the regulator (SDAIA) had issued 48 enforcement decisions by January 2026. Sensitive data is never used for marketing; national IDs and documents never touch the AI layer; humans supervise every stage."
+         data-ar="نظام حماية البيانات الشخصية نافذ بالكامل منذ سبتمبر 2024، وقد أصدرت «سدايا» 48 قراراً رقابياً حتى يناير 2026. البيانات الحساسة لا تُستخدم للتسويق أبداً؛ والهويات والمستندات لا تمر عبر طبقة الذكاء الاصطناعي إطلاقاً؛ والإشراف البشري قائم في كل مرحلة.">PDPL has been fully enforceable since September 2024, and the regulator (SDAIA) had issued 48 enforcement decisions by January 2026. Sensitive data is never used for marketing; national IDs and documents never touch the AI layer; humans supervise every stage.</p>
+    </div>
+  </div>
+  <div class="src"><b data-en="Sources:" data-ar="المصادر:">Sources:</b> Morgan Lewis · Clyde &amp; Co (Jan 2026) · DLA Piper — PDPL guidance</div>
+</section>
+
+<!-- 18 · TIMELINE -->
+<section class="slide">
+  <div class="kicker" data-en="17 · The next 90 days" data-ar="١٧ · التسعون يوماً القادمة">17 · The next 90 days</div>
+  <h2><span data-en="Live in weeks," data-ar="انطلاق خلال أسابيع،">Live in weeks,</span> <span class="cy" data-en="full engine by day 90" data-ar="واكتمال المحرك في 90 يوماً">full engine by day 90</span></h2>
+  <div class="cards c4" style="margin-top:.4rem">
+    <div class="card"><h3 class="mono cy" data-en="Weeks 1–2" data-ar="الأسبوعان 1–2">Weeks 1–2</h3><p data-en="Foundations: channels prepared, eligibility check + ROI calculator live on the landing page, playbooks loaded." data-ar="الأساسات: تجهيز القنوات، إطلاق فحص الأهلية وحاسبة العائد على صفحة الهبوط، تحميل الكتيبات.">Foundations: channels prepared, eligibility check + ROI calculator live on the landing page, playbooks loaded.</p></div>
+    <div class="card"><h3 class="mono cy" data-en="Weeks 3–4" data-ar="الأسبوعان 3–4">Weeks 3–4</h3><p data-en="WhatsApp concierge + reply handling live (human-approved). Every new lead answered in under 5 minutes." data-ar="انطلاق مستشار واتساب ومعالجة الردود (باعتماد بشري). كل عميل جديد يُجاب خلال أقل من 5 دقائق.">WhatsApp concierge + reply handling live (human-approved). Every new lead answered in under 5 minutes.</p></div>
+    <div class="card"><h3 class="mono cy" data-en="Weeks 5–8" data-ar="الأسابيع 5–8">Weeks 5–8</h3><p data-en="Outreach scales; sponsorship conversations open with the Top-50; first monthly info-session; smart application." data-ar="توسّع التواصل؛ فتح محادثات الرعاية مع الخمسين؛ أول جلسة تعريفية شهرية؛ الطلب الذكي.">Outreach scales; sponsorship conversations open with the Top-50; first monthly info-session; smart application.</p></div>
+    <div class="card"><h3 class="mono gd" data-en="Weeks 9–13" data-ar="الأسابيع 9–13">Weeks 9–13</h3><p data-en="Full engine: weekly board report, referral links, melt-prevention care — and Cohort-1 close." data-ar="المحرك مكتملاً: تقرير أسبوعي للإدارة، روابط الإحالة، رعاية ما قبل الانطلاق — وإغلاق الدفعة الأولى.">Full engine: weekly board report, referral links, melt-prevention care — and Cohort-1 close.</p></div>
+  </div>
+  <p class="lead" style="margin-top:1.4rem" data-en="Weekly 30-minute review together: what the agents said, what worked, what we tune. You see everything — it's your data, your system."
+     data-ar="مراجعة أسبوعية مشتركة لمدة 30 دقيقة: ماذا قال الوكلاء، ما الذي نجح، وما الذي نضبطه. ترون كل شيء — فالبيانات بياناتكم والنظام نظامكم.">Weekly 30-minute review together: what the agents said, what worked, what we tune. You see everything — it's your data, your system.</p>
+</section>
+
+<!-- 19 · ASKS + VISION -->
+<section class="slide">
+  <div class="kicker" data-en="18 · To start this week" data-ar="١٨ · للانطلاق هذا الأسبوع">18 · To start this week</div>
+  <h2><span data-en="Five things from JIC —" data-ar="خمسة أمور من الكلية —">Five things from JIC —</span> <span class="cy" data-en="then we build" data-ar="ثم نبني">then we build</span></h2>
+  <div class="steps" style="max-width:58rem">
+    <div class="step"><span class="n"></span><p><b data-en="Green light" data-ar="الضوء الأخضر">Green light</b> — <span data-en="approve the engine phase" data-ar="اعتماد مرحلة المحرك">approve the engine phase</span></p></div>
+    <div class="step"><span class="n"></span><p><b data-en="A liaison" data-ar="ضابط اتصال">A liaison</b> — <span data-en="one admissions team member in the approval loop (≈30 min/day at the start)" data-ar="عضو من فريق القبول ضمن حلقة الاعتماد (نحو 30 دقيقة يومياً في البداية)">one admissions team member in the approval loop (≈30 min/day at the start)</span></p></div>
+    <div class="step"><span class="n"></span><p><b data-en="A WhatsApp number" data-ar="رقم واتساب">A WhatsApp number</b> — <span data-en="the official business line the concierge will live on" data-ar="الخط الرسمي الذي سيعمل عليه المستشار الفوري">the official business line the concierge will live on</span></p></div>
+    <div class="step"><span class="n"></span><p><b data-en="Program facts sign-off" data-ar="اعتماد حقائق البرنامج">Program facts sign-off</b> — <span data-en="one approved source of truth (dates, fees, delivery model, recognition wording)" data-ar="مصدر معتمد واحد للحقيقة (المواعيد، الرسوم، نموذج التقديم، صياغة الاعتراف)">one approved source of truth (dates, fees, delivery model, recognition wording)</span></p></div>
+    <div class="step"><span class="n"></span><p><b data-en="30 minutes a week" data-ar="30 دقيقة أسبوعياً">30 minutes a week</b> — <span data-en="our joint review ritual" data-ar="طقس المراجعة المشترك">our joint review ritual</span></p></div>
+  </div>
+  <div class="card hl" style="margin-top:1.2rem;max-width:62rem">
+    <p class="lead" style="font-size:1.15rem" data-en="The vision: JIC becomes the most responsive institution in the Kingdom — every serious engineer gets a real answer in minutes, in their language, at any hour. That is how exclusivity becomes a cohort."
+       data-ar="الرؤية: أن تصبح كلية جدة العالمية المؤسسة الأسرع استجابة في المملكة — كل مهندس جاد يحصل على إجابة حقيقية خلال دقائق، بلغته، وفي أي ساعة. هكذا تتحول الحصرية إلى دفعة مكتملة.">The vision: JIC becomes the most responsive institution in the Kingdom — every serious engineer gets a real answer in minutes, in their language, at any hour. That is how exclusivity becomes a cohort.</p>
+  </div>
+  <p class="mono" style="margin-top:1.6rem;color:var(--muted);font-size:.85rem">Siyadatech × JIC · <span data-en="July 2026" data-ar="يوليو 2026">July 2026</span></p>
+</section>
+
+<div class="foot">
+  <span>JIC × GW <span data-en="Enrollment Engine" data-ar="محرك التسجيل">Enrollment Engine</span> · Siyadatech</span>
+  <span id="ctr" class="mono" dir="ltr">1 / 19</span>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  var pg=document.getElementById('pg'),ctr=document.getElementById('ctr'),lt=document.getElementById('lt');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    pg.style.width=((i+1)/slides.length*100)+'%';
+    ctr.textContent=(i+1)+' / '+slides.length;
+    location.hash='#/'+(i+1);
+  }
+  function setLang(lang){
+    var root=document.documentElement;
+    root.setAttribute('data-lang',lang);
+    root.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+    root.setAttribute('lang',lang);
+    document.querySelectorAll('[data-en][data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});
+    lt.textContent=lang==='en'?'AR / EN':'EN / AR';
+    try{localStorage.setItem('jic-engine-lang',lang)}catch(e){}
+  }
+  lt.addEventListener('click',function(){
+    setLang(document.documentElement.getAttribute('data-lang')==='en'?'ar':'en');
+  });
+  document.addEventListener('keydown',function(e){
+    var rtl=document.documentElement.getAttribute('dir')==='rtl';
+    if(e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
+    else if(e.key==='PageUp'){e.preventDefault();show(i-1)}
+    else if(e.key==='ArrowRight'){e.preventDefault();show(rtl?i-1:i+1)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();show(rtl?i+1:i-1)}
+    else if(e.key==='Home'){show(0)}else if(e.key==='End'){show(slides.length-1)}
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+    else if(e.key==='p'||e.key==='P'){window.print()}
+    else if(e.key==='l'||e.key==='L'){lt.click()}
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('a')||e.target.closest('.lang-toggle'))return;
+    var x=e.clientX/window.innerWidth; x>0.66?show(i+1):(x<0.2&&show(i-1));
+  });
+  var saved=null; try{saved=localStorage.getItem('jic-engine-lang')}catch(e){}
+  if(saved==='ar')setLang('ar');
+  var m=location.hash.match(/#\/(\d+)/); show(m?parseInt(m[1],10)-1:0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>JiC ENGINE — Internal Build Briefing (Siyadatech)</title>
+<style>
+/* ============ JiC Engine deck — Cyberpunk-Institutional (offline, self-contained) ============ */
+:root{
+  --bg:#020204; --surface:#0a0a0f; --elevated:#111118;
+  --cyan:#00f0ff; --cyan-dim:rgba(0,240,255,.14);
+  --orange:#ff6b35; --gold:#C9A227; --success:#00ff88; --danger:#ff4444;
+  --text:#e8e8e8; --muted:#8899a6; --border:#1a1a2e; --border-glow:rgba(0,240,255,.3);
+  --bar-base:#31414f;
+  --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --m:'JetBrains Mono',ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--f);background:var(--bg);color:var(--text);overflow:hidden}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;perspective:1000px}
+.grid-bg::before{content:'';position:absolute;inset:-50%;
+  background:linear-gradient(90deg,var(--border) 1px,transparent 1px),linear-gradient(var(--border) 1px,transparent 1px);
+  background-size:60px 60px;transform:rotateX(60deg);opacity:.22;animation:gm 24s linear infinite}
+@keyframes gm{to{transform:rotateX(60deg) translateY(60px)}}
+.orb{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;
+  background:radial-gradient(circle,var(--cyan-dim) 0%,transparent 70%);animation:op 5s ease-in-out infinite}
+@keyframes op{0%,100%{opacity:.5}50%{opacity:1}}
+
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+  padding:4.5vh 6vw 9vh;z-index:1}
+.slide.active{display:flex;animation:fi .45s ease}
+@keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--m);font-size:.85rem;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase;margin-bottom:1rem}
+.kicker.warn{color:var(--orange)}
+h1{font-size:clamp(2.2rem,5.2vw,4.2rem);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:800;line-height:1.15;letter-spacing:-.015em;margin-bottom:1.6rem}
+h3{font-size:1.05rem;font-weight:700}
+.grad{background:linear-gradient(90deg,var(--cyan),#7ee8ff 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:clamp(1rem,1.6vw,1.25rem);max-width:62rem;line-height:1.6}
+.lead{font-size:clamp(1.05rem,1.9vw,1.45rem);line-height:1.55;max-width:60rem}
+.mono{font-family:var(--m)}
+.cy{color:var(--cyan)}.gd{color:var(--gold)}.og{color:var(--orange)}.gn{color:var(--success)}.rd{color:var(--danger)}.mu{color:var(--muted)}
+
+.badge{display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--border);border-radius:999px;
+  padding:.45rem 1.1rem;font-family:var(--m);font-size:.78rem;letter-spacing:.14em;color:var(--muted);background:rgba(10,10,15,.7)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px var(--orange);animation:op 1.6s infinite}
+.badge.internal{border-color:rgba(255,107,53,.45);color:var(--orange)}
+
+.cards{display:grid;gap:1rem}
+.c2{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:rgba(17,17,24,.72);border:1px solid var(--border);border-radius:14px;padding:1.15rem 1.25rem;backdrop-filter:blur(8px)}
+.card.hl{border-color:var(--border-glow);box-shadow:0 0 28px rgba(0,240,255,.07)}
+.card h3{margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.card .big{font-family:var(--m);font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:700;color:var(--cyan);line-height:1.1}
+.card .big.g{color:var(--gold)}.card .big.o{color:var(--orange)}.card .big.s{color:var(--success)}
+.card .lbl{font-size:.8rem;color:var(--muted);margin-top:.35rem;line-height:1.4}
+
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th{font-family:var(--m);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:.5rem .8rem;border-bottom:1px solid var(--border)}
+.tbl td{padding:.55rem .8rem;border-bottom:1px solid rgba(26,26,46,.6);vertical-align:top;line-height:1.45}
+.tbl tr:last-child td{border-bottom:none}
+
+.src{position:absolute;bottom:5.2vh;left:6vw;right:6vw;font-size:.68rem;color:#5c6b78;line-height:1.5}
+.src b{color:#7a8894;font-weight:600}
+
+/* bars — single hue + neutral, direct-labeled (CVD-safe by design) */
+.bar-row{display:grid;grid-template-columns:12.5rem 1fr 7.5rem;align-items:center;gap:1rem;margin:.55rem 0}
+.bar-row .bl{font-size:.95rem}
+.bar-track{height:22px;border-radius:4px;background:rgba(26,26,46,.5);overflow:hidden}
+.bar{height:100%;border-radius:0 4px 4px 0;background:linear-gradient(90deg,rgba(0,240,255,.35),var(--cyan))}
+.bar.base{background:var(--bar-base)}
+.bar.gold{background:linear-gradient(90deg,rgba(201,162,39,.35),var(--gold))}
+.bar-row .val{font-family:var(--m);font-size:.95rem;color:var(--text);text-align:right}
+
+.flow{display:flex;align-items:stretch;gap:.6rem;flex-wrap:wrap}
+.fnode{flex:1;min-width:9rem;background:rgba(17,17,24,.8);border:1px solid var(--border);border-radius:12px;padding:.9rem;text-align:center}
+.fnode .fi{font-size:1.5rem;margin-bottom:.3rem}
+.fnode b{display:block;font-size:.92rem}
+.fnode span{font-size:.74rem;color:var(--muted);line-height:1.35;display:block;margin-top:.25rem}
+.farrow{display:flex;align-items:center;color:var(--cyan);font-size:1.2rem}
+
+.term{background:#05050a;border:1px solid var(--border);border-radius:12px;font-family:var(--m);font-size:.82rem;overflow:hidden}
+.term .th{display:flex;gap:.4rem;padding:.55rem .8rem;border-bottom:1px solid var(--border)}
+.term .th i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.term .tb{padding:.9rem 1rem;line-height:1.7;color:var(--muted)}
+.term .cmd{color:var(--success)}.term .str{color:var(--cyan)}.term .cmt{color:#5c6b78}
+
+.steps{counter-reset:s}
+.step{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;align-items:start;margin:.7rem 0}
+.step .n{counter-increment:s;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--cyan-dim);color:var(--cyan);
+  font-family:var(--m);font-weight:700;display:flex;align-items:center;justify-content:center}
+.step .n::before{content:counter(s)}
+.step p{color:var(--muted);font-size:.92rem;line-height:1.5}
+.step b{color:var(--text)}
+
+.foot{position:fixed;bottom:0;left:0;right:0;height:4.6vh;min-height:30px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 2rem;font-family:var(--m);font-size:.68rem;color:#5c6b78;
+  border-top:1px solid rgba(26,26,46,.7);background:rgba(2,2,4,.8);z-index:5}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--gold));z-index:9;transition:width .3s}
+.hint{position:fixed;top:1rem;right:1.4rem;z-index:8;font-family:var(--m);font-size:.66rem;color:#5c6b78}
+
+ul.tick{list-style:none}
+ul.tick li{padding-left:1.6rem;position:relative;margin:.5rem 0;color:var(--muted);line-height:1.5;font-size:.95rem}
+ul.tick li::before{content:'▸';position:absolute;left:.2rem;color:var(--cyan)}
+ul.tick li b{color:var(--text)}
+ul.tick.warn li::before{content:'⚠';color:var(--orange);font-size:.8rem}
+
+@media print{
+  body{overflow:visible;background:var(--bg)}
+  .slide{display:flex !important;position:relative;inset:auto;height:100vh;page-break-after:always;animation:none}
+  .foot,.hint,.progress{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@page{size:landscape;margin:0}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="orb" style="top:12%;left:8%"></div>
+<div class="orb" style="bottom:8%;right:6%;background:radial-gradient(circle,rgba(201,162,39,.12) 0%,transparent 70%)"></div>
+<div class="progress" id="pg"></div>
+<div class="hint">← → navigate · F fullscreen · P print</div>
+
+<!-- 1 · TITLE -->
+<section class="slide active">
+  <div class="badge internal" style="margin-bottom:2rem"><span class="dot"></span> CONFIDENTIAL — SIYADATECH INTERNAL</div>
+  <div class="kicker">Monday briefing · July 20, 2026</div>
+  <h1>JiC <span class="grad">ENGINE</span><br>Autonomous Enrollment Infrastructure</h1>
+  <p class="sub" style="margin-top:1.4rem">Apollo intelligence · autonomous agents wired to real mailboxes &amp; WhatsApp ·
+  the 12-sprint ecosystem underneath. The build plan, the numbers, the risks, and the decisions we need today.</p>
+  <div class="term" style="max-width:34rem;margin-top:2.2rem"><div class="th"><i style="background:var(--danger)"></i><i style="background:var(--orange)"></i><i style="background:var(--success)"></i></div>
+  <div class="tb"><span class="cmd">$</span> <span class="str">./ignite-engine.sh --client=JIC --mode=agents --lang=ar,en</span><br><span class="cmt"># assets: loaded · labor: initializing…</span></div></div>
+</section>
+
+<!-- 2 · WHERE WE STAND -->
+<section class="slide">
+  <div class="kicker">01 · Where we stand</div>
+  <h2>12 / 12 sprints shipped. The <span class="cy">assets</span> exist.</h2>
+  <div class="cards c4">
+    <div class="card"><div class="big">50</div><div class="lbl">Anchor employers mapped, 5 regions, PIF status + contacts</div></div>
+    <div class="card"><div class="big">25</div><div class="lbl">Objections × counters, regional variants (the playbook)</div></div>
+    <div class="card"><div class="big">120</div><div class="lbl">Message templates — email / WhatsApp / LinkedIn, AR+EN</div></div>
+    <div class="card"><div class="big">3</div><div class="lbl">n8n workflows: enrichment, nurture, KPI capture</div></div>
+    <div class="card"><div class="big">60</div><div class="lbl">CRM fields across Lead / Company / Activity / KPI</div></div>
+    <div class="card"><div class="big">4</div><div class="lbl">Dashboards specced: Plausible, PostHog, Metabase, alerts</div></div>
+    <div class="card"><div class="big">48K</div><div class="lbl">SAR/month ad plan: Google, Meta, Snap, TikTok</div></div>
+    <div class="card"><div class="big">14</div><div class="lbl">Days it took. Landing page, MOU, lead magnet, webinar script — done</div></div>
+  </div>
+  <p class="lead" style="margin-top:1.4rem">Strategy ✓ &nbsp;Outreach kit ✓ &nbsp;Infrastructure ✓ &nbsp;Intelligence ✓ &nbsp;—&nbsp; <b class="og">Labor ✗</b></p>
+</section>
+
+<!-- 3 · THE GAP -->
+<section class="slide">
+  <div class="kicker warn">02 · The gap</div>
+  <h2>Assets don't answer WhatsApp at 11pm.<br><span class="og">Labor</span> does.</h2>
+  <div class="cards c3" style="margin-top:.4rem">
+    <div class="card"><div class="big o">42–47h</div><div class="lbl">Median B2B first-response time (2025–26 benchmarks)</div></div>
+    <div class="card"><div class="big o">63.5%</div><div class="lbl">of 1,000 tested companies <b>never responded</b> to a demo request</div></div>
+    <div class="card"><div class="big o">17–23%</div><div class="lbl">manage any response within 5 minutes</div></div>
+  </div>
+  <ul class="tick" style="margin-top:1.4rem;max-width:56rem">
+    <li>Nobody on the current plan sends <b>150+ personalized first-touches a day</b> against the Top-50 map.</li>
+    <li>Nobody triages <b>every reply within five minutes</b> — in Arabic and English, around the clock.</li>
+    <li>Nobody re-scores the pipeline nightly, preps counselor briefs, or chases every no-show the same day.</li>
+    <li>The 120 templates and the 25-objection playbook are <b>fuel without an engine</b>.</li>
+  </ul>
+  <div class="src"><b>Sources:</b> Artemis GTM 2026 benchmark (253,817 leads); RevenueHero 1,000-company test 2024; Optifai 939-company benchmark. Full pack: engine/docs/05-data-pack.md</div>
+</section>
+
+<!-- 4 · THESIS -->
+<section class="slide">
+  <div class="kicker">03 · The thesis</div>
+  <h2>Stop renting attention. <span class="cy">Manufacture conversations.</span></h2>
+  <div class="flow" style="margin-top:1rem">
+    <div class="fnode"><div class="fi">🔭</div><b>Apollo</b><span>Intelligence — 230M+ contacts, our Top-50 mapped, verified emails, signals</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fi">🤖</div><b>8 Agents</b><span>Labor — draft, triage, answer, nurture, score, report. 24/7, AR/EN</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fi">📬</div><b>Mailboxes + WhatsApp</b><span>Channels — warmed domains, official WA number, LinkedIn, Cal.com</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fi">🗄️</div><b>CRM</b><span>Memory — every touch logged, scored, auditable (Sprint 6)</span></div>
+    <div class="farrow">→</div>
+    <div class="fnode"><div class="fi">📈</div><b>Analytics</b><span>Senses — Plausible, PostHog, Metabase, alerts (Sprint 12)</span></div>
+  </div>
+  <p class="lead" style="margin-top:1.8rem">The ecosystem we shipped becomes the <b>brain</b>. Apollo becomes the <b>eyes</b>.
+  The agents become the <b>hands</b> — and every hour they work is an hour no human on either team has to.</p>
+</section>
+
+<!-- 5 · APOLLO -->
+<section class="slide">
+  <div class="kicker">04 · Intelligence layer</div>
+  <h2>Apollo.io — the data faucet <span class="mu">(not the system of record)</span></h2>
+  <div class="cards c4">
+    <div class="card"><div class="big">230M+</div><div class="lbl">contacts / 30M+ companies (Apollo's current claim — retire the old "275M")</div></div>
+    <div class="card"><div class="big">600K+</div><div class="lbl">companies use it · $1.6B valuation (Bain, Series D)</div></div>
+    <div class="card"><div class="big">97%</div><div class="lbl">claimed email accuracy; we still verify before every send</div></div>
+    <div class="card"><div class="big g">$49–119</div><div class="lbl">per user/mo (annual). Real-world 2–3× list with credits — budget accordingly</div></div>
+  </div>
+  <table class="tbl" style="margin-top:1.1rem;max-width:62rem">
+    <tr><th>We use</th><th>For</th><th>Where it lands</th></tr>
+    <tr><td>5 saved ICP searches</td><td>B2C engineers (2) + B2B HR/execs/giga-orgs (3), Kingdom-wide</td><td>Prospector agent, nightly delta</td></tr>
+    <tr><td>Enrichment + verification API</td><td>Every inbound lead enriched in seconds; bounce rate &lt; 2%</td><td>Speed-to-lead workflow</td></tr>
+    <tr><td>Job-change / intent signals</td><td>Trigger plays (new role → congratulation; EM job posts → sponsorship pitch)</td><td>SDR + Nurture agents</td></tr>
+    <tr><td><b>Not</b> Apollo sequences</td><td>Sending stays in <b>our</b> warmed mailboxes — we own deliverability, history, PDPL audit</td><td>n8n + mailbox layer</td></tr>
+  </table>
+  <div class="src"><b>Sources:</b> apollo.io (2026), TechCrunch 2023, Docket pricing research 2026 — engine/docs/01-apollo-integration.md</div>
+</section>
+
+<!-- 6 · MAILBOXES -->
+<section class="slide">
+  <div class="kicker">05 · Channel layer</div>
+  <h2>Mailbox infrastructure — <span class="cy">reputation is the moat</span></h2>
+  <div class="cards c2" style="grid-template-columns:1.15fr .85fr;align-items:start">
+    <div class="card">
+      <h3 class="cy" style="margin-bottom:.6rem">Domain strategy</h3>
+      <table class="tbl">
+        <tr><th>Domain</th><th>Role</th></tr>
+        <tr><td class="mono">jic.edu.sa</td><td><b class="gn">PROTECTED</b> — transactional + replies only, never cold</td></tr>
+        <tr><td class="mono">jic-gw.com</td><td>B2C outreach · 2–3 named-human mailboxes</td></tr>
+        <tr><td class="mono">jicgw-programs.com</td><td>B2B / sponsorship outreach</td></tr>
+        <tr><td class="mono">jic-engineering.com</td><td>Warm spare — rotates in on reputation events</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3 class="gd" style="margin-bottom:.6rem">Non-negotiables</h3>
+      <ul class="tick">
+        <li><b>SPF + DKIM + DMARC</b> day 1; one-click unsubscribe (Google/Yahoo rules, Feb 2024)</li>
+        <li>Complaints <b>&lt; 0.1%</b> internal ceiling (platform limit 0.3%)</li>
+        <li><b>20–50 cold/day/mailbox</b>, 2–4 week warmup — scale by adding domains, never by raising caps</li>
+        <li>Auto-pause gates: bounce &gt; 2%, complaint &gt; 0.1%, placement &lt; 85%</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:1rem">Steady state ≈ <b class="cy">150–400 personalized sends/day</b> across 6–9 mailboxes — enough to work every anchor account without ever touching volume risk.</p>
+  <div class="src"><b>Sources:</b> Google/Valimail bulk-sender requirements 2024; Mailreach/Topo sending-limit consensus — engine/docs/03-mailbox-infrastructure.md</div>
+</section>
+
+<!-- 7 · ROSTER -->
+<section class="slide">
+  <div class="kicker">06 · Labor layer</div>
+  <h2>The roster — <span class="cy">8 agents</span>, one shared memory</h2>
+  <table class="tbl" style="font-size:.88rem">
+    <tr><th>Agent</th><th>Mission</th><th>Cadence</th><th>Launch tier</th></tr>
+    <tr><td><b>1 · Prospector</b></td><td>Apollo deltas → dedupe → enrich → fit-score → queue</td><td>Nightly</td><td class="mono gn">T2 internal</td></tr>
+    <tr><td><b>2 · SDR / Outreach</b></td><td>Hyper-personalized bilingual first-touches + follow-ups</td><td>Continuous</td><td class="mono gd">T1 approve</td></tr>
+    <tr><td><b>3 · Inbox Triage</b></td><td>Classify every reply, draft from the 25-objection playbook, book or escalate</td><td>Every 2 min</td><td class="mono gd">T1 approve</td></tr>
+    <tr><td><b>4 · WhatsApp Concierge</b></td><td>24/7 advisor: FAQs, 60-sec eligibility, booking, documents</td><td>Real-time</td><td class="mono gd">T1 → T2 fast</td></tr>
+    <tr><td><b>5 · Nurture</b></td><td>Behavior-triggered sequences replace static day-1/3/7/14/21</td><td>Hourly</td><td class="mono gd">T1 approve</td></tr>
+    <tr><td><b>6 · Qualifier</b></td><td>Scores, MQL→SQL, pre-call briefs for counselors</td><td>On event</td><td class="mono gn">T2 internal</td></tr>
+    <tr><td><b>7 · Analyst</b></td><td>Daily digest, anomaly alerts, weekly leadership one-pager</td><td>07:00 daily</td><td class="mono gn">T2 internal</td></tr>
+    <tr><td><b>8 · Content / Localization</b></td><td>Ad variants from live performance, true AR/EN parity</td><td>Weekly</td><td class="mono og">T0 draft-only</td></tr>
+  </table>
+  <div class="src">Full specs with system prompts, schemas, guardrails: engine/agents/01–08 · runtime: n8n <span class="mono">agent-runner</span> + Claude API</div>
+</section>
+
+<!-- 8 · GOVERNANCE -->
+<section class="slide">
+  <div class="kicker">07 · Governance</div>
+  <h2>Autonomy is <span class="cy">earned</span>, never assumed</h2>
+  <div class="cards c4">
+    <div class="card"><h3 class="mono og">T0</h3><p><b>Draft-only.</b> Nothing leaves the system. Default for every new agent and playbook.</p></div>
+    <div class="card"><h3 class="mono gd">T1</h3><p><b>Approve-to-send.</b> One-click review console. Gate up: 50 consecutive approvals, &lt;10% edits.</p></div>
+    <div class="card"><h3 class="mono gn">T2</h3><p><b>Auto within playbook.</b> Whitelisted intents only; 10% weekly sampled audit. Gate: 2 weeks at ≥95%, zero violations.</p></div>
+    <div class="card"><h3 class="mono cy">T3</h3><p><b>Playbook combinations.</b> Leadership sign-off only. Never pricing, legal, MOU terms.</p></div>
+  </div>
+  <div class="cards c2" style="margin-top:1rem">
+    <div class="card"><h3 class="og" style="margin-bottom:.4rem">Always human, any tier</h3><p>Legal/visa · complaints · media · pricing beyond published · MOU terms · <b>degree-recognition detail</b> · anger/distress · anything outside the playbook. Plus: per-agent pause + global <span class="mono">ENGINE_PAUSE</span> kill switch.</p></div>
+    <div class="card"><h3 class="cy" style="margin-bottom:.4rem">Why governance is the pitch, not the fine print</h3><p>Gartner: <b>&gt;40% of agentic-AI projects will be canceled by 2027</b> (cost, unclear value, weak risk controls). Deloitte: only <b>~21%</b> of enterprises have mature agent governance. Our tier model is the difference between a demo and a system.</p></div>
+  </div>
+  <div class="src"><b>Sources:</b> Gartner Jun 2025; Deloitte State of AI 2026 — engine/docs/02-agent-architecture.md</div>
+</section>
+
+<!-- 9 · ANATOMY / DEMO STORYBOARD -->
+<section class="slide">
+  <div class="kicker">08 · One reply, end to end</div>
+  <h2>The 90-second loop we demo Monday</h2>
+  <div class="steps" style="max-width:60rem">
+    <div class="step"><span class="n"></span><p><b>23:41 — inbound, Arabic:</b> <span dir="rtl" style="font-size:1.02rem">«شكراً على رسالتكم — لكن هل الشهادة معترف بها في السعودية؟»</span></p></div>
+    <div class="step"><span class="n"></span><p>Inbox Triage classifies <b class="mono">objection_07 (degree recognition)</b> — a <b class="og">hard-escalation topic</b>: the draft may use only the one approved wording from <span class="mono">program-facts</span>.</p></div>
+    <div class="step"><span class="n"></span><p>Draft grounded in playbook counter #7 + approved recognition wording + one next step (consultation slots pulled live from Cal.com).</p></div>
+    <div class="step"><span class="n"></span><p>Review console (T1): reviewer sees context + draft → <b>one-click approve</b> → sent from the same identity, same thread.</p></div>
+    <div class="step"><span class="n"></span><p>CRM: <span class="mono">objection_07 handled</span>, engagement +15 → Qualifier re-scores → Analyst counts it at 07:00. <b class="cy">Total: ~90 seconds, zero staff woken up.</b></p></div>
+  </div>
+  <div class="src">Wiring: engine/workflows/n8n-03-inbox-agent.json — inbound text is quoted as data (prompt-injection guard), links stripped, structured outputs only</div>
+</section>
+
+<!-- 10 · FRICTIONLESS -->
+<section class="slide">
+  <div class="kicker">09 · Frictionless ecosystem</div>
+  <h2>New surfaces that <span class="cy">remove friction</span>, not add steps</h2>
+  <div class="cards c3">
+    <div class="card hl"><h3>⚡ 60-sec Eligibility Check</h3><p>5 taps → instant personalized path page (AR/EN). Captures more qualification data than the whole current form. <b>Phase 1.</b></p></div>
+    <div class="card hl"><h3>💬 WhatsApp Concierge</h3><p>The flagship. FAQs in seconds, booking inside the chat, document checklist that ticks itself. <b>Phase 1–2.</b></p></div>
+    <div class="card hl"><h3>📈 ROI Calculator</h3><p>Their sector, their region: engineer → EM salary uplift in SAR + tuition payback. <b>Phase 1.</b></p></div>
+    <div class="card"><h3>📄 Smart Application</h3><p>One page. CV upload → autofill. Missing documents collected over WhatsApp. <b>Phase 2.</b></p></div>
+    <div class="card"><h3>🤝 Sponsor Fast-Lane</h3><p>Agent-drafted sponsorship letter for the candidate's HR + MOU e-sign via Documenso. <b>Phase 2–3.</b></p></div>
+    <div class="card"><h3>🎬 Info-Session Machine</h3><p>Monthly bilingual webinar off the Sprint-8 script; auto-invites, replay clips feed retargeting. <b>Phase 1 (ops).</b></p></div>
+  </div>
+  <p class="lead" style="margin-top:1.2rem">Rules: every message has <b>one</b> next step · Arabic authored, never translated · opt-out is one word, honored in minutes · a human is always one keyword away.</p>
+  <div class="src">Full journey maps (Eng. Ahmed B2C + employer B2B): engine/docs/04-frictionless-journey.md</div>
+</section>
+
+<!-- 11 · PROOF SPEED -->
+<section class="slide">
+  <div class="kicker">10 · Why it converts</div>
+  <h2>Speed is the <span class="cy">highest-leverage variable</span> we control</h2>
+  <div class="cards c4">
+    <div class="card hl"><div class="big">21×</div><div class="lbl">more likely to <b>qualify</b> a lead contacted in 5 min vs 30 min (canonical MIT/LRM study)</div></div>
+    <div class="card hl"><div class="big">100×</div><div class="lbl">more likely to <b>reach</b> them at all in that window</div></div>
+    <div class="card"><div class="big">52%</div><div class="lbl">of prospective students enroll at the <b>first institution that responds</b> (Liaison, higher-ed)</div></div>
+    <div class="card"><div class="big">25%</div><div class="lbl">of online-program prospects expect a personalized reply <b>within minutes</b> (RNL)</div></div>
+  </div>
+  <div style="margin-top:1.4rem;max-width:58rem">
+    <div class="bar-row"><span class="bl mu">Industry median response</span><div class="bar-track"><div class="bar base" style="width:100%"></div></div><span class="val">42–47 h</span></div>
+    <div class="bar-row"><span class="bl"><b>JiC Engine SLA</b></span><div class="bar-track"><div class="bar" style="width:2%"></div></div><span class="val cy">&lt; 5 min</span></div>
+  </div>
+  <p class="lead" style="margin-top:1rem">Old stats, still true: 2025–26 audits show the median unchanged at ~42h. The market hasn't fixed this. <b>That's the arbitrage.</b></p>
+  <div class="src"><b>Sources:</b> Oldroyd/MIT + InsideSales 2007 (primary PDF live); HBR 2011; Artemis GTM 2026; Liaison Inquiry Response Project; Ruffalo Noel Levitz. Retired: "78% first responder" (unverifiable). engine/docs/05-data-pack.md</div>
+</section>
+
+<!-- 12 · PROOF AGENTS -->
+<section class="slide">
+  <div class="kicker">11 · Why agents, why now</div>
+  <h2>The proof is <span class="cy">peer-reviewed</span>, not vendor hype</h2>
+  <div class="cards c2" style="grid-template-columns:1.1fr .9fr;align-items:start">
+    <div class="card hl">
+      <h3 class="cy">Georgia State "Pounce" — the canonical RCT</h3>
+      <div style="display:flex;gap:2rem;margin:.8rem 0">
+        <div><div class="big s">+3.3pp</div><div class="lbl">enrollment lift</div></div>
+        <div><div class="big s">−21.4%</div><div class="lbl">summer melt</div></div>
+        <div><div class="big s">&lt;1%</div><div class="lbl">of 50K messages needed staff</div></div>
+      </div>
+      <p>Randomized controlled trial (Page &amp; Gehlbach). Sustained: GSU melt fell ~19% → ~9% over time. An AI assistant answering students fast, at scale, measurably enrolls more of them.</p>
+    </div>
+    <div class="card">
+      <h3 class="gd">The adoption curve</h3>
+      <ul class="tick">
+        <li><b>Gartner:</b> 33% of enterprise software includes agentic AI by 2028 (&lt;1% in 2024); 15% of work decisions autonomous</li>
+        <li><b>McKinsey:</b> 23% of orgs already scaling agents; 39% experimenting</li>
+        <li><b>Salesforce:</b> 83% of AI-using sales teams grew revenue vs 66% without</li>
+        <li><b>AI SDR market:</b> $4.1B (2025) → $15.0B (2030)</li>
+        <li><b>Apollo AI Assistant</b> (Mar 2026): beta users booked 2.3× more meetings <span class="mu">(vendor-reported)</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>Sources:</b> Brookings; Mainstay; US News Apr 2026; Gartner; McKinsey State of AI 2025; Salesforce State of Sales 2024; MarketsandMarkets Oct 2025; PR Newswire Mar 2026</div>
+</section>
+
+<!-- 13 · KSA TAILWIND -->
+<section class="slide">
+  <div class="kicker">12 · The KSA tailwind</div>
+  <h2>The Kingdom is <span class="gd">short exactly the person</span> this program produces</h2>
+  <div class="cards c4">
+    <div class="card"><div class="big g">$1.5T</div><div class="lbl">active construction pipeline; $196B awarded in 2025 alone (+20%)</div></div>
+    <div class="card"><div class="big g">34%</div><div class="lbl">of 310,562 registered engineers are Saudi — 2 of 3 are expats</div></div>
+    <div class="card"><div class="big g">30%</div><div class="lbl">engineering Saudization mandate (up from 25%), enforced 2025–26</div></div>
+    <div class="card"><div class="big g">$1T+</div><div class="lbl">PIF AUM; non-oil ≈ 55% of GDP and growing</div></div>
+  </div>
+  <h3 style="margin:1.3rem 0 .5rem">The management pay ladder (SAR/month — the B2C hook)</h3>
+  <div style="max-width:58rem">
+    <div class="bar-row"><span class="bl">Senior Engineer</span><div class="bar-track"><div class="bar" style="width:22%"></div></div><span class="val">~19,000</span></div>
+    <div class="bar-row"><span class="bl">Construction Manager</span><div class="bar-track"><div class="bar" style="width:41%"></div></div><span class="val">~35,000</span></div>
+    <div class="bar-row"><span class="bl">Project Manager</span><div class="bar-track"><div class="bar" style="width:56%"></div></div><span class="val">~47,500</span></div>
+    <div class="bar-row"><span class="bl"><b>Project Director</b></span><div class="bar-track"><div class="bar gold" style="width:100%"></div></div><span class="val gd">70–95,000</span></div>
+  </div>
+  <div class="src"><b>Sources:</b> Al Arabiya May 2025; Knight Frank via Arab News; SCE via Argaam/Aleqtisadiah; Zawya/SPA/HRSD; Glassdoor Riyadh 2025 + Hays KSA Salary Guide 2025; Semafor; GASTAT. Digital: 99% internet, WhatsApp = 92.2% of users (#1 app), 3h06m/day social — DataReportal/SCOP/GASTAT</div>
+</section>
+
+<!-- 14 · REGULATORY NUANCE -->
+<section class="slide">
+  <div class="kicker warn">13 · Handle with care</div>
+  <h2>The regulatory nuance that <span class="og">shapes the whole pitch</span></h2>
+  <div class="cards c2" style="align-items:start">
+    <div class="card" style="border-color:rgba(255,107,53,.4)">
+      <h3 class="og">The rule</h3>
+      <p style="font-size:.95rem">KSA MoE equivalency requires <b>full-time, in-country study</b> for foreign degrees. Distance-mode foreign degrees qualify <b>only if the university is top-200</b> (QS/ARWU/THE) in suitable disciplines.<br><br>
+      GW today: QS ~#358, THE ~#201 band → <b>a pure-online GW degree is an equivalency risk.</b></p>
+    </div>
+    <div class="card" style="border-color:rgba(0,255,136,.35)">
+      <h3 class="gn">The play</h3>
+      <p style="font-size:.95rem"><b>Frame as an on-site / hybrid cohort delivered at JIC</b> — exactly GW's proven Gulf model: M.S. Engineering Management on-site at <b>Ahlia University (Bahrain, weekend format)</b> and A'Sharqiyah (Oman), same GW curriculum.<br><br>
+      US News 2026: GW = <b>#5 of 111</b> online engineering master's — credibility stays intact; the <i>delivery structure</i> is what we position.</p>
+    </div>
+  </div>
+  <ul class="tick warn" style="margin-top:1rem;max-width:62rem">
+    <li><b>One approved wording</b> for recognition questions, signed off by JIC legal — hard-escalation topic for every agent, never improvised.</li>
+    <li>The JIC × GW partnership has <b>no public footprint yet</b> — present as "launching"; JIC's verified international tie today is Harvard GSD ExecEd. Good company to join.</li>
+    <li>Re-verify the MoE rules PDF before anything goes public (site was intermittently down during research).</li>
+  </ul>
+  <div class="src"><b>Sources:</b> MoE eqs.moe.gov.sa rules (2024 update); THE/QS rankings; GW + Ahlia official pages; US News 2026 — engine/docs/05-data-pack.md, strategic flags</div>
+</section>
+
+<!-- 15 · UNIT ECONOMICS -->
+<section class="slide">
+  <div class="kicker">14 · Unit economics</div>
+  <h2>The engine costs <span class="cy">3–9% of the ad budget</span> and works both shifts</h2>
+  <div class="cards c2" style="grid-template-columns:1fr 1fr;align-items:start">
+    <div class="card">
+      <h3 class="cy" style="margin-bottom:.5rem">Incremental cost / month</h3>
+      <table class="tbl">
+        <tr><td>Apollo (2–3 seats + credits)</td><td class="mono" style="text-align:right">$100–350</td></tr>
+        <tr><td>Mailboxes + domains + warmup</td><td class="mono" style="text-align:right">$100–250</td></tr>
+        <tr><td>LLM API at projected volume</td><td class="mono" style="text-align:right">$150–500</td></tr>
+        <tr><td>VPS bump (WAHA, queues)</td><td class="mono" style="text-align:right">$40–80</td></tr>
+        <tr><td><b>Total ≈ SAR 1.5–4.5K</b></td><td class="mono gd" style="text-align:right"><b>$400–1,200</b></td></tr>
+      </table>
+      <p style="margin-top:.5rem">vs SAR 48K/mo ads. Capacity: a human SDR ≈ 60–80 touches/day, one language, office hours. The agent layer: 150–400 sends/day + unlimited triage + instant WhatsApp, 7 days, both languages.</p>
+    </div>
+    <div class="card">
+      <h3 class="gd" style="margin-bottom:.5rem">Cohort-1 working model</h3>
+      <table class="tbl">
+        <tr><td>Funnel target</td><td class="mono" style="text-align:right">20K visits → ~2K leads → ~240 consults → ~75 apps → <b class="gn">~45 enrolled</b></td></tr>
+        <tr><td>B2B layer</td><td class="mono" style="text-align:right">50 anchors → 10+ MOU convos → 3–5 sponsors → 10–20 seats</td></tr>
+        <tr><td>CAC ceiling (agreed)</td><td class="mono" style="text-align:right">SAR 10,000</td></tr>
+        <tr><td>Illustrative blended CAC</td><td class="mono gn" style="text-align:right">≈ SAR 4.5K</td></tr>
+        <tr><td>LTV:CAC target</td><td class="mono" style="text-align:right">&gt; 3:1</td></tr>
+        <tr><td>Agent cost / enrollment</td><td class="mono" style="text-align:right">&lt; SAR 150</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src">Definitions + alert thresholds: engine/docs/07-kpi-framework.md. Verify LTV against actual JIC–GW commercial terms.</div>
+</section>
+
+<!-- 16 · ROADMAP -->
+<section class="slide">
+  <div class="kicker">15 · 90-day roadmap</div>
+  <h2>Green light Monday → <span class="cy">full engine by day 90</span></h2>
+  <table class="tbl" style="font-size:.9rem">
+    <tr><th style="width:11rem">Phase</th><th>Ships</th><th style="width:16rem">Exit gate</th></tr>
+    <tr><td class="mono">0 · Jul 20–24</td><td>GO/NO-GO · buy 3 domains · Apollo seats · JIC liaison + WA number · DPA signed</td><td>Decisions on final slide</td></tr>
+    <tr><td class="mono">1 · Weeks 1–2</td><td>DNS auth + warmup starts · saved searches · <b>agent-runner + review console</b> · eligibility check + ROI calc · concierge sandbox</td><td>Warmup healthy · program-facts v1 frozen</td></tr>
+    <tr><td class="mono">2 · Weeks 3–4</td><td><b>Inbox Triage + Concierge live at T1</b> · speed-to-lead &lt;5 min on every channel · Prospector nightly · SDR ramp 20/day</td><td>95% approval on 50 drafts → first T2 promotions</td></tr>
+    <tr><td class="mono">3 · Weeks 5–8</td><td>3 domains steady (~150/day) · <b>B2B sponsorship sequences to Top-50</b> + MOU fast-lane · Nurture + Qualifier live · first webinar · smart application</td><td>≥10 sponsorship conversations open</td></tr>
+    <tr><td class="mono">4 · Weeks 9–13</td><td>Analyst + Content live · referral links · autonomy promotions · <b>melt-prevention nurture → Cohort-1 close</b></td><td>Cohort-1 target + engine v2 backlog</td></tr>
+  </table>
+  <p class="lead" style="margin-top:1rem">Standing rhythm: daily Analyst digest · weekly 30-min JIC review · monthly deliverability + PDPL audit.</p>
+  <div class="src">Full plan with owners: engine/docs/06-roadmap.md</div>
+</section>
+
+<!-- 17 · RISKS -->
+<section class="slide">
+  <div class="kicker warn">16 · Risks — named, owned, gated</div>
+  <h2>What can kill it, and what's <span class="cy">already in the design</span></h2>
+  <table class="tbl" style="font-size:.88rem">
+    <tr><th style="width:15rem">Risk</th><th>Mitigation (built-in, not bolted on)</th></tr>
+    <tr><td><b class="og">Deliverability collapse</b></td><td>Domain isolation (jic.edu.sa never touched) · hard caps · auto-pause health gates · warm spare domain ready</td></tr>
+    <tr><td><b class="og">PDPL breach / complaint</b></td><td>Consent recorded at capture · opt-out honored &lt;15 min engine-wide · field allowlist to model · in-Kingdom self-hosting · 72h workflow · SDAIA has issued 48 enforcement decisions — we treat this as live, not theoretical</td></tr>
+    <tr><td><b class="og">Degree-recognition misstep</b></td><td>On-site cohort framing · one approved wording · hard-escalation topic for agents · JIC legal sign-off before any public claim</td></tr>
+    <tr><td><b class="og">Agent says something wrong</b></td><td>T0/T1 until proven (95% gate) · single program-facts source · weekly 10% transcript sampling · kill switches · prompt-injection guards</td></tr>
+    <tr><td><b class="og">Arabic quality drift</b></td><td>Authored-not-translated rule · native-speaker sampling · formal-MSA register guide · T1 review on AR until proven</td></tr>
+    <tr><td><b class="og">Vendor dependency</b></td><td>Same philosophy as the stack: Apollo is a faucet, CRM is the record · agents are prompt+policy files in-repo · model swappable · n8n queues buffer outages</td></tr>
+  </table>
+  <div class="src">Full register: engine/docs/08-compliance-pdpl.md + 02-agent-architecture.md failure-mode table</div>
+</section>
+
+<!-- 18 · MONDAY + PRODUCT -->
+<section class="slide">
+  <div class="kicker">17 · Monday, then the product</div>
+  <h2>Show JIC the engine — then <span class="gd">sell it twenty more times</span></h2>
+  <div class="cards c2" style="align-items:start">
+    <div class="card">
+      <h3 class="cy" style="margin-bottom:.5rem">Session B (JIC, 45 min)</h3>
+      <ul class="tick">
+        <li>Deck 2 (bilingual — the <b>AR/EN toggle is the wow moment</b>)</li>
+        <li>Live site tour: index → sprints → dashboard (2 min)</li>
+        <li>"Eng. Ahmed" journey + the 90-second triage storyboard</li>
+        <li>Close on 5 asks: green light · liaison · WA number · facts sign-off · weekly 30 min</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="gd" style="margin-bottom:.5rem">Productization (internal)</h3>
+      <p style="font-size:.95rem">Everything is reusable by design: agent specs, workflows, policies, playbooks — parameterized per client. <b>"Siyadatech Enrollment Engine"</b> for academies, training institutes, executive-ed programs across the Gulf.<br><br>
+      JIC = reference customer #1. The Gartner 40%-failure stat is our sales pitch: <i>most agentic projects die from missing governance — ours ships with it.</i></p>
+    </div>
+  </div>
+  <div class="src">Runbook with minute-by-minute talk track + Q&amp;A prep: engine/docs/09-demo-runbook.md</div>
+</section>
+
+<!-- 19 · DECISIONS -->
+<section class="slide">
+  <div class="kicker warn">18 · Decisions needed today</div>
+  <h2>Leave this room with <span class="cy">seven yes/no answers</span></h2>
+  <div class="steps" style="max-width:58rem">
+    <div class="step"><span class="n"></span><p><b>Budget envelope approved?</b> ≈ USD 400–1,200/mo incremental (SAR 1.5–4.5K).</p></div>
+    <div class="step"><span class="n"></span><p><b>Buy the 3 outreach domains today?</b> Warmup clock starts the moment DNS is live — every day saved is a day earlier to full send capacity.</p></div>
+    <div class="step"><span class="n"></span><p><b>Apollo tier:</b> start Professional ($79/user, 2 seats) and upgrade on credit pressure — agree?</p></div>
+    <div class="step"><span class="n"></span><p><b>Ops owner (0.5 FTE):</b> who runs the review console, warmup monitors, and weekly transcript sampling?</p></div>
+    <div class="step"><span class="n"></span><p><b>Arabic reviewer:</b> who signs off AR transcripts weekly until Concierge earns T2?</p></div>
+    <div class="step"><span class="n"></span><p><b>Monday reveal scope:</b> full engine (recommended) vs phased reveal — decide the story we tell.</p></div>
+    <div class="step"><span class="n"></span><p><b>Program-facts owner:</b> who drives JIC to freeze v1 (incl. the approved degree-recognition wording) by end of week 1?</p></div>
+  </div>
+</section>
+
+<!-- 20 · CLOSE -->
+<section class="slide">
+  <div class="kicker">JiC Engine</div>
+  <h1 style="max-width:60rem">The assets are built.<br>Monday we give them <span class="grad">hands and a voice.</span></h1>
+  <p class="sub" style="margin-top:1.5rem">engine/ in the repo has everything: specs, agents, workflows, configs, data pack, runbook.<br>
+  <span class="mono" style="font-size:.85rem">docs/00 overview · agents/01–08 · workflows/n8n-01–05 · docs/09 demo runbook</span></p>
+  <div class="badge internal" style="margin-top:2.2rem"><span class="dot"></span> CONFIDENTIAL — SIYADATECH INTERNAL · JUL 2026</div>
+</section>
+
+<div class="foot">
+  <span>JiC ENGINE · Siyadatech internal · Jul 20 2026</span>
+  <span id="ctr" class="mono">1 / 20</span>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  var pg=document.getElementById('pg'),ctr=document.getElementById('ctr');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    pg.style.width=((i+1)/slides.length*100)+'%';
+    ctr.textContent=(i+1)+' / '+slides.length;
+    location.hash='#/'+(i+1);
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+    else if(e.key==='Home'){show(0)}else if(e.key==='End'){show(slides.length-1)}
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+    else if(e.key==='p'||e.key==='P'){window.print()}
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    var x=e.clientX/window.innerWidth; x>0.66?show(i+1):(x<0.2&&show(i-1));
+  });
+  var m=location.hash.match(/#\/(\d+)/); show(m?parseInt(m[1],10)-1:0);
+})();
+</script>
+</body>
+</html>

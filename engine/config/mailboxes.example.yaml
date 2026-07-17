@@ -1,0 +1,57 @@
+# Copy to mailboxes.yaml (gitignored). Passwords/tokens live ONLY in the n8n credentials vault.
+# Rule #1: jic.edu.sa is protected — transactional + replies only, never cold outreach.
+
+domains:
+  - domain: jic-gw.com            # buy in Phase 0
+    purpose: b2c_outreach
+    dns:
+      spf: "v=spf1 include:_spf.google.com ~all"
+      dkim: enabled
+      dmarc: "v=DMARC1; p=none; rua=mailto:dmarc@jic-gw.com"   # → p=quarantine after 2 clean weeks
+      tracking_subdomain: t.jic-gw.com
+    mailboxes:
+      - address: sara@jic-gw.com
+        identity: "Sara — Program Advisor, JIC Admissions"
+        warmup_start: PHASE1_DAY1
+        daily_cold_cap: 50          # hard ceiling, ramp per docs/03
+        send_window: "Sun-Thu 08:00-18:00 Asia/Riyadh"
+        n8n_credentials: { smtp: smtp-outreach-1, imap: imap-outreach-1 }
+      - address: admissions@jic-gw.com
+        identity: "JIC Admissions Team"
+        warmup_start: PHASE1_DAY1
+        daily_cold_cap: 50
+        send_window: "Sun-Thu 08:00-18:00 Asia/Riyadh"
+        n8n_credentials: { smtp: smtp-outreach-2, imap: imap-outreach-2 }
+
+  - domain: jicgw-programs.com    # buy in Phase 0
+    purpose: b2b_outreach
+    dns: { spf: "v=spf1 include:_spf.google.com ~all", dkim: enabled, dmarc: "v=DMARC1; p=none; rua=mailto:dmarc@jicgw-programs.com", tracking_subdomain: t.jicgw-programs.com }
+    mailboxes:
+      - address: partnerships@jicgw-programs.com
+        identity: "Corporate Partnerships, JIC"
+        warmup_start: PHASE1_DAY1
+        daily_cold_cap: 50
+        send_window: "Sun-Thu 08:00-18:00 Asia/Riyadh"
+        n8n_credentials: { smtp: smtp-outreach-3, imap: imap-outreach-3 }
+
+  - domain: jic-engineering.com   # warm spare — rotate in on reputation events
+    purpose: reserve
+    dns: { spf: "v=spf1 include:_spf.google.com ~all", dkim: enabled, dmarc: "v=DMARC1; p=none", tracking_subdomain: t.jic-engineering.com }
+    mailboxes: []
+
+transactional:
+  - address: welcome@jic.edu.sa   # requested responses / applications only
+    identity: "JIC Admissions"
+    n8n_credentials: { smtp: smtp-transactional }
+
+health_gates:                      # auto-enforced by n8n monitors (docs/03)
+  bounce_rate_pause: 0.02
+  complaint_rate_pause: 0.001
+  low_reply_review: { threshold: 0.01, after_sends: 200 }
+  blacklist_check: weekly
+  inbox_placement_min: 0.85
+
+whatsapp:
+  provider: waha_selfhosted        # upgrade path: WhatsApp Cloud API
+  number: "+9665XXXXXXXX"          # official JIC business number (Phase 0 ask)
+  n8n_credentials: { api: waha-api }

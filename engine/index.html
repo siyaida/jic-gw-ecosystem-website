@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>JiC Engine — Mission Hub</title>
+<style>
+:root{--bg:#020204;--cyan:#00f0ff;--gold:#C9A227;--orange:#ff6b35;--text:#e8e8e8;--muted:#8899a6;--border:#1a1a2e;--m:'JetBrains Mono',ui-monospace,Consolas,monospace;--f:'Inter',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--f);background:var(--bg);color:var(--text);min-height:100vh;padding:4rem 2rem}
+.wrap{max-width:1000px;margin:0 auto}
+.kicker{font-family:var(--m);font-size:.8rem;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+h1{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;margin:.6rem 0 .8rem}
+h1 span{background:linear-gradient(90deg,var(--cyan),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:44rem;line-height:1.6}
+h2{font-size:1rem;font-family:var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2.6rem 0 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+a.card{display:block;background:#0d0d14;border:1px solid var(--border);border-radius:14px;padding:1.3rem 1.4rem;text-decoration:none;color:var(--text);transition:.2s}
+a.card:hover{border-color:rgba(0,240,255,.4);box-shadow:0 0 24px rgba(0,240,255,.08);transform:translateY(-2px)}
+a.card b{display:block;font-size:1.05rem;margin-bottom:.35rem}
+a.card p{color:var(--muted);font-size:.85rem;line-height:1.5}
+a.card .tag{display:inline-block;font-family:var(--m);font-size:.66rem;letter-spacing:.12em;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--border);color:var(--muted);margin-bottom:.6rem}
+a.card .tag.int{border-color:rgba(255,107,53,.5);color:var(--orange)}
+a.card .tag.cli{border-color:rgba(0,240,255,.5);color:var(--cyan)}
+ul{list-style:none;columns:2;column-gap:2rem}
+ul li{margin:.4rem 0;break-inside:avoid}
+ul a{color:var(--muted);text-decoration:none;font-size:.9rem;font-family:var(--m)}
+ul a:hover{color:var(--cyan)}
+.note{margin-top:2.5rem;padding:1rem 1.2rem;border:1px solid rgba(255,107,53,.35);border-radius:12px;color:var(--muted);font-size:.82rem;line-height:1.6}
+.note b{color:var(--orange)}
+@media(max-width:640px){ul{columns:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Siyadatech · July 2026</div>
+  <h1>JiC <span>ENGINE</span> — Mission Hub</h1>
+  <p class="sub">Apollo intelligence + autonomous agents on real mailboxes &amp; WhatsApp, on top of the
+  12-sprint ecosystem. Decks for Monday, specs for the build.</p>
+
+  <h2>Presentations</h2>
+  <div class="grid">
+    <a class="card" href="presentations/siyadatech-internal.html">
+      <span class="tag int">INTERNAL — SIYADATECH</span>
+      <b>Deck 1 · Build Briefing</b>
+      <p>Architecture, Apollo + mailbox infrastructure, agent roster &amp; governance, unit economics, 90-day plan, risks, decisions. 20 slides.</p>
+    </a>
+    <a class="card" href="presentations/jic-partner.html">
+      <span class="tag cli">CLIENT — JIC · AR/EN</span>
+      <b>Deck 2 · The Enrollment Engine</b>
+      <p>The opportunity, the engine, Eng. Ahmed's journey, employer fast-lane, KPIs, PDPL, timeline, asks. Bilingual with live AR/EN toggle. 19 slides.</p>
+    </a>
+  </div>
+
+  <h2>Implementation docs</h2>
+  <ul>
+    <li><a href="docs/00-engine-overview.md">00 · engine overview</a></li>
+    <li><a href="docs/01-apollo-integration.md">01 · apollo integration</a></li>
+    <li><a href="docs/02-agent-architecture.md">02 · agent architecture</a></li>
+    <li><a href="docs/03-mailbox-infrastructure.md">03 · mailbox infrastructure</a></li>
+    <li><a href="docs/04-frictionless-journey.md">04 · frictionless journey</a></li>
+    <li><a href="docs/05-data-pack.md">05 · data pack (world + KSA)</a></li>
+    <li><a href="docs/06-roadmap.md">06 · 90-day roadmap</a></li>
+    <li><a href="docs/07-kpi-framework.md">07 · KPIs &amp; unit economics</a></li>
+    <li><a href="docs/08-compliance-pdpl.md">08 · PDPL compliance</a></li>
+    <li><a href="docs/09-demo-runbook.md">09 · Monday demo runbook</a></li>
+  </ul>
+
+  <h2>Build artifacts</h2>
+  <ul>
+    <li><a href="agents/README.md">agents/ — 8 agent specs</a></li>
+    <li><a href="workflows/README.md">workflows/ — 5 n8n skeletons</a></li>
+    <li><a href="config/apollo.example.json">config/ — apollo · mailboxes · policies</a></li>
+    <li><a href="data/ksa-market.json">data/ — stat packs + full research</a></li>
+  </ul>
+
+  <div class="note"><b>Deployment note:</b> this repo publishes at the root on Netlify, so /engine/ is publicly
+  reachable once deployed. Move or protect <i>presentations/siyadatech-internal.html</i> before sharing the site URL with JIC.</div>
+</div>
+</body>
+</html>

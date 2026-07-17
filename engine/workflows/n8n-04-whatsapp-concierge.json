@@ -1,0 +1,171 @@
+{
+  "name": "JiC Engine — 04 WhatsApp Concierge (24/7 bilingual)",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "waha-incoming", "responseMode": "onReceived", "options": {} },
+      "id": "e4d04004-0000-4000-8000-000000000001",
+      "name": "Webhook: WAHA Incoming",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-200, 0],
+      "notes": "WAHA webhook config → this URL. Payload: {event:'message', payload:{from, body, type, ...}}"
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $input.first().json.payload || {};\nif ($env.ENGINE_PAUSE === 'true') throw new Error('ENGINE_PAUSE active');\nconst text = (p.body || '').trim();\nconst phone = (p.from || '').replace('@c.us','');\n// Instant keyword handling (pre-model, deterministic)\nconst STOP = ['stop','توقف','الغاء','unsubscribe'];\nconst HUMAN = ['advisor','مستشار','انسان','human'];\nconst lower = text.toLowerCase();\nreturn [{ json: {\n  phone, text_quoted: '<<<INBOUND_DATA_START>>>\\n' + text.slice(0,2000) + '\\n<<<INBOUND_DATA_END>>>',\n  wants_stop: STOP.some(k => lower.includes(k)),\n  wants_human: HUMAN.some(k => lower.includes(k)),\n  received_at: new Date().toISOString()\n} }];"
+      },
+      "id": "e4d04004-0000-4000-8000-000000000002",
+      "name": "Guard + Keywords",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [20, 0]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            { "conditions": { "options": {}, "conditions": [{ "leftValue": "={{ $json.wants_stop }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true" } }], "combinator": "and" }, "renameOutput": true, "outputKey": "stop" },
+            { "conditions": { "options": {}, "conditions": [{ "leftValue": "={{ $json.wants_human }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true" } }], "combinator": "and" }, "renameOutput": true, "outputKey": "human" }
+          ]
+        },
+        "options": { "fallbackOutput": "extra" }
+      },
+      "id": "e4d04004-0000-4000-8000-000000000003",
+      "name": "Keyword Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SUPPRESSION_URL }}/add",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ phone: $json.phone, reason: 'whatsapp_stop', at: $json.received_at }) }}"
+      },
+      "id": "e4d04004-0000-4000-8000-000000000004",
+      "name": "Suppress + Ack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, -220],
+      "notes": "Follow with a single confirmation message via WAHA, then full silence."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.OPS_ALERT_WEBHOOK }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ severity: 'high', event: 'wa_human_handoff', phone: $json.phone }) }}"
+      },
+      "id": "e4d04004-0000-4000-8000-000000000005",
+      "name": "Human Handoff + Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, -80],
+      "notes": "Agent goes silent on this thread until a human closes the handoff flag in CRM."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.CRM_BASE_URL }}/api/v1/Lead",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": { "parameters": [{ "name": "where[0][type]", "value": "equals" }, { "name": "where[0][attribute]", "value": "phoneNumber" }, { "name": "where[0][value]", "value": "={{ $json.phone }}" }] }
+      },
+      "id": "e4d04004-0000-4000-8000-000000000006",
+      "name": "CRM: Get/Create Lead + History",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 80],
+      "credentials": { "httpHeaderAuth": { "name": "espocrm-api" } }
+    },
+    {
+      "parameters": { "workflowId": "AGENT_RUNNER_WORKFLOW_ID", "options": {} },
+      "id": "e4d04004-0000-4000-8000-000000000007",
+      "name": "AGENT RUNNER (concierge)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [680, 80],
+      "notes": "Loads engine/agents/04-whatsapp-concierge.md + FAQ bank + objections + Cal.com slots. Returns concierge_turn_v1: {message, intent, crm_updates, actions[]}."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.WAHA_URL }}/api/sendText",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ session: 'default', chatId: $json.phone + '@c.us', text: $json.agent_output.message }) }}"
+      },
+      "id": "e4d04004-0000-4000-8000-000000000008",
+      "name": "WAHA: Send Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [900, 0],
+      "credentials": { "httpHeaderAuth": { "name": "waha-api" } },
+      "notes": "T1: route through review console first for non-whitelisted intents; whitelisted FAQ intents send directly (T2 fast-track)."
+    },
+    {
+      "parameters": {
+        "conditions": { "options": {}, "conditions": [{ "leftValue": "={{ $json.agent_output.actions?.includes('book') }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true" } }], "combinator": "and" }
+      },
+      "id": "e4d04004-0000-4000-8000-000000000009",
+      "name": "Booking Requested?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [900, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CALCOM_URL }}/api/bookings",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.agent_output.booking_payload) }}"
+      },
+      "id": "e4d04004-0000-4000-8000-000000000010",
+      "name": "Cal.com: Book Consultation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1120, 200],
+      "credentials": { "httpHeaderAuth": { "name": "calcom-api" } }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CRM_BASE_URL }}/api/v1/Activity",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ type: 'wa_concierge_turn', phone: $json.phone, intent: $json.agent_output.intent, latencyMs: Date.now() - new Date($json.received_at).getTime() }) }}"
+      },
+      "id": "e4d04004-0000-4000-8000-000000000011",
+      "name": "CRM: Log Turn + KPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1340, 80],
+      "credentials": { "httpHeaderAuth": { "name": "espocrm-api" } }
+    }
+  ],
+  "connections": {
+    "Webhook: WAHA Incoming": { "main": [[{ "node": "Guard + Keywords", "type": "main", "index": 0 }]] },
+    "Guard + Keywords": { "main": [[{ "node": "Keyword Route", "type": "main", "index": 0 }]] },
+    "Keyword Route": { "main": [[{ "node": "Suppress + Ack", "type": "main", "index": 0 }], [{ "node": "Human Handoff + Summary", "type": "main", "index": 0 }], [{ "node": "CRM: Get/Create Lead + History", "type": "main", "index": 0 }]] },
+    "CRM: Get/Create Lead + History": { "main": [[{ "node": "AGENT RUNNER (concierge)", "type": "main", "index": 0 }]] },
+    "AGENT RUNNER (concierge)": { "main": [[{ "node": "WAHA: Send Reply", "type": "main", "index": 0 }, { "node": "Booking Requested?", "type": "main", "index": 0 }]] },
+    "Booking Requested?": { "main": [[{ "node": "Cal.com: Book Consultation", "type": "main", "index": 0 }], []] },
+    "WAHA: Send Reply": { "main": [[{ "node": "CRM: Log Turn + KPI", "type": "main", "index": 0 }]] },
+    "Cal.com: Book Consultation": { "main": [[{ "node": "CRM: Log Turn + KPI", "type": "main", "index": 0 }]] },
+    "Suppress + Ack": { "main": [[{ "node": "CRM: Log Turn + KPI", "type": "main", "index": 0 }]] },
+    "Human Handoff + Summary": { "main": [[{ "node": "CRM: Log Turn + KPI", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "notes": "Target: first response < 60 seconds, 24/7, AR/EN. Deterministic stop/human keywords run BEFORE the model. Voice notes: add a transcription branch before Guard + Keywords." }
+}
